@@ -1,0 +1,160 @@
+/* ============================================
+   MODERN CSS RESET
+   Based on Andy Bell + Josh Comeau approach
+   ============================================ */
+
+/* ---- Box Sizing ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---- Remove default margins/paddings ---- */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Prevent font size inflation on mobile ---- */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  /* Tauri desktop: fixed root size */
+  font-size: 16px;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Core body defaults ---- */
+body {
+  min-height: 100vh;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Root container fills viewport ---- */
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Typography resets ---- */
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  list-style: none;
+}
+
+/* ---- Media defaults ---- */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- Form elements inherit font ---- */
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---- Buttons reset ---- */
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* ---- Textarea ---- */
+textarea {
+  resize: vertical;
+}
+
+/* ---- Links ---- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Tables ---- */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ---- Misc ---- */
+b, strong {
+  font-weight: var(--weight-bold);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+}
+
+/* ---- Remove animations for people who prefer not to see them ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Remove number input spinners ---- */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ---- Remove search input decoration ---- */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* ---- Focus visible only for keyboard ---- */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---- Remove default dialog styling for Tauri ---- */
+dialog {
+  max-inline-size: 100%;
+  margin: auto;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background-color: var(--primary-200);
+  color: var(--primary-900);
+}
+
+[data-theme="dark"] ::selection {
+  background-color: var(--primary-800);
+  color: var(--primary-100);
+}

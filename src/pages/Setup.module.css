@@ -1,0 +1,235 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: #e8f1f4;
+  background-image: linear-gradient(
+    135deg,
+    #e8f1f4 0%,
+    #f7faf9 48%,
+    #dcecf0 100%
+  );
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(42vw, 520px);
+  min-height: 760px;
+  padding: var(--space-8);
+  overflow: hidden;
+  color: #f2fbfa;
+  background: linear-gradient(145deg, #073b4c 0%, #0a5660 58%, #087f78 100%);
+  border-radius: var(--radius-2xl) 0 0 var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.intro::after {
+  content: "";
+  position: absolute;
+  right: -72px;
+  bottom: 112px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(188, 238, 226, 0.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(188, 238, 226, 0.08),
+    0 0 0 56px rgba(188, 238, 226, 0.05);
+}
+
+.brand,
+.mobileBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #073b4c;
+  background: #bceee2;
+  border-radius: 11px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.brandName {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+.introContent {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  margin-block: auto;
+}
+
+.eyebrow,
+.formEyebrow {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: #82e0d0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.introTitle {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-tight);
+}
+
+.introText {
+  margin: var(--space-5) 0 0;
+  color: rgba(242, 251, 250, 0.75);
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.introFooter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: rgba(242, 251, 250, 0.72);
+  font-size: var(--text-sm);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: #82e0d0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(130, 224, 208, 0.14);
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  min-height: 760px;
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 0;
+  border-radius: 0 var(--radius-2xl) var(--radius-2xl) 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.mobileBrand {
+  display: none;
+}
+
+.languageSwitcher {
+  position: absolute;
+  top: var(--space-6);
+  inset-inline-end: var(--space-6);
+  z-index: 2;
+}
+
+.languageSelect {
+  min-width: 108px;
+  height: 36px;
+}
+
+.header {
+  margin-bottom: var(--space-8);
+}
+
+.title {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.subtitle {
+  max-width: 360px;
+  margin: var(--space-3) 0 0;
+  color: var(--gray-500);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.card :global(.alert) {
+  margin-bottom: var(--space-4);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: var(--space-5);
+  }
+
+  .intro {
+    width: 40%;
+    min-height: 700px;
+    padding: var(--space-6);
+  }
+
+  .card {
+    min-height: 700px;
+    padding: var(--space-8);
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    align-items: stretch;
+    padding: 0;
+    background: var(--surface-raised);
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .card {
+    min-height: 100vh;
+    padding: var(--space-6);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobileBrand {
+    display: flex;
+    margin-bottom: auto;
+  }
+
+  .languageSwitcher {
+    top: var(--space-5);
+    inset-inline-end: var(--space-5);
+  }
+
+  .header {
+    margin-top: auto;
+  }
+}
+
+:global([data-theme="dark"]) .page {
+  background: #091f2b;
+  background-image: linear-gradient(135deg, #091f2b 0%, #102f38 100%);
+}

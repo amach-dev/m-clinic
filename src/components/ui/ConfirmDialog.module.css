@@ -1,0 +1,19 @@
+/* ============================================
+   CONFIRM DIALOG
+   ============================================ */
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--gray-600);
+}
+
+:global([data-theme="dark"]) .description {
+  color: var(--gray-400);
+}

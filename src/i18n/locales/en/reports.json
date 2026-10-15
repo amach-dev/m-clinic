@@ -1,0 +1,82 @@
+{
+  "title": "Reports",
+
+  "subtitle": "Analytics and financial overview",
+
+  "actions": {
+    "refresh": "Refresh",
+    "exportPdf": "Export PDF"
+  },
+
+  "periods": {
+    "today": "Today",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month",
+    "custom": "Custom"
+  },
+
+  "filters": {
+    "from": "From",
+    "to": "To",
+    "applyRange": "Apply Range",
+    "invalidRange": "The start date must be before or equal to the end date."
+  },
+
+  "loading": "Loading reports...",
+
+  "kpis": {
+    "revenue": "Revenue",
+    "visits": "Visits",
+    "appointments": "Appointments",
+    "newPatients": "New Patients"
+  },
+
+  "sections": {
+    "revenueOverview": "Revenue Overview",
+    "appointmentBreakdown": "Appointment Breakdown",
+    "financialSummary": "Financial Summary",
+    "clinicalActivity": "Clinical Activity"
+  },
+
+  "charts": {
+    "revenue": {
+        "noData": "No revenue data for this period.",
+        "ariaLabel": "Revenue overview chart"
+    },
+    "appointments": {
+        "noData": "No appointments for this period."
+    }
+  },
+
+  "financialSummary": {
+    "totalBilled": "Total Billed",
+    "paid": "Paid",
+    "outstanding": "Outstanding"
+  },
+
+  "clinicalActivity": {
+    "total": "Total Activity",
+    "activities": {
+        "visits": "Visits",
+        "prescriptions": "Prescriptions",
+        "labOrders": "Lab Requests"
+    }
+  },
+
+    "changes": {
+        "new": "New"
+    },
+
+    "pdf": {
+        "reportsAnalytics": "Reports & Analytics",
+        "reportPeriod": "Report Period",
+        "keyPerformanceIndicators": "Key Performance Indicators",
+        "financialClinicalSummary": "Financial & Clinical Summary",
+        "generatedOn": "Generated on {{date}}",
+        "unknown": "Unknown",
+        "errors": {
+        "reportDataRequired": "Report data is required"
+        }
+    }
+
+}

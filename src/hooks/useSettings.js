@@ -1,0 +1,199 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { settingsService } from "../services/settingsService";
+import { SETTINGS_KEYS } from "../constants/settingsKeys";
+
+const DEFAULT_SETTINGS = {
+  clinicName: "",
+  clinicLogo: null,
+  clinicPhone: "",
+  clinicAddress: "",
+  workingStart: "",
+  workingEnd: "",
+};
+
+export default function useSettings() {
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
+
+  const successTimerRef = useRef(null);
+  const errorTimerRef = useRef(null);
+
+  const clearSuccessTimer = useCallback(() => {
+    if (successTimerRef.current) {
+      clearTimeout(successTimerRef.current);
+      successTimerRef.current = null;
+    }
+  }, []);
+
+  const clearErrorTimer = useCallback(() => {
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+  }, []);
+
+  const showSuccess = useCallback(() => {
+    clearSuccessTimer();
+
+    setSuccess(true);
+
+    successTimerRef.current = setTimeout(() => {
+      setSuccess(false);
+      successTimerRef.current = null;
+    }, 3000);
+  }, [clearSuccessTimer]);
+
+  const showError = useCallback(
+    (message) => {
+      clearErrorTimer();
+      setError(message);
+
+      errorTimerRef.current = setTimeout(() => {
+        setError(null);
+        errorTimerRef.current = null;
+      }, 5000);
+    },
+    [clearErrorTimer],
+  );
+
+  const loadSettings = useCallback(async () => {
+    setLoading(true);
+    clearErrorTimer();
+    setError(null);
+
+    try {
+      const [
+        clinicName,
+        clinicLogo,
+        clinicPhone,
+        clinicPhone2,
+        clinicSlogan,
+        clinicAddress,
+        workingStart,
+        workingEnd,
+      ] = await Promise.all([
+        settingsService.get(SETTINGS_KEYS.CLINIC_NAME),
+        settingsService.get(SETTINGS_KEYS.CLINIC_LOGO),
+        settingsService.get(SETTINGS_KEYS.CLINIC_PHONE),
+        settingsService.get(SETTINGS_KEYS.CLINIC_PHONE2),
+        settingsService.get(SETTINGS_KEYS.CLINIC_SLOGAN),
+        settingsService.get(SETTINGS_KEYS.CLINIC_ADDRESS),
+        settingsService.get(SETTINGS_KEYS.WORKING_START),
+        settingsService.get(SETTINGS_KEYS.WORKING_END),
+      ]);
+
+      setSettings({
+        clinicName: clinicName || "",
+        clinicLogo: clinicLogo || null,
+        clinicPhone: clinicPhone || "",
+        clinicPhone2: clinicPhone2 || "",
+        clinicSlogan: clinicSlogan || "",
+        clinicAddress: clinicAddress || "",
+        workingStart: workingStart || "",
+        workingEnd: workingEnd || "",
+      });
+    } catch (err) {
+      showError(err?.message || "Failed to load clinic settings");
+    } finally {
+      setLoading(false);
+    }
+  }, [clearErrorTimer, showError]);
+
+  useEffect(() => {
+    loadSettings();
+
+    return () => {
+      clearSuccessTimer();
+      clearErrorTimer();
+    };
+  }, [loadSettings, clearSuccessTimer, clearErrorTimer]);
+
+  const updateSettings = useCallback(
+    async (values) => {
+      setSaving(true);
+      clearErrorTimer();
+      setError(null);
+      setSuccess(false);
+      clearSuccessTimer();
+
+      try {
+        await settingsService.updateMany([
+          {
+            key: SETTINGS_KEYS.CLINIC_NAME,
+            value: values.clinicName ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.CLINIC_LOGO,
+            value: values.clinicLogo ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.CLINIC_PHONE,
+            value: values.clinicPhone ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.CLINIC_PHONE2,
+            value: values.clinicPhone2 ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.CLINIC_SLOGAN,
+            value: values.clinicSlogan ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.CLINIC_ADDRESS,
+            value: values.clinicAddress ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.WORKING_START,
+            value: values.workingStart ?? "",
+          },
+          {
+            key: SETTINGS_KEYS.WORKING_END,
+            value: values.workingEnd ?? "",
+          },
+        ]);
+
+        setSettings((current) => ({
+          ...current,
+          ...values,
+        }));
+
+        showSuccess();
+      } catch (err) {
+        console.error("Failed to save clinic settings:", err);
+        showError(err?.message || "Failed to save clinic settings");
+
+        throw err;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [clearErrorTimer, clearSuccessTimer, showError, showSuccess],
+  );
+
+  const clearStatus = useCallback(() => {
+    setError(null);
+    setSuccess(false);
+    clearSuccessTimer();
+    clearErrorTimer();
+  }, [clearErrorTimer, clearSuccessTimer]);
+
+  return {
+    settings,
+
+    loading,
+    saving,
+
+    error,
+    success,
+
+    updateSettings,
+    reload: loadSettings,
+    clearStatus,
+  };
+}

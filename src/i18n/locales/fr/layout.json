@@ -1,0 +1,91 @@
+{
+  "accessDenied": {
+    "eyebrow": "Contrôle d’accès",
+    "visualLabel": "Zone protégée",
+    "codeLabel": "Autorisation requise",
+    "title": "Accès restreint",
+    "description": "Votre compte n’est pas autorisé à consulter cette page. Contactez l’administrateur de votre clinique si vous pensez devoir y accéder.",
+    "statusLabel": "État de la requête",
+    "status": "403 / Interdit",
+    "action": "Retour au tableau de bord",
+    "note": "Votre session est active, mais cette page ne fait pas partie de vos autorisations.",
+    "footer": "Espace de votre clinique"
+  },
+  "sidebar": {
+    "brand": {
+      "defaultName": "Clinique"
+    },
+
+    "sections": {
+      "overview": "Vue d’ensemble",
+      "management": "Gestion",
+      "finance": "Finance"
+    },
+
+    "items": {
+      "dashboard": "Tableau de bord",
+      "patients": "Patients",
+      "appointments": "Rendez-vous",
+      "billing": "Facturation",
+      "reports": "Rapports",
+      "settings": "Paramètres"
+    },
+
+    "actions": {
+      "collapse": "Réduire",
+      "expand": "Développer"
+    }
+  },
+
+  "header": {
+    "pageTitles": {
+      "dashboard": "Tableau de bord",
+      "patients": "Patients",
+      "appointments": "Rendez-vous",
+      "billing": "Facturation",
+      "reports": "Rapports",
+      "settings": "Paramètres",
+      "page": "Page"
+    },
+
+    "actions": {
+      "search": "Rechercher...",
+      "notifications": "Notifications"
+    },
+
+    "account": {
+      "defaultUser": "Utilisateur",
+
+      "menu": {
+        "profile": "Mon profil",
+        "settings": "Paramètres du compte",
+        "signOut": "Se déconnecter"
+      }
+    }
+  },
+
+  "commandPalette": {
+    "groups": {
+      "navigation": "Navigation",
+      "actions": "Actions"
+    },
+
+    "commands": {
+      "goToPatients": "Aller aux patients",
+      "goToAppointments": "Aller aux rendez-vous",
+      "goToReports": "Aller aux rapports",
+      "goToBilling": "Aller à la facturation",
+      "addNewPatient": "Ajouter un patient",
+      "scheduleAppointment": "Planifier un rendez-vous",
+      "toggleDarkMode": "Activer/désactiver le mode sombre"
+    },
+
+    "input": {
+      "placeholder": "Saisissez une commande ou recherchez...",
+      "ariaLabel": "Recherche de commandes",
+      "escape": "ÉCHAP"
+    },
+
+    "empty": "Aucun résultat trouvé."
+  }
+}

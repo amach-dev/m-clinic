@@ -1,0 +1,91 @@
+{
+  "accessDenied": {
+    "eyebrow": "Access control",
+    "visualLabel": "Protected area",
+    "codeLabel": "Authorization required",
+    "title": "Access restricted",
+    "description": "Your account does not have permission to view this page. Contact your clinic administrator if you believe you should have access.",
+    "statusLabel": "Request status",
+    "status": "403 / Forbidden",
+    "action": "Return to dashboard",
+    "note": "You are signed in, but this page is outside your assigned permissions.",
+    "footer": "Your clinic workspace"
+  },
+  "sidebar": {
+    "brand": {
+      "defaultName": "Clinic"
+    },
+
+    "sections": {
+      "overview": "Overview",
+      "management": "Management",
+      "finance": "Finance"
+    },
+
+    "items": {
+      "dashboard": "Dashboard",
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "billing": "Billing",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+
+    "actions": {
+      "collapse": "Collapse",
+      "expand": "Expand"
+    }
+  },
+
+  "header": {
+    "pageTitles": {
+      "dashboard": "Dashboard",
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "billing": "Billing",
+      "reports": "Reports",
+      "settings": "Settings",
+      "page": "Page"
+    },
+
+    "actions": {
+      "search": "Search...",
+      "notifications": "Notifications"
+    },
+
+    "account": {
+      "defaultUser": "User",
+
+      "menu": {
+        "profile": "My Profile",
+        "settings": "Account Settings",
+        "signOut": "Sign out"
+      }
+    }
+  },
+
+  "commandPalette": {
+    "groups": {
+      "navigation": "Navigation",
+      "actions": "Actions"
+    },
+
+    "commands": {
+      "goToPatients": "Go to Patients",
+      "goToAppointments": "Go to Appointments",
+      "goToReports": "Go to Reports",
+      "goToBilling": "Go to Billing",
+      "addNewPatient": "Add New Patient",
+      "scheduleAppointment": "Schedule Appointment",
+      "toggleDarkMode": "Toggle Dark Mode"
+    },
+
+    "input": {
+      "placeholder": "Type a command or search...",
+      "ariaLabel": "Command search",
+      "escape": "ESC"
+    },
+
+    "empty": "No results found."
+  }
+}

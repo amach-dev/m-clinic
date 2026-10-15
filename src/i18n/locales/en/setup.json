@@ -1,0 +1,73 @@
+{
+  "brand": {
+    "name": "M-Clinic"
+  },
+
+  "language": {
+    "select": "Select language"
+  },
+
+  "intro": {
+    "eyebrow": "Your clinic, in sync",
+    "title": "Start with a workspace that feels ready.",
+    "description": "Set up your administrator account and give your team a focused place to care for every patient.",
+    "footer": "Secure by design"
+  },
+
+  "form": {
+    "eyebrow": "Clinic setup",
+    "title": "Create administrator account",
+    "subtitle": "Create the first account to secure your clinic dashboard."
+  },
+
+  "fields": {
+    "displayName": {
+      "label": "Display name",
+      "placeholder": "e.g. Dr. Ahmed"
+    },
+
+    "username": {
+      "label": "Username",
+      "placeholder": "Choose a username"
+    },
+
+    "password": {
+      "label": "Password",
+      "placeholder": "At least 8 characters"
+    },
+
+    "confirmPassword": {
+      "label": "Confirm password",
+      "placeholder": "Re-enter your password"
+    }
+  },
+
+  "validation": {
+    "displayName": {
+      "required": "Display name is required"
+    },
+
+    "username": {
+      "min": "Username must be at least 3 characters"
+    },
+
+    "password": {
+      "min": "Password must be at least 8 characters"
+    },
+
+    "confirmPassword": {
+      "required": "Please confirm your password",
+      "match": "Passwords do not match"
+    }
+  },
+
+  "actions": {
+    "createAccount": "Create administrator"
+  },
+
+  "errors": {
+    "setupTitle": "Setup could not be completed",
+    "initialization": "Unable to initialize the application. Please try again.",
+    "createAccount": "Failed to create the administrator account."
+  }
+}

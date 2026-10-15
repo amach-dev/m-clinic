@@ -1,0 +1,81 @@
+{
+  "title": "Rapports",
+
+  "subtitle": "Aperçu analytique et financier",
+
+  "actions": {
+    "refresh": "Actualiser",
+    "exportPdf": "Exporter en PDF"
+  },
+
+  "periods": {
+    "today": "Aujourd’hui",
+    "thisWeek": "Cette semaine",
+    "thisMonth": "Ce mois-ci",
+    "custom": "Personnalisé"
+  },
+
+  "filters": {
+    "from": "Du",
+    "to": "Au",
+    "applyRange": "Appliquer la période",
+    "invalidRange": "La date de début doit être antérieure ou égale à la date de fin."
+  },
+
+  "loading": "Chargement des rapports...",
+
+  "kpis": {
+    "revenue": "Revenus",
+    "visits": "Visites",
+    "appointments": "Rendez-vous",
+    "newPatients": "Nouveaux patients"
+  },
+
+  "sections": {
+    "revenueOverview": "Aperçu des revenus",
+    "appointmentBreakdown": "Répartition des rendez-vous",
+    "financialSummary": "Résumé financier",
+    "clinicalActivity": "Activité clinique"
+  },
+
+  "charts": {
+    "revenue": {
+        "noData": "Aucune donnée de revenus pour cette période.",
+        "ariaLabel": "Graphique des revenus"
+    },
+    "appointments": {
+        "noData": "Aucun rendez-vous pour cette période."
+    }
+  },
+
+  "financialSummary": {
+    "totalBilled": "Total facturé",
+    "paid": "Payé",
+    "outstanding": "Impayé"
+  },
+
+  "clinicalActivity": {
+    "total": "Activité totale",
+    "activities": {
+        "visits": "Visites",
+        "prescriptions": "Ordonnances",
+        "labOrders": "Demandes d’analyse"
+    }
+  },
+
+  "changes": {
+    "new": "Nouveau"
+  },
+
+  "pdf": {
+    "reportsAnalytics": "Rapports et analyses",
+    "reportPeriod": "Période du rapport",
+    "keyPerformanceIndicators": "Indicateurs clés de performance",
+    "financialClinicalSummary": "Résumé financier et clinique",
+    "generatedOn": "Généré le {{date}}",
+    "unknown": "Inconnu",
+    "errors": {
+      "reportDataRequired": "Les données du rapport sont requises"
+    }
+  }
+}

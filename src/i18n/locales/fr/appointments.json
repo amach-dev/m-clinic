@@ -1,0 +1,367 @@
+{
+  "statuses": {
+    "scheduled": "Planifié",
+    "completed": "Terminé",
+    "cancelled": "Annulé",
+    "noShow": "Absent"
+  },
+
+  "title": "Rendez-vous",
+  "totalRecords_one": "{{count}} rendez-vous",
+  "totalRecords_other": "{{count}} rendez-vous",
+
+  "actions": {
+    "newAppointment": "Nouveau rendez-vous",
+    "goBack": "Retour",
+    "createVisit": "Créer une visite",
+    "moreAppointmentActions": "Autres actions du rendez-vous",
+    "editAppointment": "Modifier le rendez-vous",
+    "deleteAppointment": "Supprimer le rendez-vous"
+  },
+
+  "errors": {
+    "database": "Erreur de base de données",
+    "notFound": "Rendez-vous introuvable",
+    "loadAppointment": "Impossible de charger le rendez-vous",
+    "appointmentNotFound": "Rendez-vous introuvable.",
+    "update": "Échec de la mise à jour du rendez-vous."
+  },
+
+  "dateNavigation": {
+    "previousDay": "Jour précédent",
+    "today": "Aujourd’hui",
+    "nextDay": "Jour suivant",
+    "selectDate": "Sélectionner une date"
+  },
+
+  "empty": {
+    "title": "Aucun rendez-vous prévu",
+    "description": "Vous avez une journée libre ou vous pouvez planifier un nouveau rendez-vous.",
+    "scheduleNow": "Planifier maintenant"
+  },
+
+  "modal": {
+    "title": "Planifier un rendez-vous",
+
+    "actions": {
+      "cancel": "Annuler",
+      "schedule": "Planifier"
+    },
+
+    "errors": {
+      "title": "Erreur",
+      "save": "Échec de l’enregistrement du rendez-vous."
+    },
+
+    "validation": {
+      "patientRequired": "Veuillez sélectionner un patient dans la liste."
+    },
+
+    "form": {
+      "patient": {
+        "label": "Patient",
+        "placeholder": "Rechercher ou sélectionner un patient..."
+      },
+
+      "time": {
+        "label": "Heure"
+      },
+
+      "date": {
+        "label": "Date"
+      },
+
+      "reason": {
+        "label": "Motif de la consultation",
+        "placeholder": "ex. Suivi, Fièvre, Contrôle"
+      },
+
+      "notes": {
+        "label": "Notes supplémentaires",
+        "placeholder": "Détails facultatifs..."
+      }
+    }
+  },
+
+  "editModal": {
+    "title": "Modifier le rendez-vous",
+
+    "actions": {
+      "cancel": "Annuler",
+      "update": "Mettre à jour le rendez-vous"
+    }
+
+  },
+
+  "validation": {
+    "appointmentDate": {
+      "required": "La date est obligatoire"
+    },
+
+    "appointmentTime": {
+      "required": "L’heure est obligatoire"
+    },
+
+    "reason": {
+      "required": "Le motif est obligatoire"
+    }
+  },
+
+  "header": {
+    "title": "Rendez-vous {{id}}",
+    "createdOn": "Créé le {{date}}"
+  },
+
+  "information": {
+    "title": "Informations du rendez-vous",
+    "patient": "Patient",
+    "viewPatientProfile": "Voir le profil du patient →",
+    "date": "Date",
+    "time": "Heure",
+    "reason": "Motif",
+    "defaultReason": "Visite générale",
+    "notes": "Notes",
+    "noNotes": "Aucune note fournie.",
+    "lastUpdated": "Dernière modification"
+  },
+
+  "visit": {
+    "diagnosis": "Diagnostic",
+    "noDiagnosis": "Aucun diagnostic enregistré.",
+    "notes": "Notes de visite",
+    "noNotes": "Aucune note de visite n’a été enregistrée.",
+    "createdOn": "Créée le",
+    "lastUpdated": "Dernière mise à jour",
+    "empty": {
+      "title": "Aucune visite créée",
+      "description": "Créez une visite lorsque le patient se présente au rendez-vous."
+    },
+    "create": {
+      "title": "Créer une visite",
+      "completedTitle": "Visite terminée",
+      "actions": {
+        "done": "Terminé",
+        "cancel": "Annuler",
+        "back": "Retour",
+        "continue": "Continuer",
+        "save": "Enregistrer la visite et générer la facture"
+      },
+      "success": {
+        "title": "Visite créée avec succès",
+        "description": "La visite a été enregistrée et le rendez-vous a été terminé."
+      },
+      "print": {
+        "title": "Imprimer les documents",
+        "description": "Imprimez les documents nécessaires pour cette visite.",
+        "prescription": "Imprimer l’ordonnance",
+        "labRequest": "Imprimer la demande d’analyse"
+      },
+      "summary": {
+        "visitTitle": "Résumé de la visite",
+        "diagnosis": "Diagnostic",
+        "laboratoryTests": "Analyses de laboratoire",
+        "medications": "Médicaments"
+      },
+      "errors": {
+        "unableToCreate": "Impossible de créer la visite"
+      },
+      "patient": {
+        "label": "Patient",
+        "unknown": "Patient inconnu"
+      },
+      "steps": {
+        "consultation": "Consultation",
+        "prescription": "Ordonnance",
+        "billing": "Facturation"
+      },
+      "consultation": {
+        "title": "Consultation",
+        "description": "Enregistrez le diagnostic et les notes cliniques de cette visite.",
+        "diagnosis": {
+          "label": "Diagnostic *",
+          "placeholder": "ex. Bronchite aiguë"
+        },
+        "notes": {
+          "label": "Notes de visite",
+          "placeholder": "Symptômes du patient, observations..."
+        }
+      },
+      "laboratory": {
+        "title": "Analyses de laboratoire",
+        "description": "Ajoutez les analyses demandées pendant la consultation.",
+        "testName": {
+          "label": "Nom de l’analyse",
+          "placeholder": "ex. Numération formule sanguine"
+        },
+        "instructions": {
+          "label": "Instructions",
+          "placeholder": "Instructions facultatives"
+        },
+        "remove": "Supprimer l’analyse",
+        "add": "Ajouter une analyse"
+      },
+      "prescription": {
+        "title": "Ordonnance",
+        "description": "Ajoutez les médicaments prescrits pendant cette visite.",
+        "medicineName": {
+          "label": "Nom du médicament",
+          "placeholder": "ex. Amoxicilline"
+        },
+        "dosage": {
+          "label": "Dosage",
+          "placeholder": "ex. 500 mg"
+        },
+        "frequency": {
+          "label": "Fréquence",
+          "placeholder": "ex. 2 fois par jour"
+        },
+        "duration": {
+          "label": "Durée",
+          "placeholder": "ex. 7 jours"
+        },
+        "quantity": {
+          "label": "Quantité",
+          "placeholder": "ex. 3"
+        },
+        "instructions": {
+          "label": "Instructions",
+          "placeholder": "Instructions facultatives"
+        },
+        "remove": "Supprimer le médicament",
+        "add": "Ajouter un médicament"
+      },
+      "billing": {
+        "title": "Vérification et facturation",
+        "description": "Vérifiez les informations de la visite et saisissez les frais de consultation.",
+        "divider": "Facturation",
+        "consultationFee": {
+          "label": "Frais de consultation *",
+          "placeholder": "0,00"
+        },
+        "hint": "Une facture impayée sera automatiquement créée lors de l’enregistrement de la visite."
+      }
+    }
+  },
+
+  "prescriptions": {
+    "count_one": "{{count}} médicament",
+    "count_other": "{{count}} médicaments",
+
+    "print": "Imprimer l’ordonnance",
+
+    "fields": {
+      "dosage": "Posologie",
+      "frequency": "Fréquence",
+      "quantity": "Quantité"
+    },
+
+    "instructions": {
+      "title": "Instructions"
+    },
+
+    "empty": {
+      "title": "Aucune ordonnance",
+      "description": "Les ordonnances apparaîtront ici après une visite."
+    }
+  },
+
+  "printPrescription": {
+    "htmlTitle": "Ordonnance – {{patient}}",
+    "patientInformation": "Informations du patient",
+    "patient": "Patient",
+    "age": "Âge",
+    "date": "Date",
+    "documentTitle": "Ordonnance",
+    "noMedication": "Aucun médicament prescrit.",
+    "for": "pendant {{duration}}",
+    "signature": "Signature",
+    "doctorPrefix": "Dr",
+    "doctor": "Médecin",
+    "tel": "Tél",
+    "address": "Adresse",
+    "ageUnits": {
+      "year_one": "{{count}} an",
+      "year_other": "{{count}} ans",
+      "month_one": "{{count}} mois",
+      "month_other": "{{count}} mois",
+      "day_one": "{{count}} jour",
+      "day_other": "{{count}} jours"
+    }
+  },
+
+  "labOrders": {
+    "count_one": "{{count}} analyse",
+    "count_other": "{{count}} analyses",
+
+    "print": "Imprimer la demande d’analyse",
+
+    "instructions": {
+      "title": "Instructions"
+    },
+
+    "empty": {
+      "title": "Aucune demande d’analyse",
+      "description": "Les demandes d’analyse apparaîtront ici après une visite."
+    }
+  },
+
+  "printLabRequest": {
+    "htmlTitle": "Demande d’analyse - {{patient}}",
+    "patientInformation": "Informations du patient",
+    "patient": "Patient",
+    "age": "Âge",
+    "date": "Date",
+    "documentTitle": "Demande d’analyse",
+    "noTests": "Aucune analyse de laboratoire demandée.",
+    "signature": "Signature",
+    "doctorPrefix": "Dr",
+    "doctor": "Médecin",
+    "tel": "Tél",
+    "address": "Adresse",
+    "ageUnits": {
+      "year_one": "{{count}} an",
+      "year_other": "{{count}} ans",
+      "month_one": "{{count}} mois",
+      "month_other": "{{count}} mois",
+      "day_one": "{{count}} jour",
+      "day_other": "{{count}} jours"
+    },
+    "errors": {
+      "noTests": "Aucune analyse de laboratoire à imprimer.",
+      "preparePrint": "Impossible de préparer la demande d’analyse pour l’impression."
+    }
+  },
+
+  "billing": {
+    "consultationFee": "Frais de consultation",
+    "paymentStatus": "Statut du paiement",
+    "paidAt": "Payé le",
+    "notPaidYet": "Pas encore payé",
+    "markAsPaid": "Marquer comme payé",
+
+    "status": {
+      "paid": "Payé",
+      "unpaid": "Impayé",
+      "unknown": "Inconnu"
+    },
+
+    "empty": {
+      "title": "Aucune facturation",
+      "description": "Les informations de facturation apparaîtront ici après une visite."
+    }
+  },
+
+  "tabs": {
+    "visit": "Visite",
+    "prescriptions": "Ordonnances",
+    "labOrders": "Demandes d’analyse",
+    "billing": "Facturation"
+  },
+
+  "deleteDialog": {
+    "title": "Supprimer le rendez-vous",
+    "description": "Voulez-vous vraiment supprimer ce rendez-vous ? Cette action est irréversible.",
+    "confirm": "Supprimer le rendez-vous",
+    "cancel": "Annuler"
+  }
+}

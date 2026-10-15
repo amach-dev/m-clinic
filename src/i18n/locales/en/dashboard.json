@@ -1,0 +1,45 @@
+{
+  "error": {
+    "title": "Dashboard Error"
+  },
+
+  "stats": {
+    "totalPatients": "Total Patients",
+    "todayAppointments": "Today's Appointments",
+    "monthlyRevenue": "Monthly Revenue",
+    "pendingBills": "Pending Bills"
+  },
+
+  "appointments": {
+    "title": "Upcoming Appointments",
+    "viewAll": "View All",
+    "empty": "No appointments scheduled for today."
+  },
+
+  "appointmentsTable": {
+    "columns": {
+      "time": "Time",
+      "patient": "Patient",
+      "type": "Type",
+      "status": "Status"
+    }
+  },
+
+  "activity": {
+    "title": "Recent Activity",
+    "empty": "No recent activity",
+
+    "actions": {
+      "visitCompleted": "Visit completed",
+      "paymentReceived": "Payment received",
+      "patientRegistered": "New patient registered",
+      "updated": "Updated"
+    },
+
+    "details": {
+      "visit": "{{name}} — Visit: {{diagnosis}}",
+      "payment": "{{name}} — Payment: {{amount}} D.A",
+      "patient": "{{name}}"
+    }
+  }
+}

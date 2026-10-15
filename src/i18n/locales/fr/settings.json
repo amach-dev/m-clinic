@@ -1,0 +1,392 @@
+{
+  "title": "Paramètres",
+  "description": "Gérez les préférences et les paramètres de votre clinique.",
+  "navigation": {
+    "ariaLabel": "Paramètres",
+    "sections": {
+      "general": "Général",
+      "access": "Accès",
+      "system": "Système"
+    },
+    "items": {
+      "clinic": "Clinique",
+      "appearance": "Apparence",
+      "users": "Utilisateurs",
+      "roles": "Rôles",
+      "notifications": "Notifications"
+    }
+  },
+
+  "clinic": {
+    "title": "Clinique",
+    "description": "Gérez les informations de votre clinique et ses horaires de travail.",
+    "loading": "Chargement des paramètres de la clinique...",
+
+    "messages": {
+      "saveErrorTitle": "Impossible d’enregistrer les modifications",
+      "successTitle": "Modifications enregistrées",
+      "successDescription": "Les paramètres de la clinique ont été mis à jour avec succès."
+    },
+
+    "information": {
+      "title": "Informations de la clinique",
+
+      "name": {
+        "label": "Nom de la clinique",
+        "placeholder": "Saisissez le nom de la clinique"
+      },
+
+      "phone": {
+        "label": "Téléphone",
+        "placeholder": "Saisissez le téléphone de la clinique"
+      },
+
+      "phone2": {
+        "label": "Téléphone 2",
+        "placeholder": "Saisissez le deuxième téléphone"
+      },
+
+      "slogan": {
+        "label": "Slogan",
+        "placeholder": "Saisissez le slogan de la clinique"
+      },
+
+      "address": {
+        "label": "Adresse",
+        "placeholder": "Saisissez l’adresse de la clinique"
+      }
+    },
+
+    "workingHours": {
+      "title": "Horaires de travail",
+      "openingTime": "Heure d’ouverture",
+      "closingTime": "Heure de fermeture"
+    },
+
+    "actions": {
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement..."
+    },
+
+    "logo": {
+      "title": "Logo de la clinique",
+      "hint": "PNG, JPG ou WebP. Taille maximale : 2 Mo.",
+      "previewAlt": "Aperçu du logo de la clinique",
+      "actions": {
+        "change": "Changer le logo",
+        "upload": "Télécharger le logo",
+        "remove": "Supprimer"
+      },
+      "errors": {
+        "invalidType": "Veuillez sélectionner une image PNG, JPG ou WebP.",
+        "tooLarge": "L’image du logo doit faire moins de 2 Mo.",
+        "readFailed": "Impossible de lire l’image sélectionnée."
+      }
+    }
+  },
+  "appearance": {
+    "title": "Apparence",
+    "description": "Personnalisez l’apparence du système de gestion de la clinique.",
+
+    "theme": {
+      "title": "Thème",
+
+      "colorTheme": {
+        "title": "Thème de couleur",
+        "description": "Choisissez l’apparence qui vous convient le mieux.",
+        "ariaLabel": "Thème de couleur"
+      },
+
+      "light": {
+        "title": "Clair",
+        "description": "Une apparence claire et lumineuse"
+      },
+
+      "dark": {
+        "title": "Sombre",
+        "description": "Plus agréable pour les yeux dans un environnement peu éclairé"
+      }
+    },
+
+    "language": {
+      "title": "Langue",
+      "interfaceTitle": "Langue de l’interface",
+      "description": "Choisissez la langue utilisée dans toute l’application.",
+      "ariaLabel": "Langue de l’interface",
+      "english": "Interface anglaise",
+      "french": "Interface française",
+      "arabic": "Interface arabe"
+    }
+  },
+
+  "users": {
+    "title": "Utilisateurs et rôles",
+    "description": "Gérez les utilisateurs et les accès au sein de la clinique.",
+
+    "actions": {
+      "add": "Ajouter un utilisateur",
+      "edit": "Modifier l’utilisateur",
+      "changePassword": "Changer le mot de passe",
+      "activate": "Activer",
+      "deactivate": "Désactiver",
+      "retry": "Réessayer"
+    },
+
+    "table": {
+      "title": "Utilisateurs",
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+
+    "search": {
+      "placeholder": "Rechercher des utilisateurs...",
+      "ariaLabel": "Rechercher des utilisateurs"
+    },
+
+    "empty": {
+      "search": "Aucun utilisateur ne correspond à votre recherche.",
+      "initial": "Aucun utilisateur trouvé."
+    },
+    "createModal": {
+      "title": "Ajouter un utilisateur",
+      "errorTitle": "Impossible de créer l’utilisateur",
+      "fields": {
+        "displayName": {
+          "label": "Nom d’affichage",
+          "placeholder": "Saisissez le nom d’affichage"
+        },
+        "username": {
+          "label": "Nom d’utilisateur",
+          "placeholder": "Saisissez le nom d’utilisateur"
+        },
+        "role": {
+          "label": "Rôle"
+        },
+        "password": {
+          "label": "Mot de passe",
+          "placeholder": "Saisissez le mot de passe",
+          "hint": "Le mot de passe doit comporter au moins 8 caractères."
+        }
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "create": "Créer l’utilisateur"
+      }
+    },
+    "editModal": {
+      "title": "Modifier l’utilisateur",
+      "errorTitle": "Impossible de modifier l’utilisateur",
+      "fields": {
+        "displayName": {
+          "label": "Nom d’affichage",
+          "placeholder": "Saisissez le nom d’affichage"
+        },
+        "username": {
+          "label": "Nom d’utilisateur",
+          "placeholder": "Saisissez le nom d’utilisateur"
+        },
+        "role": {
+          "label": "Rôle"
+        }
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "save": "Enregistrer les modifications"
+      }
+    },
+    "changePasswordModal": {
+      "title": "Modifier le mot de passe",
+      "errorTitle": "Impossible de modifier le mot de passe",
+      "userInfo": {
+        "user": "Utilisateur"
+      },
+      "fields": {
+        "password": {
+          "label": "Nouveau mot de passe",
+          "placeholder": "Saisissez le nouveau mot de passe",
+          "hint": "Le mot de passe doit contenir au moins 8 caractères."
+        },
+        "confirmPassword": {
+          "label": "Confirmer le mot de passe",
+          "placeholder": "Ressaisissez le nouveau mot de passe"
+        }
+      },
+      "validation": {
+        "passwordsDoNotMatch": "Les mots de passe ne correspondent pas"
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "change": "Modifier le mot de passe"
+      }
+    }
+  },
+  "roles": {
+  "title": "Rôles",
+  "description": "Gérez les autorisations attribuées à chaque rôle du système.",
+  "loading": "Chargement des rôles et des autorisations...",
+  "loadingPermissions": "Chargement des autorisations...",
+  "empty": "Aucun rôle trouvé.",
+
+  "tabs": {
+    "ariaLabel": "Rôles du système",
+    "users": "utilisateurs"
+  },
+
+  "actions": {
+    "retry": "Réessayer",
+    "selectAll": "Tout sélectionner",
+    "clearAll": "Tout désélectionner",
+    "reset": "Réinitialiser",
+    "saveChanges": "Enregistrer les modifications"
+  },
+
+  "success": {
+    "title": "Modifications enregistrées",
+    "description": "Les autorisations du rôle ont été mises à jour avec succès."
+  },
+
+  "errors": {
+    "loadOrSave": "Impossible de charger ou d'enregistrer les autorisations du rôle"
+  },
+
+  "names": {
+    "admin": "Administrateur",
+    "doctor": "Médecin",
+    "receptionist": "Réceptionniste"
+  },
+
+  "descriptions": {
+    "admin": "Accès complet au système de la clinique.",
+    "doctor": "Accès aux fonctionnalités cliniques et aux rendez-vous.",
+    "receptionist": "Accès aux patients et aux rendez-vous."
+  },
+
+  "groups": {
+    "dashboard": "Tableau de bord",
+    "patients": "Patients",
+    "appointments": "Rendez-vous",
+    "visits": "Consultations",
+    "prescriptions": "Ordonnances",
+    "labOrders": "Demande d’analyse",
+    "billing": "Facturation",
+    "reports": "Rapports",
+    "users": "Utilisateurs",
+    "settings": "Paramètres"
+  },
+
+  "permissions": {
+    "summary": {
+      "of": "sur",
+      "permissions": "autorisations",
+      "selected": "sélectionnées"
+    },
+
+    "labels": {
+
+      "patients": {
+        "view": "Voir les patients",
+        "create": "Créer des patients",
+        "edit": "Modifier les patients",
+        "delete": "Supprimer les patients"
+      },
+
+      "appointments": {
+        "view": "Voir les rendez-vous",
+        "create": "Créer des rendez-vous",
+        "edit": "Modifier les rendez-vous",
+        "delete": "Supprimer les rendez-vous"
+      },
+
+      "visits": {
+        "create": "Créer des consultations"
+      },
+
+      "prescriptions": {
+        "print": "Imprimer les ordonnances"
+      },
+
+      "labOrders": {
+        "print": "Imprimer les demandes des analyses"
+      },
+
+      "billing": {
+        "view": "Voir la facturation",
+        "edit": "Modifier la facturation",
+        "markAsPaid": "Marquer comme payé"
+      },
+
+      "reports": {
+        "view": "Voir les rapports"
+      },
+
+      "users": {
+        "view": "Voir les utilisateurs",
+        "create": "Créer des utilisateurs",
+        "edit": "Modifier les utilisateurs",
+        "delete": "Supprimer les utilisateurs"
+      },
+
+      "settings": {
+        "manage": "Gérer les paramètres"
+      }
+    },
+
+    "descriptions": {
+
+      "patients": {
+        "view": "Autorise la consultation des dossiers des patients.",
+        "create": "Autorise la création de nouveaux dossiers patients.",
+        "edit": "Autorise la modification des dossiers des patients.",
+        "delete": "Autorise la suppression des dossiers des patients."
+      },
+
+      "appointments": {
+        "view": "Autorise la consultation des rendez-vous.",
+        "create": "Autorise la création de nouveaux rendez-vous.",
+        "edit": "Autorise la modification des rendez-vous existants.",
+        "delete": "Autorise la suppression des rendez-vous."
+      },
+
+      "visits": {
+        "create": "Autorise la création de nouvelles consultations."
+      },
+
+      "prescriptions": {
+        "print": "Autorise l’impression des ordonnances."
+      },
+
+      "labOrders": {
+        "print": "Autorise l’impression des demandes d’analyses."
+      },
+
+      "billing": {
+        "view": "Autorise la consultation des dossiers de facturation.",
+        "edit": "Autorise la modification des dossiers de facturation.",
+        "markAsPaid": "Autorise le marquage des dossiers de facturation comme payés."
+      },
+
+      "reports": {
+        "view": "Autorise l'accès aux rapports et aux analyses de la clinique."
+      },
+
+      "users": {
+        "view": "Autorise la consultation des utilisateurs du système.",
+        "create": "Autorise la création de nouveaux comptes utilisateurs.",
+        "edit": "Autorise la modification des comptes utilisateurs existants.",
+        "delete": "Autorise la suppression des comptes utilisateurs."
+      },
+
+      "settings": {
+        "manage": "Autorise la modification et la gestion des paramètres du système."
+      }
+    }
+  }
+}
+}

@@ -1,0 +1,366 @@
+{
+  "statuses": {
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "noShow": "No Show"
+  },
+
+  "title": "Appointments",
+  "totalRecords_one": "{{count}} appointment",
+  "totalRecords_other": "{{count}} appointments",
+
+  "actions": {
+    "newAppointment": "New Appointment",
+    "goBack": "Go Back",
+    "createVisit": "Create Visit",
+    "moreAppointmentActions": "More appointment actions",
+    "editAppointment": "Edit Appointment",
+    "deleteAppointment": "Delete Appointment"
+  },
+
+  "errors": {
+    "database": "Database Error",
+    "notFound": "Appointment not found",
+    "loadAppointment": "Could not load appointment",
+    "appointmentNotFound": "Appointment not found.",
+    "update": "Failed to update appointment."
+  },
+
+  "dateNavigation": {
+    "previousDay": "Previous day",
+    "today": "Today",
+    "nextDay": "Next day",
+    "selectDate": "Select date"
+  },
+
+  "empty": {
+    "title": "No appointments scheduled",
+    "description": "You have a free day, or you can schedule a new appointment.",
+    "scheduleNow": "Schedule Now"
+  },
+
+  "modal": {
+    "title": "Schedule Appointment",
+
+    "actions": {
+      "cancel": "Cancel",
+      "schedule": "Schedule"
+    },
+
+    "errors": {
+      "title": "Error",
+      "save": "Failed to save appointment."
+    },
+
+    "validation": {
+      "patientRequired": "Please select a patient from the list."
+    },
+
+    "form": {
+      "patient": {
+        "label": "Patient",
+        "placeholder": "Search or select patient..."
+      },
+
+      "time": {
+        "label": "Time"
+      },
+
+      "date": {
+        "label": "Date"
+      },
+
+      "reason": {
+        "label": "Reason for Visit",
+        "placeholder": "e.g. Follow-up, Fever, Check-up"
+      },
+
+      "notes": {
+        "label": "Additional Notes",
+        "placeholder": "Optional details..."
+      }
+    }
+  },
+
+  "editModal": {
+    "title": "Edit Appointment",
+
+    "actions": {
+      "update": "Update Appointment",
+      "cancel": "Cancel"
+    }
+  },
+
+  "validation": {
+    "appointmentDate": {
+      "required": "Date is required"
+    },
+
+    "appointmentTime": {
+      "required": "Time is required"
+    },
+
+    "reason": {
+      "required": "Reason is required"
+    }
+  },
+
+  "header": {
+    "title": "Appointment {{id}}",
+    "createdOn": "Created on {{date}}"
+  },
+
+  "information": {
+    "title": "Appointment Information",
+    "patient": "Patient",
+    "viewPatientProfile": "View Patient Profile →",
+    "date": "Date",
+    "time": "Time",
+    "reason": "Reason",
+    "defaultReason": "General Visit",
+    "notes": "Notes",
+    "noNotes": "No notes provided.",
+    "lastUpdated": "Last Updated"
+  },
+
+  "visit": {
+    "diagnosis": "Diagnosis",
+    "noDiagnosis": "No diagnosis recorded.",
+    "notes": "Visit Notes",
+    "noNotes": "No visit notes were recorded.",
+    "createdOn": "Created on",
+    "lastUpdated": "Last Updated",
+    "empty": {
+      "title": "No visit created",
+      "description": "Create a visit when the patient attends the appointment."
+    },
+    "create": {
+      "title": "Create Visit",
+      "completedTitle": "Visit Completed",
+      "actions": {
+        "done": "Done",
+        "cancel": "Cancel",
+        "back": "Back",
+        "continue": "Continue",
+        "save": "Save Visit & Generate Bill"
+      },
+      "success": {
+        "title": "Visit Created Successfully",
+        "description": "The visit has been saved and the appointment has been completed."
+      },
+      "print": {
+        "title": "Print Documents",
+        "description": "Print the documents you need for this visit.",
+        "prescription": "Print Prescription",
+        "labRequest": "Print Lab Request"
+      },
+      "summary": {
+        "visitTitle": "Visit Summary",
+        "diagnosis": "Diagnosis",
+        "laboratoryTests": "Laboratory Tests",
+        "medications": "Medications"
+      },
+      "errors": {
+        "unableToCreate": "Unable to create visit"
+      },
+      "patient": {
+        "label": "Patient",
+        "unknown": "Unknown Patient"
+      },
+      "steps": {
+        "consultation": "Consultation",
+        "prescription": "Prescription",
+        "billing": "Billing"
+      },
+      "consultation": {
+        "title": "Consultation",
+        "description": "Record the diagnosis and clinical notes for this visit.",
+        "diagnosis": {
+          "label": "Diagnosis *",
+          "placeholder": "e.g. Acute bronchitis"
+        },
+        "notes": {
+          "label": "Visit Notes",
+          "placeholder": "Patient symptoms, observations..."
+        }
+      },
+      "laboratory": {
+        "title": "Laboratory Tests",
+        "description": "Add any tests requested during the consultation.",
+        "testName": {
+          "label": "Test Name",
+          "placeholder": "e.g. Complete Blood Count"
+        },
+        "instructions": {
+          "label": "Instructions",
+          "placeholder": "Optional instructions"
+        },
+        "remove": "Remove laboratory test",
+        "add": "Add Laboratory Test"
+      },
+      "prescription": {
+        "title": "Prescription",
+        "description": "Add medications prescribed during this visit.",
+        "medicineName": {
+          "label": "Medicine Name",
+          "placeholder": "e.g. Amoxicillin"
+        },
+        "dosage": {
+          "label": "Dosage",
+          "placeholder": "e.g. 500 mg"
+        },
+        "frequency": {
+          "label": "Frequency",
+          "placeholder": "e.g. 2x daily"
+        },
+        "duration": {
+          "label": "Duration",
+          "placeholder": "e.g. 7 days"
+        },
+        "quantity": {
+          "label": "Quantity",
+          "placeholder": "e.g. 3"
+        },
+        "instructions": {
+          "label": "Instructions",
+          "placeholder": "Optional instructions"
+        },
+        "remove": "Remove medication",
+        "add": "Add Medication"
+      },
+      "billing": {
+        "title": "Review & Billing",
+        "description": "Review the visit information and enter the consultation fee.",
+        "divider": "Billing",
+        "consultationFee": {
+          "label": "Consultation Fee *",
+          "placeholder": "0.00"
+        },
+        "hint": "An unpaid invoice will be automatically generated when the visit is saved."
+      }
+    }
+  },
+
+  "prescriptions": {
+    "count_one": "{{count}} medication",
+    "count_other": "{{count}} medications",
+
+    "print": "Print Prescription",
+
+    "fields": {
+      "dosage": "Dosage",
+      "frequency": "Frequency",
+      "quantity": "Quantity"
+    },
+
+    "instructions": {
+      "title": "Instructions"
+    },
+
+    "empty": {
+      "title": "No prescriptions",
+      "description": "Prescriptions will appear here after a visit."
+    }
+  },
+
+  "printPrescription": {
+    "htmlTitle": "Prescription – {{patient}}",
+    "patientInformation": "Patient Information",
+    "patient": "Patient",
+    "age": "Age",
+    "date": "Date",
+    "documentTitle": "Prescription",
+    "noMedication": "No medication prescribed.",
+    "for": "for {{duration}}",
+    "signature": "Signature",
+    "doctorPrefix": "Dr.",
+    "doctor": "Doctor",
+    "tel": "Tel",
+    "address": "Address",
+    "ageUnits": {
+      "year_one": "{{count}} year",
+      "year_other": "{{count}} years",
+      "month_one": "{{count}} month",
+      "month_other": "{{count}} months",
+      "day_one": "{{count}} day",
+      "day_other": "{{count}} days"
+    }
+  },
+
+  "labOrders": {
+    "count_one": "{{count}} lab order",
+    "count_other": "{{count}} lab orders",
+
+    "print": "Print Lab Request",
+
+    "instructions": {
+      "title": "Instructions"
+    },
+
+    "empty": {
+      "title": "No Lab Orders",
+      "description": "Lab orders will appear here after a visit."
+    }
+  },
+
+  "printLabRequest": {
+    "htmlTitle": "Laboratory Request - {{patient}}",
+    "patientInformation": "Patient Information",
+    "patient": "Patient",
+    "age": "Age",
+    "date": "Date",
+    "documentTitle": "Laboratory Request",
+    "noTests": "No laboratory tests requested.",
+    "signature": "Signature",
+    "doctorPrefix": "Dr.",
+    "doctor": "Doctor",
+    "tel": "Tel",
+    "address": "Address",
+    "ageUnits": {
+      "year_one": "{{count}} year",
+      "year_other": "{{count}} years",
+      "month_one": "{{count}} month",
+      "month_other": "{{count}} months",
+      "day_one": "{{count}} day",
+      "day_other": "{{count}} days"
+    },
+    "errors": {
+      "noTests": "There are no laboratory tests to print.",
+      "preparePrint": "Unable to prepare the laboratory request for printing."
+    }
+  },
+
+  "billing": {
+    "consultationFee": "Consultation Fee",
+    "paymentStatus": "Payment Status",
+    "paidAt": "Paid At",
+    "notPaidYet": "Not paid yet",
+    "markAsPaid": "Mark as Paid",
+
+    "status": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "unknown": "Unknown"
+    },
+
+    "empty": {
+      "title": "No billing",
+      "description": "Billing information will appear here after a visit."
+    }
+  },
+
+  "tabs": {
+    "visit": "Visit",
+    "prescriptions": "Prescriptions",
+    "labOrders": "Lab Orders",
+    "billing": "Billing"
+  },
+
+  "deleteDialog": {
+    "title": "Delete Appointment",
+    "description": "Are you sure you want to delete this appointment? This action cannot be undone.",
+    "confirm": "Delete Appointment",
+    "cancel": "Cancel"
+  }
+}

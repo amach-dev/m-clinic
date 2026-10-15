@@ -1,0 +1,185 @@
+{
+  "title": "Patients",
+
+  "header": {
+    "totalRecords_one": "{{count}} total record",
+    "totalRecords_other": "{{count}} total records"
+  },
+
+  "actions": {
+    "addPatient": "Add Patient",
+    "goBack": "Go Back",
+    "editPatient": "Edit Patient",
+    "morePatientActions": "More patient actions",
+    "deletePatient": "Delete Patient"
+  },
+
+  "errors": {
+    "database": "Database Error",
+    "loadPatient": "Could not load patient",
+    "patientNotFound": "Patient not found."
+  },
+
+  "search": {
+    "placeholder": "Search by name or phone...",
+    "focus": "Focus search"
+  },
+
+  "age": {
+    "units": {
+      "year": "y",
+      "month": "m",
+      "day": "d"
+    },
+
+    "year_one": "{{count}} year old",
+    "year_other": "{{count}} years old",
+    "month_one": "{{count}} month old",
+    "month_other": "{{count}} months old",
+    "day_one": "{{count}} day old",
+    "day_other": "{{count}} days old"
+  },
+
+  "patientMeta": {
+    "birthDate": "DOB: {{date}}"
+  },
+
+  "table": {
+    "columns": {
+      "patient": "Patient",
+      "phone": "Phone",
+      "balance": "Balance",
+      "added": "Added"
+    },
+
+    "empty": {
+      "search": "No patients match your search.",
+      "initial": "Get started by adding your first patient."
+    }
+  },
+
+  "modal": {
+    "title": "Register New Patient",
+
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save Patient"
+    },
+
+    "errors": {
+      "title": "Error",
+      "save": "Failed to save patient."
+    },
+
+    "form": {
+      "firstName": {
+        "label": "First Name",
+        "placeholder": "e.g. Ahmed"
+      },
+
+      "lastName": {
+        "label": "Last Name",
+        "placeholder": "e.g. Ali"
+      },
+
+      "gender": {
+        "label": "Gender",
+        "placeholder": "Select gender...",
+
+        "options": {
+          "male": "Male",
+          "female": "Female"
+        }
+      },
+
+      "birthDate": {
+        "label": "Date of Birth"
+      },
+
+      "phone": {
+        "label": "Phone Number",
+        "placeholder": "+966 5X XXX XXXX"
+      }
+    }
+  },
+
+  "editModal": {
+    "title": "Edit Patient",
+    "actions": {
+      "save": "Save Changes"
+    },
+    "form": {
+      "phone": {
+        "placeholder": "+213 ..."
+      }
+    }
+  },
+  "validation": {
+    "firstName": {
+      "min": "First name must be at least 2 characters"
+    },
+    "lastName": {
+      "required": "Last name is required"
+    },
+    "gender": {
+      "required": "Please select a gender"
+    },
+    "birthDate": {
+      "required": "Date of birth is required"
+    }
+  },
+
+  "stats": {
+    "totalAppointments": "Total Appointments",
+    "totalVisits": "Total Visits",
+    "outstandingBalance": "Outstanding Balance",
+    "upcomingAppointment": "Upcoming Appointment",
+    "noUpcomingAppointment": "None"
+  },
+
+  "tabs": {
+    "history": {
+      "title": "Medical History",
+
+      "columns": {
+        "date": "Date",
+        "reason": "Reason",
+        "diagnosis": "Diagnosis"
+      },
+
+      "noDiagnosis": "None recorded",
+      "empty": "No medical history yet."
+    },
+
+    "billing": {
+      "title": "Billing",
+
+      "columns": {
+        "date": "Date",
+        "reason": "Reason",
+        "amount": "Amount",
+        "status": "Status"
+      },
+
+      "actions": {
+        "markPaid": "Mark Paid"
+      },
+
+      "empty": "No billing records."
+    }
+  },
+
+  "billing": {
+    "status": {
+      "paid": "Paid",
+      "unpaid": "Unpaid"
+    }
+  },
+
+  "deleteDialog": {
+    "title": "Delete Patient",
+    "description": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+    "confirm": "Delete Patient",
+    "cancel": "Cancel"
+  }
+}

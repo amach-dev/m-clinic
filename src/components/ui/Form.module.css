@@ -1,0 +1,26 @@
+/* ============================================
+   FORM LAYOUT
+   ============================================ */
+
+/* 
+ * 2-column grid layout for forms. 
+ * Matches the 'layout-form' utility but scoped to the component.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4) var(--space-6);
+  width: 100%;
+}
+
+/* Spans a single form item across both columns */
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+/* Responsive: stack to 1 column on small widths */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

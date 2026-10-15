@@ -1,0 +1,115 @@
+/* ============================================
+   DASHBOARD PAGE
+   ============================================ */
+
+/* ── Row 1: Stats Grid ── */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.statSkeleton {
+  height: 120px;
+}
+
+/* ── Row 2: Main Content Grid ── */
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* ── Cards ── */
+
+.cardTable {
+  overflow: hidden; /* Ensures table fits flush */
+}
+
+.cardActivity {
+  margin-bottom: var(--space-6);
+}
+
+/* ── Right Column Inner Layout ── */
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   PURE CSS BAR CHART
+   ========================================== */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 100px 1fr 30px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.barLabel {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .barLabel {
+  color: var(--gray-400);
+}
+
+.barTrack {
+  height: 8px;
+  background-color: var(--gray-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .barTrack {
+  background-color: var(--gray-800);
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s var(--ease-spring);
+  min-width: 4px; /* Ensures tiny values are still visible */
+}
+
+.barValue {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--gray-700);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .barValue {
+  color: var(--gray-300);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1200px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "title": "Settings",
+  "description": "Manage your clinic preferences and settings.",
+  "navigation": {
+    "ariaLabel": "Settings",
+    "sections": {
+      "general": "General",
+      "access": "Access",
+      "system": "System"
+    },
+    "items": {
+      "clinic": "Clinic",
+      "appearance": "Appearance",
+      "users": "Users",
+      "roles": "Roles",
+      "notifications": "Notifications"
+    }
+  },
+
+  "clinic": {
+    "title": "Clinic",
+    "description": "Manage your clinic information and working hours.",
+    "loading": "Loading clinic settings...",
+
+    "messages": {
+      "saveErrorTitle": "Unable to save changes",
+      "successTitle": "Changes saved",
+      "successDescription": "Clinic settings have been updated successfully."
+    },
+
+    "information": {
+      "title": "Clinic Information",
+
+      "name": {
+        "label": "Clinic Name",
+        "placeholder": "Enter clinic name"
+      },
+
+      "phone": {
+        "label": "Phone",
+        "placeholder": "Enter clinic phone"
+      },
+
+      "phone2": {
+        "label": "Phone 2",
+        "placeholder": "Enter clinic phone 2"
+      },
+
+      "slogan": {
+        "label": "Slogan",
+        "placeholder": "Enter clinic slogan"
+      },
+
+      "address": {
+        "label": "Address",
+        "placeholder": "Enter clinic address"
+      }
+    },
+
+    "workingHours": {
+      "title": "Working Hours",
+      "openingTime": "Opening Time",
+      "closingTime": "Closing Time"
+    },
+
+    "actions": {
+      "save": "Save Changes",
+      "saving": "Saving..."
+    },
+
+    "logo": {
+      "title": "Clinic Logo",
+      "hint": "PNG, JPG, or WebP. Maximum 2 MB.",
+      "previewAlt": "Clinic logo preview",
+      "actions": {
+        "change": "Change Logo",
+        "upload": "Upload Logo",
+        "remove": "Remove"
+      },
+      "errors": {
+        "invalidType": "Please select a PNG, JPG, or WebP image.",
+        "tooLarge": "Logo image must be smaller than 2 MB.",
+        "readFailed": "Failed to read the selected image."
+      }
+    }
+  },
+
+  "appearance": {
+    "title": "Appearance",
+    "description": "Customize how the clinic management system looks.",
+
+    "theme": {
+      "title": "Theme",
+
+      "colorTheme": {
+        "title": "Color theme",
+        "description": "Choose the appearance that works best for you.",
+        "ariaLabel": "Color theme"
+      },
+
+      "light": {
+        "title": "Light",
+        "description": "Clean and bright appearance"
+      },
+
+      "dark": {
+        "title": "Dark",
+        "description": "Easier on the eyes in low light"
+      }
+    },
+
+    "language": {
+      "title": "Language",
+      "interfaceTitle": "Interface language",
+      "description": "Choose the language used throughout the application.",
+      "ariaLabel": "Interface language",
+      "english": "English interface",
+      "french": "French interface",
+      "arabic": "Arabic interface"
+    }
+  },
+
+  "users": {
+    "title": "Users & Roles",
+    "description": "Manage users and access within the clinic.",
+
+    "actions": {
+      "add": "Add User",
+      "edit": "Edit User",
+      "changePassword": "Change Password",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "retry": "Retry"
+    },
+
+    "table": {
+      "title": "Users",
+      "user": "User",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Actions"
+    },
+
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+
+    "search": {
+      "placeholder": "Search users...",
+      "ariaLabel": "Search users"
+    },
+
+    "empty": {
+      "search": "No users match your search.",
+      "initial": "No users found."
+    },
+
+    "createModal": {
+      "title": "Add User",
+      "errorTitle": "Unable to create user",
+      "fields": {
+        "displayName": {
+          "label": "Display Name",
+          "placeholder": "Enter display name"
+        },
+        "username": {
+          "label": "Username",
+          "placeholder": "Enter username"
+        },
+        "role": {
+          "label": "Role"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter password",
+          "hint": "Password must be at least 8 characters."
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "create": "Create User"
+      }
+    },
+
+    "editModal": {
+      "title": "Edit User",
+      "errorTitle": "Unable to update user",
+      "fields": {
+        "displayName": {
+          "label": "Display Name",
+          "placeholder": "Enter display name"
+        },
+        "username": {
+          "label": "Username",
+          "placeholder": "Enter username"
+        },
+        "role": {
+          "label": "Role"
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "save": "Save Changes"
+      }
+    },
+
+    "changePasswordModal": {
+      "title": "Change Password",
+      "errorTitle": "Unable to change password",
+      "userInfo": {
+        "user": "User"
+      },
+      "fields": {
+        "password": {
+          "label": "New Password",
+          "placeholder": "Enter new password",
+          "hint": "Password must be at least 8 characters."
+        },
+        "confirmPassword": {
+          "label": "Confirm Password",
+          "placeholder": "Re-enter new password"
+        }
+      },
+      "validation": {
+        "passwordsDoNotMatch": "Passwords do not match"
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "change": "Change Password"
+      }
+    }
+  },
+
+  "roles": {
+    "title": "Roles",
+    "description": "Manage permissions assigned to each system role.",
+    "loading": "Loading roles and permissions...",
+    "loadingPermissions": "Loading permissions...",
+    "empty": "No roles found.",
+
+    "tabs": {
+      "ariaLabel": "System roles",
+      "users": "users"
+    },
+
+    "actions": {
+      "retry": "Retry",
+      "selectAll": "Select all",
+      "clearAll": "Clear all",
+      "reset": "Reset",
+      "saveChanges": "Save changes"
+    },
+
+    "success": {
+      "title": "Changes saved",
+      "description": "Role permissions have been updated successfully."
+    },
+
+    "errors": {
+      "loadOrSave": "Unable to load or save role permissions"
+    },
+
+    "names": {
+      "admin": "Administrator",
+      "doctor": "Doctor",
+      "receptionist": "Receptionist"
+    },
+
+    "descriptions": {
+      "admin": "Full access to the clinic system.",
+      "doctor": "Access to clinical and appointment features.",
+      "receptionist": "Access to patients and appointments."
+    },
+
+    "groups": {
+      "dashboard": "Dashboard",
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "visits": "Visits",
+      "prescriptions": "Prescriptions",
+      "labOrders": "Lab Request",
+      "billing": "Billing",
+      "reports": "Reports",
+      "users": "Users",
+      "settings": "Settings"
+    },
+
+    "permissions": {
+      "summary": {
+        "of": "of",
+        "permissions": "permissions",
+        "selected": "selected"
+      },
+
+      "labels": {
+
+        "patients": {
+          "view": "View Patients",
+          "create": "Create Patients",
+          "edit": "Edit Patients",
+          "delete": "Delete Patients"
+        },
+
+        "appointments": {
+          "view": "View Appointments",
+          "create": "Create Appointments",
+          "edit": "Edit Appointments",
+          "delete": "Delete Appointments"
+        },
+
+        "visits": {
+          "create": "Create Visits"
+        },
+
+        "prescriptions": {
+          "print": "Print Prescriptions"
+        },
+
+        "labOrders": {
+          "print": "Print Lab Request"
+        },
+
+        "billing": {
+          "view": "View Billing",
+          "edit": "Edit Billing",
+          "markAsPaid": "Mark as Paid"
+        },
+
+        "reports": {
+          "view": "View Reports"
+        },
+
+        "users": {
+          "view": "View Users",
+          "create": "Create Users",
+          "edit": "Edit Users",
+          "delete": "Delete Users"
+        },
+
+        "settings": {
+          "manage": "Manage Settings"
+        }
+      },
+
+      "descriptions": {
+
+        "patients": {
+          "view": "Allows viewing patient records.",
+          "create": "Allows creating new patient records.",
+          "edit": "Allows editing patient records.",
+          "delete": "Allows deleting patient records."
+        },
+
+        "appointments": {
+          "view": "Allows viewing appointments.",
+          "create": "Allows creating new appointments.",
+          "edit": "Allows editing existing appointments.",
+          "delete": "Allows deleting appointments."
+        },
+
+        "visits": {
+          "create": "Allows creating new patient visits."
+        },
+
+        "prescriptions": {
+          "print": "Allows printing prescriptions."
+        },
+
+        "labOrders": {
+          "print": "Allows printing lab Request."
+        },
+
+        "billing": {
+          "view": "Allows viewing billing records.",
+          "edit": "Allows editing billing records.",
+          "markAsPaid": "Allows marking billing records as paid."
+        },
+
+        "reports": {
+          "view": "Allows viewing clinic reports and analytics."
+        },
+
+        "users": {
+          "view": "Allows viewing system users.",
+          "create": "Allows creating new user accounts.",
+          "edit": "Allows editing existing user accounts.",
+          "delete": "Allows deleting user accounts."
+        },
+
+        "settings": {
+          "manage": "Allows changing and managing system settings."
+        }
+      }
+    }
+  }
+}
