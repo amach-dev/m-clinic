@@ -1,0 +1,45 @@
+{
+  "error": {
+    "title": "Erreur du tableau de bord"
+  },
+
+  "stats": {
+    "totalPatients": "Nombre total de patients",
+    "todayAppointments": "Rendez-vous d’aujourd’hui",
+    "newPatientsThisMonth": "Nouveaux patients ce mois-ci",
+    "completedVisitsThisMonth": "Visites completes ce mois-ci"
+  },
+
+  "appointments": {
+    "title": "Prochains rendez-vous",
+    "viewAll": "Voir tout",
+    "empty": "Aucun rendez-vous prévu pour aujourd’hui."
+  },
+
+  "appointmentsTable": {
+    "columns": {
+      "time": "Heure",
+      "patient": "Patient",
+      "type": "Type",
+      "status": "Statut"
+    }
+  },
+
+  "activity": {
+    "title": "Activité récente",
+    "empty": "Aucune activité récente",
+
+    "actions": {
+      "visitCompleted": "Visite terminée",
+      "paymentReceived": "Paiement reçu",
+      "patientRegistered": "Nouveau patient inscrit",
+      "updated": "Mis à jour"
+    },
+
+    "details": {
+      "visit": "{{name}} — Visite : {{diagnosis}}",
+      "payment": "{{name}} — Paiement : {{amount}} D.A",
+      "patient": "{{name}}"
+    }
+  }
+}

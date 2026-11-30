@@ -1,0 +1,105 @@
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* ── Buttons ── */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  color: var(--gray-600);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+}
+
+:global([data-theme="dark"]) .btn {
+  color: var(--gray-400);
+}
+
+:global([data-theme="dark"]) .btn:hover:not(:disabled) {
+  background-color: var(--gray-800);
+  color: var(--gray-100);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Page Numbers ── */
+
+.pageBtn {
+  font-variant-numeric: tabular-nums;
+}
+
+.active {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  border-color: var(--primary-500);
+}
+
+.active:hover:not(:disabled) {
+  background-color: var(--primary-600);
+  color: #ffffff;
+}
+
+/* ── Dots ── */
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  user-select: none;
+}
+
+/* ── Info Text ── */
+
+.info {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  white-space: nowrap;
+}

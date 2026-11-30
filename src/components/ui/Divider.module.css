@@ -1,0 +1,48 @@
+/* ============================================
+   DIVIDER
+   ============================================ */
+
+/* ── Base Horizontal Rule ── */
+
+.base {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 0;
+}
+
+/* ── Sizes (Margins) ── */
+
+.sm { margin-top: var(--space-3); margin-bottom: var(--space-3); }
+.md { margin-top: var(--space-6); margin-bottom: var(--space-6); }
+.lg { margin-top: var(--space-8); margin-bottom: var(--space-8); }
+
+/* ── Labeled Divider (e.g. "OR") ── */
+
+.labeledWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.gap-sm { gap: var(--space-3); }
+.gap-md { gap: var(--space-4); }
+.gap-lg { gap: var(--space-6); }
+
+.line {
+  flex: 1;
+  height: 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--gray-500);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+:global([data-theme="dark"]) .label {
+  color: var(--gray-400);
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Billing",
+
+  "subtitle": "Manage billing records, amounts, and payment status.",
+
+  "errors": {
+    "title": "Billing Error"
+  },
+
+  "status": {
+    "all": "All",
+    "paid": "Paid",
+    "unpaid": "Unpaid"
+  },
+
+  "reason": {
+    "default": "General Visit"
+  },
+
+  "filters": {
+    "searchPatient": "Search patient",
+    "searchPlaceholder": "Search by patient name...",
+    "status": "Status",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "reset": "Reset",
+    "dateError": "The start date cannot be after the end date."
+  },
+
+  "table": {
+    "columns": {
+      "date": "Date",
+      "patient": "Patient",
+      "reason": "Reason",
+      "amount": "Amount",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "empty": "No billing records found."
+  },
+
+  "actions": {
+    "details": "Details",
+    "edit": "Edit",
+    "markPaid": "Mark Paid",
+    "cancel": "Cancel"
+  },
+
+  "confirmPayment": {
+    "title": "Mark bill as paid",
+    "description": "Mark the billing record for {{patient}} as paid for {{amount}}?",
+    "generic": "Are you sure you want to mark this bill as paid?"
+  },
+
+  "editAmount": {
+    "title": "Edit billing amount",
+    "save": "Save Amount"
+  },
+
+  "details": {
+    "title": "Billing Details",
+    "patient": "Patient",
+    "amount": "Amount",
+    "billingDate": "Billing Date",
+    "appointment": "Appointment",
+    "appointmentDate": "Appointment Date",
+    "reason": "Reason",
+    "paidAt": "Paid At",
+    "viewPatient": "View Patient",
+    "viewAppointment": "View Appointment"
+  }
+}

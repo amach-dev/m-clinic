@@ -1,0 +1,690 @@
+/* ============================================
+   CREATE VISIT MODAL
+   ============================================ */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: var(--space-4);
+}
+
+.sectionHeader h3 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sectionHeader p {
+  margin: var(--space-1) 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.errorWrapper {
+  margin-bottom: var(--space-5);
+}
+
+
+/* =========================================================
+   PATIENT HEADER
+   ========================================================= */
+
+.patientHeader {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-5);
+
+  padding: var(--space-3) var(--space-4);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  background: var(--surface-subtle);
+}
+
+.patientAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.patientInfo {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  flex: 1;
+}
+
+.patientLabel {
+  color: var(--text-tertiary);
+
+  font-size: 0.6875rem;
+  font-weight: 500;
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.patientName {
+  overflow: hidden;
+
+  color: var(--text-primary);
+
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appointmentInfo {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+
+  gap: 2px;
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-xs);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   WIZARD STEPPER
+   ========================================================= */
+
+.stepper {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  margin-bottom: var(--space-6);
+  padding: 0 var(--space-2);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  flex-shrink: 0;
+
+  color: var(--text-tertiary);
+
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  transition:
+    color 150ms ease;
+}
+
+.step.active {
+  color: var(--text-primary);
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
+
+  background: var(--surface-base);
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.step.active .stepNumber {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.stepLabel {
+  white-space: nowrap;
+}
+
+.stepLine {
+  flex: 1;
+
+  height: 1px;
+
+  margin: 0 var(--space-3);
+
+  background: var(--border-default);
+
+  transition: background-color 150ms ease;
+}
+
+.stepLine.completed {
+  background: var(--primary);
+}
+
+
+/* =========================================================
+   LABORATORY / PRESCRIPTION LIST
+   ========================================================= */
+
+.prescriptionList {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-3);
+
+  max-height: 400px;
+
+  overflow-y: auto;
+
+  padding: 2px var(--space-2) 2px 2px;
+}
+
+.medRow {
+  position: relative;
+
+  display: flex;
+
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  background: var(--surface-subtle);
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.medRow:hover {
+  border-color: var(--border-strong);
+
+  box-shadow: var(--shadow-xs);
+}
+
+:global([data-theme="dark"]) .medRow {
+  background: var(--surface-sunken);
+}
+
+.medIndex {
+  position: absolute;
+
+  top: -8px;
+  left: 12px;
+
+  min-width: 22px;
+
+  padding: 0 6px;
+
+  border-radius: var(--radius-sm);
+
+  background: var(--gray-300);
+  color: var(--gray-800);
+
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .medIndex {
+  background: var(--gray-700);
+  color: var(--gray-200);
+}
+
+.medFields {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-3);
+
+  min-width: 0;
+}
+
+.medInline {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: var(--space-3);
+}
+
+.removeBtn {
+  position: absolute;
+
+  top: var(--space-3);
+  right: var(--space-3);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border: 0;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--gray-400);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+}
+
+.removeBtn:hover:not(:disabled) {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.removeBtn:disabled {
+  opacity: 0.3;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ACTION ROW
+   ========================================================= */
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-3);
+
+  margin-top: var(--space-1);
+}
+
+
+/* =========================================================
+   BILLING SUMMARY
+   ========================================================= */
+
+.summary {
+  width: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  background: var(--surface-subtle);
+}
+
+.summaryHeader {
+  padding: var(--space-3) var(--space-4);
+
+  border-bottom: 1px solid var(--border-default);
+
+  background: var(--surface-sunken);
+}
+
+.summaryHeader h3 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-4);
+
+  min-height: 42px;
+
+  padding: var(--space-2) var(--space-4);
+
+  border-bottom: 1px solid var(--border-default);
+
+  font-size: 0.8125rem;
+}
+
+.summaryRow:last-child {
+  border-bottom: 0;
+}
+
+.summaryRow span {
+  color: var(--text-secondary);
+}
+
+.summaryRow strong {
+  max-width: 65%;
+
+  overflow: hidden;
+
+  color: var(--text-primary);
+
+  font-weight: 600;
+
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   BILLING HINT
+   ========================================================= */
+
+.billingHint {
+  max-width: 500px;
+
+  margin: calc(var(--space-2) * -1) 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SUCCESS STATE
+   ========================================================= */
+
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+
+  padding: var(--space-6) var(--space-4);
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: var(--space-4);
+
+  border: 1px solid var(--success);
+  border-radius: 50%;
+
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.successContent {
+  text-align: center;
+}
+
+.successContent h2 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.successContent p {
+  max-width: 440px;
+
+  margin: var(--space-2) auto 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   PRINT SECTION
+   ========================================================= */
+
+.printSection {
+  width: 100%;
+  max-width: 620px;
+
+  margin-top: var(--space-6);
+
+  padding: var(--space-5);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  background: var(--surface-subtle);
+}
+
+.printHeader {
+  margin-bottom: var(--space-4);
+}
+
+.printHeader h3 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.printHeader p {
+  margin: var(--space-1) 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.printActions {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-3);
+}
+
+
+/* =========================================================
+   SUCCESS SUMMARY
+   ========================================================= */
+
+.successSummary {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  width: 100%;
+  max-width: 620px;
+
+  margin-top: var(--space-5);
+
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+}
+
+.successSummary > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-1);
+
+  padding: var(--space-3) var(--space-4);
+
+  border-right: 1px solid var(--border-default);
+}
+
+.successSummary > div:last-child {
+  border-right: 0;
+}
+
+.successSummary span {
+  color: var(--text-tertiary);
+
+  font-size: 0.6875rem;
+  font-weight: 500;
+
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.successSummary strong {
+  color: var(--text-primary);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .patientHeader {
+    align-items: flex-start;
+  }
+
+  .appointmentInfo {
+    display: none;
+  }
+
+  .stepper {
+    padding: 0;
+  }
+
+  .step {
+    gap: var(--space-1);
+
+    font-size: 0.75rem;
+  }
+
+  .stepNumber {
+    width: 26px;
+    height: 26px;
+
+    font-size: 0.6875rem;
+  }
+
+  .stepLabel {
+    display: none;
+  }
+
+  .stepLine {
+    margin: 0 var(--space-2);
+  }
+
+  .medInline {
+    grid-template-columns: 1fr;
+  }
+
+  .actionRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .printActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .successSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .successSummary > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .successSummary > div:last-child {
+    border-bottom: 0;
+  }
+
+  .summaryRow {
+    align-items: flex-start;
+  }
+
+  .summaryRow strong {
+    max-width: 55%;
+  }
+}

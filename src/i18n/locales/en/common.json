@@ -1,0 +1,38 @@
+{
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "close": "Close",
+  "add": "Add",
+  "create": "Create",
+  "update": "Update",
+  "search": "Search",
+  "filter": "Filter",
+  "refresh": "Refresh",
+  "loading": "Loading...",
+  "yes": "Yes",
+  "no": "No",
+  "confirm": "Confirm",
+  "back": "Back",
+  "next": "Next",
+  "previous": "Previous",
+  "actions": "Actions",
+  "status": "Status",
+  "date": "Date",
+  "clockTime": "Time",
+  "name": "Name",
+  "phone": "Phone",
+  "email": "E-mail",
+  "address": "Address"
+  ,
+  "time": {
+    "justNow": "Just now",
+    "minute_one": "{{count}} minute ago",
+    "minute_other": "{{count}} minutes ago",
+    "hour_one": "{{count}} hour ago",
+    "hour_other": "{{count}} hours ago",
+    "day_one": "{{count}} day ago",
+    "day_other": "{{count}} days ago"
+  }
+}

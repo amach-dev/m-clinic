@@ -1,0 +1,93 @@
+/* ============================================
+   DASHBOARD PAGE
+   ============================================ */
+
+/* ── Row 1: KPI Stats ── */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  align-items: stretch;
+}
+
+.statSkeleton {
+  width: 100%;
+  min-height: 132px;
+  height: 100%;
+}
+
+/* ── Row 2: Main Content ── */
+
+.mainGrid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(280px, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* ── Cards ── */
+
+.cardTable {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cardActivity {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ── Right Column ── */
+
+.rightCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ============================================
+   RESPONSIVE LAYOUT
+   ============================================ */
+
+/* Tablets and smaller laptops */
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .statsGrid {
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .statSkeleton {
+    min-height: 112px;
+  }
+
+  .mainGrid {
+    gap: var(--space-4);
+  }
+
+  .rightCol {
+    gap: var(--space-4);
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .statsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

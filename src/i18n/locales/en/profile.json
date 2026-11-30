@@ -1,0 +1,93 @@
+
+{
+  "title": "My Profile",
+  "description": "Manage your personal information and account access.",
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "identity": {
+    "account": "Clinic account"
+  },
+  "avatar": {
+    "change": "Change photo",
+    "remove": "Remove photo"
+  },
+  "personalTitle": "Personal information",
+  "personalDescription": "Your personal details associated with this clinic account.",
+  "accountTitle": "Account information",
+  "accountDescription": "Information about your account and its security.",
+  "securityTitle": "Security",
+  "securityDescription": "Manage your account password.",
+  "permissionsTitle": "My permissions",
+  "permissionsDescription": "Access permissions currently assigned to your account.",
+  "fields": {
+    "displayName": "Display name",
+    "username": "Username",
+    "phone": "Phone number",
+    "role": "Role",
+    "status": "Account status",
+    "createdAt": "Account created",
+    "passwordUpdatedAt": "Password last changed"
+  },
+  "password": {
+    "title": "Change password",
+    "description": "Choose a strong password to protect your account.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "save": "Update password",
+    "successTitle": "Password updated",
+    "successMessage": "Your password was changed successfully.",
+    "passwordHint": "Use at least 8 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "errorTitle": "Unable to change password"
+  },
+  "permissions": {
+    "title": "My permissions",
+    "description": "These are the permissions currently effective for your account.",
+    "count": "{{count}} active permissions",
+    "empty": "No permissions are currently assigned to your account.",
+    "loading": "Loading permissions...",
+    "groups": {
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "visits": "Visits",
+      "prescriptions": "Prescriptions",
+      "labOrders": "Laboratory orders",
+      "billing": "Billing",
+      "reports": "Reports",
+      "users": "User management",
+      "settings": "Clinic settings",
+      "permissions": "Permission management"
+    },
+    "actions": {
+      "view": "View",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "print": "Print",
+      "pay": "Mark as paid",
+      "deactivate": "Activate and deactivate users",
+      "manage": "Manage",
+      "unknown": "Other access"
+    }
+  },
+  "actions": {
+    "edit": "Edit information",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "changePassword": "Change password",
+    "saving": "Saving..."
+  },
+  "feedback": {
+    "successTitle": "Profile updated",
+    "successMessage": "Your personal information was saved successfully.",
+    "error": "Unable to save your profile. Please try again."
+  },
+  "validation": {
+    "displayNameRequired": "Display name is required.",
+    "usernameRequired": "Username is required.",
+    "phoneLength": "Phone number must contain 10 characters.",
+    "passwordLength": "Password must contain at least 8 characters."
+  }
+}

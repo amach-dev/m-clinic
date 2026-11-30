@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.description {
+  margin: var(--space-1) 0 0;
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.cardBody {
+  min-width: 0;
+}
+
+.fileName {
+  overflow-wrap: anywhere;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.alertContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+:global([data-theme="dark"]) .title {
+  color: var(--gray-100);
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .header > button {
+    width: 100%;
+  }
+
+  .alertContent {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rowActions {
+    gap: var(--space-1);
+  }
+}

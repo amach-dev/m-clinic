@@ -1,0 +1,73 @@
+{
+  "title": "Facturation",
+
+  "subtitle": "Gérez les factures, les montants et le statut des paiements.",
+
+  "errors": {
+    "title": "Erreur de facturation"
+  },
+
+  "status": {
+    "all": "Tous",
+    "paid": "Payé",
+    "unpaid": "Impayé"
+  },
+
+  "reason": {
+    "default": "Visite générale"
+  },
+
+  "filters": {
+    "searchPatient": "Rechercher un patient",
+    "searchPlaceholder": "Rechercher par nom du patient...",
+    "status": "Statut",
+    "from": "Du",
+    "to": "Au",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "dateError": "La date de début ne peut pas être postérieure à la date de fin."
+  },
+
+  "table": {
+    "columns": {
+      "date": "Date",
+      "patient": "Patient",
+      "reason": "Motif",
+      "amount": "Montant",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "empty": "Aucune facture trouvée."
+  },
+
+  "actions": {
+    "details": "Détails",
+    "edit": "Modifier",
+    "markPaid": "Marquer payé",
+    "cancel": "Annuler"
+  },
+
+  "confirmPayment": {
+    "title": "Marquer la facture comme payée",
+    "description": "Marquer la facture de {{patient}} comme payée pour {{amount}} ?",
+    "generic": "Voulez-vous vraiment marquer cette facture comme payée ?"
+  },
+
+  "editAmount": {
+    "title": "Modifier le montant",
+    "save": "Enregistrer le montant"
+  },
+
+  "details": {
+    "title": "Détails de la facture",
+    "patient": "Patient",
+    "amount": "Montant",
+    "billingDate": "Date de facturation",
+    "appointment": "Rendez-vous",
+    "appointmentDate": "Date du rendez-vous",
+    "reason": "Motif",
+    "paidAt": "Payé le",
+    "viewPatient": "Voir le patient",
+    "viewAppointment": "Voir le rendez-vous"
+  }
+}

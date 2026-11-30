@@ -1,0 +1,120 @@
+/* ============================================
+   DROPDOWN MENU
+   ============================================ */
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  cursor: pointer;
+}
+
+/* ── Menu Panel ── */
+
+.menu {
+  position: fixed;
+  min-width: 224px;
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  z-index: var(--z-dropdown);
+  animation: dropdownFadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Items ── */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  color: var(--gray-700);
+  background: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+:global([data-theme="dark"]) .item {
+  color: var(--gray-300);
+}
+
+.item:hover {
+  background-color: var(--gray-100);
+}
+
+:global([data-theme="dark"]) .item:hover {
+  background-color: var(--gray-800);
+}
+
+/* Focus state for keyboard navigation */
+.item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Danger Variant ── */
+
+.itemDanger {
+  color: var(--danger);
+}
+
+:global([data-theme="dark"]) .itemDanger {
+  color: #fca5a5; /* Lighter red for dark mode */
+}
+
+.itemDanger:hover {
+  background-color: var(--danger-light);
+  color: var(--danger-dark);
+}
+
+:global([data-theme="dark"]) .itemDanger:hover {
+  background-color: rgba(220, 38, 38, 0.15);
+  color: #fca5a5;
+}
+
+/* ── Icon & Label ── */
+
+.itemIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.itemLabel {
+  flex: 1;
+  white-space: nowrap;
+}
+
+/* ── Divider ── */
+
+.divider {
+  height: 1px;
+  background-color: var(--border-default);
+  margin: var(--space-2) 0;
+}

@@ -1,0 +1,88 @@
+/* ============================================
+   ACTIVITY FEED
+   ============================================ */
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+/* ── Icon ── */
+
+.iconWrapper {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.registered { background-color: var(--primary-50); color: var(--primary-600); }
+.payment { background-color: var(--success-light); color: var(--success-dark); }
+.visit { background-color: var(--accent-50); color: var(--accent-600); }
+.update { background-color: var(--info-light); color: var(--info-dark); }
+
+:global([data-theme="dark"]) .create { background-color: rgba(12, 127, 212, 0.15); color: var(--primary-400); }
+:global([data-theme="dark"]) .payment { background-color: rgba(22, 163, 74, 0.15); color: #86efac; }
+:global([data-theme="dark"]) .complete { background-color: rgba(13, 148, 136, 0.15); color: var(--accent-400); }
+:global([data-theme="dark"]) .update { background-color: rgba(37, 99, 235, 0.15); color: #93c5fd; }
+
+/* ── Text ── */
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.action {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--gray-800);
+  margin: 0 0 2px 0;
+}
+
+:global([data-theme="dark"]) .action {
+  color: var(--gray-200);
+}
+
+.detail {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--gray-400);
+  font-size: var(--text-sm);
+  padding: var(--space-8) 0;
+}

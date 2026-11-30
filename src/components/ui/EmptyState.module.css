@@ -1,0 +1,59 @@
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-8);
+  text-align: center;
+}
+
+/* ── Icon ── */
+
+.icon {
+  width: 64px;
+  height: 64px;
+  color: var(--gray-300);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global([data-theme="dark"]) .icon {
+  color: var(--gray-600);
+}
+
+/* ── Typography ── */
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--gray-700);
+  margin: 0 0 var(--space-2) 0;
+  line-height: var(--leading-tight);
+}
+
+:global([data-theme="dark"]) .title {
+  color: var(--gray-200);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  max-width: 360px;
+  margin: 0 0 var(--space-6) 0;
+  line-height: var(--leading-normal);
+}
+
+/* ── Action Slot ── */
+
+.action {
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

@@ -1,0 +1,112 @@
+/* ============================================
+   ALERT
+   ============================================ */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  border: 1px solid transparent;
+  transition: opacity var(--duration-normal) var(--ease-default);
+}
+
+/* ── Inner Elements ── */
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-0-5);
+  color: inherit;
+}
+
+.message {
+  color: inherit;
+  line-height: var(--leading-normal);
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  opacity: 0.6;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    opacity var(--duration-fast) var(--ease-default);
+}
+
+.closeBtn:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+:global([data-theme="dark"]) .closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Variants ── */
+
+.info {
+  background-color: var(--info-light);
+  color: var(--info-dark);
+  border-color: rgba(37, 99, 235, 0.1);
+}
+
+:global([data-theme="dark"]) .info {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #93c5fd;
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.success {
+  background-color: var(--success-light);
+  color: var(--success-dark);
+  border-color: rgba(22, 163, 74, 0.1);
+}
+
+:global([data-theme="dark"]) .success {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #86efac;
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.warning {
+  background-color: var(--warning-light);
+  color: var(--warning-dark);
+  border-color: rgba(217, 119, 6, 0.1);
+}
+
+:global([data-theme="dark"]) .warning {
+  background-color: rgba(217, 119, 6, 0.1);
+  color: #fcd34d;
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+.danger {
+  background-color: var(--danger-light);
+  color: var(--danger-dark);
+  border-color: rgba(220, 38, 38, 0.1);
+}
+
+:global([data-theme="dark"]) .danger {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #fca5a5;
+  border-color: rgba(220, 38, 38, 0.2);
+}

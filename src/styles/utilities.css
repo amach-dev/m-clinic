@@ -1,0 +1,139 @@
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* ---- Visibility ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* ---- Cursor ---- */
+.cursor-pointer { cursor: pointer; }
+.cursor-default { cursor: default; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* ---- Pointer Events ---- */
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto  { pointer-events: auto; }
+
+/* ---- Border ---- */
+.border          { border: 1px solid var(--border-default); }
+.border-t        { border-top: 1px solid var(--border-default); }
+.border-b        { border-bottom: 1px solid var(--border-default); }
+.border-l        { border-left: 1px solid var(--border-default); }
+.border-r        { border-right: 1px solid var(--border-default); }
+.border-0        { border: 0; }
+
+.rounded-none { border-radius: var(--radius-none); }
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-xl   { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* ---- Shadow ---- */
+.shadow-xs { box-shadow: var(--shadow-xs); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-none { box-shadow: none; }
+
+/* ---- Background ---- */
+.bg-primary   { background-color: var(--primary-500); }
+.bg-success   { background-color: var(--success); }
+.bg-warning   { background-color: var(--warning); }
+.bg-danger    { background-color: var(--danger); }
+
+/* ---- Opacity ---- */
+.opacity-0   { opacity: 0; }
+.opacity-50  { opacity: 0.5; }
+.opacity-75  { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+/* ---- Transition ---- */
+.transition-none {
+  transition: none;
+}
+
+.transition-all {
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.transition-colors {
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+}
+
+/* ---- Z-Index ---- */
+.z-0     { z-index: 0; }
+.z-10    { z-index: 10; }
+.z-20    { z-index: 20; }
+.z-30    { z-index: 30; }
+.z-40    { z-index: 40; }
+.z-50    { z-index: 50; }
+
+/* ---- Isolation ---- */
+.isolate { isolation: isolate; }
+
+/* ---- Ring (outline replacement) ---- */
+.ring {
+  box-shadow: var(--focus-ring);
+}
+
+.ring-error {
+  box-shadow: var(--focus-ring-error);
+}
+
+/* ---- Clinic-specific utilities ---- */
+.patient-row--highlight {
+  background-color: #fffbeb;
+  border-left: 3px solid var(--warning);
+}
+
+[data-theme="dark"] .patient-row--highlight {
+  background-color: rgba(217, 119, 6, 0.08);
+}
+
+.today-indicator {
+  position: relative;
+}
+
+.today-indicator::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-500);
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--gray-400);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}

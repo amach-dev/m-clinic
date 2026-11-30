@@ -1,0 +1,85 @@
+/* ============================================
+   APPOINTMENTS PAGE
+   ============================================ */
+
+/* ── Date Navigation ── */
+
+.dateNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.dateBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dateBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--gray-600);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.dateBtn:hover {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+}
+
+:global([data-theme="dark"]) .dateBtn:hover {
+  background-color: var(--gray-800);
+  color: var(--gray-100);
+}
+
+.dateBtnActive {
+  background-color: var(--primary-50);
+  color: var(--primary-600);
+  border-color: var(--primary-200);
+}
+
+:global([data-theme="dark"]) .dateBtnActive {
+  background-color: rgba(12, 127, 212, 0.15);
+  color: var(--primary-400);
+  border-color: rgba(12, 127, 212, 0.3);
+}
+
+.dateInput {
+  padding: var(--space-1-5) var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  background-color: var(--surface-base);
+  cursor: pointer;
+}
+
+.dateInput:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Timeline List ── */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

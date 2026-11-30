@@ -1,0 +1,114 @@
+/* ============================================
+   APPOINTMENT ROW
+   ============================================ */
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  transition: 
+    border-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--primary-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  border-color: var(--primary-700);
+}
+
+/* تركيز لوحة المفاتيح */
+.card:focus-visible {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+
+
+.status-scheduled { border-left: 3px solid var(--status-scheduled); }
+.status-completed { border-left: 3px solid var(--status-completed); opacity: 0.8; }
+.status-cancelled { border-left: 3px solid var(--status-cancelled); opacity: 0.65; }
+.status-no-show { border-left: 3px solid var(--status-no-show); opacity: 0.65; }
+
+/* ── Time Block ── */
+
+.timeBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  padding-top: var(--space-3);
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--gray-900);
+}
+
+:global([data-theme="dark"]) .time {
+  color: var(--gray-50);
+}
+
+/* ── Vertical Line ── */
+
+.line {
+  width: 2px;
+  align-self: stretch;
+  background-color: var(--border-default);
+  border-radius: var(--radius-full);
+  margin: 4px 0;
+}
+
+/* ── Content ── */
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.contentTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+  gap: var(--space-3);
+}
+
+.patientName {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--primary-500);
+  margin: 0;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+.card:hover .patientName {
+  color: var(--primary-700);
+}
+
+:global([data-theme="dark"]) .card:hover .patientName {
+  color: var(--primary-300);
+}
+
+.reason {
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .reason {
+  color: var(--gray-300);
+}

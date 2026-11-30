@@ -1,0 +1,158 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.notificationTitle {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin: 0;
+  color: var(--gray-600);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.dataSection {
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-default);
+}
+
+.dataTitle {
+  margin: 0 0 var(--space-3);
+  color: var(--gray-800);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.dataList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.dataRow {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.dataRow:last-child {
+  border-bottom: 0;
+}
+
+.dataRow dt {
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.dataRow dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--gray-800);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.technicalSection {
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.technicalSection summary {
+  color: var(--gray-800);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.technicalText {
+  max-height: 240px;
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fallback,
+.copyError {
+  margin: var(--space-2) 0 0;
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.copyError {
+  color: var(--danger);
+}
+
+.technicalActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.copiedButton {
+  color: var(--success);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+:global([data-theme="dark"]) .notificationTitle {
+  color: var(--gray-100);
+}
+
+:global([data-theme="dark"]) .message {
+  color: var(--gray-300);
+}
+
+:global([data-theme="dark"]) .dataTitle,
+:global([data-theme="dark"]) .dataRow dd {
+  color: var(--gray-200);
+}
+
+:global([data-theme="dark"]) .technicalSection {
+  background: var(--surface-raised);
+}
+
+:global([data-theme="dark"]) .technicalSection summary {
+  color: var(--gray-200);
+}
+
+:global([data-theme="dark"]) .technicalText {
+  background: var(--gray-900);
+  color: var(--gray-200);
+}
+
+@media (max-width: 480px) {
+  .dataRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

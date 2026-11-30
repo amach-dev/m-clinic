@@ -1,0 +1,101 @@
+/* ============================================
+   TOGGLE
+   ============================================ */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ── Track ── */
+
+.track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background-color: var(--gray-300);
+  border-radius: var(--radius-full);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  flex-shrink: 0;
+}
+
+.track:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.track:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+:global([data-theme="dark"]) .track {
+  background-color: var(--gray-600);
+}
+
+/* Checked State */
+.track[data-checked] {
+  background-color: var(--primary-500);
+}
+
+.track[data-checked]:hover:not(:disabled) {
+  background-color: var(--primary-600);
+}
+
+/* ── Thumb ── */
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-spring);
+  pointer-events: none;
+}
+
+.track[data-checked] .thumb {
+  transform: translateX(18px);
+}
+
+/* ── Sizes ── */
+
+.sm {
+  width: 34px;
+  height: 18px;
+}
+
+.sm .thumb {
+  width: 14px;
+  height: 14px;
+  top: 2px;
+  left: 2px;
+}
+
+.sm[data-checked] .thumb {
+  transform: translateX(16px);
+}
+
+/* ── Label ── */
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  cursor: pointer;
+  user-select: none;
+}
+
+:global([data-theme="dark"]) .label {
+  color: var(--gray-300);
+}
+
+.labelDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

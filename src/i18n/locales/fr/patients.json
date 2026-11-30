@@ -1,0 +1,189 @@
+{
+  "title": "Patients",
+
+  "header": {
+    "totalRecords_one": "{{count}} dossier au total",
+    "totalRecords_other": "{{count}} dossiers au total"
+  },
+
+  "actions": {
+    "addPatient": "Ajouter un patient",
+    "goBack": "Retour",
+    "editPatient": "Modifier le patient",
+    "morePatientActions": "Autres actions du patient",
+    "deletePatient": "Supprimer le patient"
+  },
+
+  "errors": {
+    "database": "Erreur de base de données",
+    "loadPatient": "Impossible de charger le patient",
+    "patientNotFound": "Patient introuvable."
+  },
+
+  "search": {
+    "placeholder": "Rechercher par nom ou téléphone...",
+    "focus": "Activer la recherche"
+  },
+
+  "age": {
+    "units": {
+      "year": "a",
+      "month": "m",
+      "day": "j"
+    },
+
+    "year_one": "{{count}} an",
+    "year_other": "{{count}} ans",
+    "month_one": "{{count}} mois",
+    "month_other": "{{count}} mois",
+    "day_one": "{{count}} jour",
+    "day_other": "{{count}} jours"
+  },
+
+  "patientMeta": {
+    "birthDate": "Né(e) le {{date}}"
+  },
+
+  "table": {
+    "columns": {
+      "patient": "Patient",
+      "phone": "Téléphone",
+      "balance": "Solde",
+      "added": "Ajouté le"
+    },
+
+    "empty": {
+      "search": "Aucun patient ne correspond à votre recherche.",
+      "initial": "Commencez par ajouter votre premier patient."
+    }
+  },
+
+  "modal": {
+    "title": "Enregistrer un nouveau patient",
+
+    "actions": {
+      "cancel": "Annuler",
+      "save": "Enregistrer le patient"
+    },
+
+    "errors": {
+      "title": "Erreur",
+      "save": "Échec de l’enregistrement du patient."
+    },
+
+    "form": {
+      "firstName": {
+        "label": "Prénom",
+        "placeholder": "ex. Ahmed"
+      },
+
+      "lastName": {
+        "label": "Nom",
+        "placeholder": "ex. Ali"
+      },
+
+      "gender": {
+        "label": "Sexe",
+        "placeholder": "Sélectionner le sexe...",
+
+        "options": {
+          "male": "Homme",
+          "female": "Femme"
+        }
+      },
+
+      "birthDate": {
+        "label": "Date de naissance"
+      },
+
+      "phone": {
+        "label": "Numéro de téléphone",
+        "placeholder": "+213 5X XX XX XX"
+      }
+    }
+  },
+
+  "editModal": {
+    "title": "Modifier le patient",
+    "actions": {
+      "save": "Enregistrer les modifications"
+    },
+    "form": {
+      "phone": {
+        "placeholder": "+213 ..."
+      }
+    }
+  },
+
+  "validation": {
+    "firstName": {
+      "min": "Le prénom doit comporter au moins 2 caractères"
+    },
+
+    "lastName": {
+      "required": "Le nom est obligatoire"
+    },
+
+    "gender": {
+      "required": "Veuillez sélectionner un sexe"
+    },
+
+    "birthDate": {
+      "required": "La date de naissance est obligatoire"
+    }
+  },
+
+  "stats": {
+    "totalAppointments": "Total des rendez-vous",
+    "totalVisits": "Total des visites",
+    "outstandingBalance": "Solde impayé",
+    "upcomingAppointment": "Prochain rendez-vous",
+    "noUpcomingAppointment": "Aucun"
+  },
+
+  "tabs": {
+    "history": {
+      "title": "Historique médical",
+
+      "columns": {
+        "date": "Date",
+        "reason": "Motif",
+        "diagnosis": "Diagnostic"
+      },
+
+      "noDiagnosis": "Aucun diagnostic enregistré",
+      "empty": "Aucun historique médical pour le moment."
+    },
+
+    "billing": {
+      "title": "Facturation",
+
+      "columns": {
+        "date": "Date",
+        "reason": "Motif",
+        "amount": "Montant",
+        "status": "Statut"
+      },
+
+      "actions": {
+        "markPaid": "Marquer comme payé"
+      },
+
+      "empty": "Aucun enregistrement de facturation."
+    }
+  },
+
+  "billing": {
+    "status": {
+      "paid": "Payé",
+      "unpaid": "Impayé"
+    }
+  },
+
+  "deleteDialog": {
+    "title": "Supprimer le patient",
+    "description": "Voulez-vous vraiment supprimer {{name}} ? Cette action est irréversible.",
+    "confirm": "Supprimer le patient",
+    "cancel": "Annuler"
+  }
+}

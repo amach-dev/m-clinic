@@ -1,0 +1,206 @@
+import { useTranslation } from "react-i18next";
+import { NavLink } from "react-router-dom";
+
+import { useAuth } from "../../context/AuthContext";
+import styles from "./SettingsNav.module.css";
+
+const SETTINGS_SECTIONS = [
+  {
+    titleKey: "navigation.sections.general",
+    items: [
+      {
+        to: "/settings/clinic",
+        labelKey: "navigation.items.clinic",
+        icon: <ClinicIcon />,
+      },
+      {
+        to: "/settings/appearance",
+        labelKey: "navigation.items.appearance",
+        icon: <AppearanceIcon />,
+      },
+      {
+        to: "/settings/about",
+        labelKey: "navigation.items.about",
+        icon: <AboutIcon />,
+      },
+    ],
+  },
+  {
+    titleKey: "navigation.sections.access",
+    items: [
+      {
+        to: "/settings/users",
+        labelKey: "navigation.items.users",
+        icon: <UsersIcon />,
+        permission: "users.view",
+      },
+    ],
+  },
+  {
+    titleKey: "navigation.sections.system",
+    items: [
+      
+      {
+        to: "/settings/backups",
+        labelKey: "navigation.items.backups",
+        icon: <BackupsIcon />,
+        permission: "settings.manage",
+      },
+    ],
+  },
+];
+
+export default function SettingsNav() {
+  const { t } = useTranslation("settings");
+  const { can } = useAuth();
+
+  return (
+    <nav
+      className={styles.nav}
+      aria-label={t("navigation.ariaLabel")}
+    >
+      {SETTINGS_SECTIONS.filter((section) =>
+        section.items.some(
+          (item) => !item.permission || can(item.permission),
+        ),
+      ).map((section) => (
+        <section
+          key={section.titleKey}
+          className={styles.section}
+        >
+          <div className={styles.sectionTitle}>
+            {t(section.titleKey)}
+          </div>
+
+          <div className={styles.links}>
+            {section.items
+              .filter((item) => !item.permission || can(item.permission))
+              .map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `${styles.link} ${
+                      isActive
+                        ? styles.active
+                        : ""
+                    }`
+                  }
+                >
+                  <span
+                    className={styles.icon}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+
+                  <span
+                    className={styles.label}
+                  >
+                    {t(item.labelKey)}
+                  </span>
+                </NavLink>
+              ))}
+          </div>
+        </section>
+      ))}
+    </nav>
+  );
+}
+
+function ClinicIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 21h18" />
+      <path d="M5 21V7l7-4 7 4v14" />
+      <path d="M9 21v-6h6v6" />
+      <path d="M9 10h6" />
+      <path d="M12 7v6" />
+    </svg>
+  );
+}
+
+function AppearanceIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z" />
+    </svg>
+  );
+}
+
+
+
+function BackupsIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <ellipse cx="12" cy="5" rx="8" ry="3" />
+      <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+      <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </svg>
+  );
+}
+
+function UsersIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+}
+
+function AboutIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </svg>
+  );
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Mon profil",
+  "description": "Consultez et gérez vos informations personnelles et les accès à votre compte.",
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "identity": {
+    "account": "Compte clinique"
+  },
+  "avatar": {
+    "change": "Changer la photo",
+    "remove": "Supprimer la photo"
+  },
+  "personalTitle": "Informations personnelles",
+  "personalDescription": "Détails associés à votre compte clinique.",
+  "accountTitle": "Informations du compte",
+  "accountDescription": "Informations sur votre compte et sa sécurité.",
+  "securityTitle": "Sécurité",
+  "securityDescription": "Gérez le mot de passe de votre compte.",
+  "permissionsTitle": "Mes autorisations",
+  "permissionsDescription": "Autorisations actuellement attribuées à votre compte.",
+  "fields": {
+    "displayName": "Nom d’affichage",
+    "username": "Nom d’utilisateur",
+    "phone": "Numéro de téléphone",
+    "role": "Rôle",
+    "status": "Statut du compte",
+    "createdAt": "Compte créé le",
+    "passwordUpdatedAt": "Mot de passe modifié le"
+  },
+  "password": {
+    "title": "Modifier le mot de passe",
+    "description": "Choisissez un mot de passe sécurisé pour protéger votre compte.",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "save": "Mettre à jour le mot de passe",
+    "successTitle": "Mot de passe mis à jour",
+    "successMessage": "Votre mot de passe a été modifié avec succès.",
+    "passwordHint": "Utilisez au moins 8 caractères.",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "errorTitle": "Impossible de modifier le mot de passe"
+  },
+  "permissions": {
+    "title": "Mes autorisations",
+    "description": "Voici les autorisations actuellement actives pour votre compte.",
+    "count": "{{count}} autorisations actives",
+    "empty": "Aucune autorisation n’est actuellement attribuée à votre compte.",
+    "loading": "Chargement des autorisations...",
+    "groups": {
+      "patients": "Patients",
+      "appointments": "Rendez-vous",
+      "visits": "Visites",
+      "prescriptions": "Ordonnances",
+      "labOrders": "Analyses",
+      "billing": "Facturation",
+      "reports": "Rapports",
+      "users": "Gestion des utilisateurs",
+      "settings": "Paramètres de la clinique",
+      "permissions": "Gestion des autorisations"
+    },
+    "actions": {
+      "view": "Consulter",
+      "create": "Créer",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "print": "Imprimer",
+      "pay": "Marquer comme payé",
+      "deactivate": "Activer et désactiver les utilisateurs",
+      "manage": "Gérer",
+      "unknown": "Autre accès"
+    }
+  },
+  "actions": {
+    "edit": "Modifier les informations",
+    "cancel": "Annuler",
+    "save": "Enregistrer les modifications",
+    "changePassword": "Modifier le mot de passe",
+    "saving": "Enregistrement..."
+  },
+  "feedback": {
+    "successTitle": "Profil mis à jour",
+    "successMessage": "Vos informations personnelles ont été enregistrées avec succès.",
+    "error": "Impossible d’enregistrer votre profil. Veuillez réessayer."
+  },
+  "validation": {
+    "displayNameRequired": "Le nom d’affichage est requis.",
+    "usernameRequired": "Le nom d’utilisateur est requis.",
+    "phoneLength": "Le numéro de téléphone doit contenir 10 caractères.",
+    "passwordLength": "Le mot de passe doit contenir au moins 8 caractères."
+  }
+}

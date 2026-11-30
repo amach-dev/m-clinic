@@ -1,0 +1,100 @@
+{
+  "title": "Notifications",
+  "subtitle": "{{count}} notifications",
+  "unread": "{{count}} unread",
+  "markAllRead": "Mark all as read",
+  "loading": "Loading notifications...",
+  "headerLabel": "Notifications ({{count}} unread)",
+  "systemFeed": {
+    "eyebrow": "System center",
+    "description": "Important updates about your clinic system and services.",
+    "title": "System activity",
+    "count": "{{count}} notifications on this page"
+  },
+  "preview": {
+    "unreadCount": "{{count}} unread notifications",
+    "viewAll": "View all notifications",
+    "retry": "Retry"
+  },
+  "severity": {
+    "info": "Info",
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Error",
+    "neutral": "Other"
+  },
+  "events": {
+    "patientCreated": "Patient created",
+    "appointmentCreated": "Appointment created",
+    "billingPaid": "Payment received",
+    "visitCreated": "Visit created",
+    "userCreated": "User created",
+    "backupCompleted": "Backup completed",
+    "backupFailed": "Backup failed",
+    "storageWarning": "Storage warning",
+    "updateAvailable": "Update available",
+    "databaseRecovered": "Database recovered",
+    "unknown": "Notification"
+  },
+  "messages": {
+    "bySeverity": {
+      "success": "{{subject}} completed successfully.",
+      "error": "{{subject}} failed.",
+      "warning": "{{subject}} requires your attention.",
+      "info": "There is an update about {{subject}}.",
+      "neutral": "There is a new notification about {{subject}}."
+    },
+    "subjects": {
+      "patientCreated": "Patient registration",
+      "appointmentCreated": "Appointment creation",
+      "billingPaid": "Payment processing",
+      "visitCreated": "Visit recording",
+      "userCreated": "User account creation",
+      "backup": "Database backup",
+      "storage": "Clinic storage",
+      "update": "System update",
+      "databaseRecovery": "Database recovery",
+      "unknown": "A system event"
+    }
+  },
+  "emptyTitle": "You're all caught up",
+  "emptyDescription": "New system notifications will appear here.",
+  "errors": {
+    "title": "Notification issue"
+  },
+  "details": {
+    "title": "Notification details",
+    "close": "Close",
+    "dataTitle": "Additional details",
+    "createdAt": "Received",
+    "actor": "Performed by",
+    "backupTitle": "Backup details",
+    "backupType": "Backup type",
+    "fileName": "File name",
+    "fileSize": "File size",
+    "fileSizeUnits": {
+      "bytes": "bytes",
+      "kilobytes": "KB",
+      "megabytes": "MB",
+      "gigabytes": "GB"
+    },
+    "technicalTitle": "Technical details",
+    "copyTechnical": "Copy technical details",
+    "copied": "Copied",
+    "copyFailed": "Unable to copy technical details.",
+    "emptyValue": "Not available",
+    "noBackupDetails": "No backup details are available.",
+    "noTechnicalDetails": "No technical error details are available."
+  },
+  "item": {
+    "dateFallback": "Date unavailable",
+    "viewDetails": "View details"
+  },
+  "pagination": {
+    "label": "Notifications pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "goToPage": "Go to page {{page}}",
+    "page": "Page {{page}}"
+  }
+}

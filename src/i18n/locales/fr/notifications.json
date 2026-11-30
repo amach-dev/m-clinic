@@ -1,0 +1,100 @@
+{
+  "title": "Notifications",
+  "subtitle": "{{count}} notifications",
+  "unread": "{{count}} non lues",
+  "markAllRead": "Tout marquer comme lu",
+  "loading": "Chargement des notifications...",
+  "headerLabel": "Notifications ({{count}} non lues)",
+  "systemFeed": {
+    "eyebrow": "Centre système",
+    "description": "Mises à jour importantes concernant le système et les services de la clinique.",
+    "title": "Activité du système",
+    "count": "{{count}} notifications sur cette page"
+  },
+  "preview": {
+    "unreadCount": "{{count}} non lues",
+    "viewAll": "Voir toutes les notifications",
+    "retry": "Réessayer"
+  },
+  "severity": {
+    "info": "Info",
+    "success": "Succès",
+    "warning": "Avertissement",
+    "error": "Erreur",
+    "neutral": "Autre"
+  },
+  "events": {
+    "patientCreated": "Patient créé",
+    "appointmentCreated": "Rendez-vous créé",
+    "billingPaid": "Paiement reçu",
+    "visitCreated": "Consultation créée",
+    "userCreated": "Utilisateur créé",
+    "backupCompleted": "Sauvegarde terminée",
+    "backupFailed": "Échec de la sauvegarde",
+    "storageWarning": "Avertissement de stockage",
+    "updateAvailable": "Mise à jour disponible",
+    "databaseRecovered": "Base de données restaurée",
+    "unknown": "Notification"
+  },
+  "messages": {
+    "bySeverity": {
+      "success": "{{subject}} a abouti.",
+      "error": "{{subject}} a échoué.",
+      "warning": "{{subject}} nécessite votre attention.",
+      "info": "Une mise à jour concerne {{subject}}.",
+      "neutral": "Une nouvelle notification concerne {{subject}}."
+    },
+    "subjects": {
+      "patientCreated": "L’inscription d’un patient",
+      "appointmentCreated": "La création d’un rendez-vous",
+      "billingPaid": "Le traitement du paiement",
+      "visitCreated": "L’enregistrement d’une consultation",
+      "userCreated": "La création d’un compte utilisateur",
+      "backup": "La sauvegarde de la base de données",
+      "storage": "Le stockage de la clinique",
+      "update": "La mise à jour du système",
+      "databaseRecovery": "La récupération de la base de données",
+      "unknown": "Un événement système"
+    }
+  },
+  "emptyTitle": "Vous êtes à jour",
+  "emptyDescription": "Les nouvelles notifications système apparaîtront ici.",
+  "errors": {
+    "title": "Problème de notification"
+  },
+  "details": {
+    "title": "Détails de la notification",
+    "close": "Fermer",
+    "dataTitle": "Informations complémentaires",
+    "createdAt": "Reçue",
+    "actor": "Effectuée par",
+    "backupTitle": "Détails de la sauvegarde",
+    "backupType": "Type de sauvegarde",
+    "fileName": "Nom du fichier",
+    "fileSize": "Taille du fichier",
+    "fileSizeUnits": {
+      "bytes": "octets",
+      "kilobytes": "Ko",
+      "megabytes": "Mo",
+      "gigabytes": "Go"
+    },
+    "technicalTitle": "Détails techniques",
+    "copyTechnical": "Copier les détails techniques",
+    "copied": "Copié",
+    "copyFailed": "Impossible de copier les détails techniques.",
+    "emptyValue": "Non disponible",
+    "noBackupDetails": "Aucun détail de sauvegarde disponible.",
+    "noTechnicalDetails": "Aucun détail technique d’erreur disponible."
+  },
+  "item": {
+    "dateFallback": "Date indisponible",
+    "viewDetails": "Voir les détails"
+  },
+  "pagination": {
+    "label": "Pagination des notifications",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "goToPage": "Aller à la page {{page}}",
+    "page": "Page {{page}}"
+  }
+}

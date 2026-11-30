@@ -1,0 +1,240 @@
+/* ============================================
+   APPEARANCE SETTINGS
+   ============================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Header ── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--gray-900);
+}
+
+.description {
+  margin: 0;
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* ── Card ── */
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Section ── */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--gray-900);
+}
+
+.sectionDescription {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--gray-500);
+}
+
+/* ── Theme Options ── */
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 84px;
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default);
+}
+
+.option:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-sunken);
+}
+
+.option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.optionActive {
+  border-color: var(--primary-500);
+  background-color: var(--primary-50);
+}
+
+.optionActive:hover {
+  border-color: var(--primary-500);
+  background-color: var(--primary-50);
+}
+
+:global([data-theme="dark"]) .optionActive,
+:global([data-theme="dark"]) .optionActive:hover {
+  background-color: rgba(12, 127, 212, 0.12);
+}
+
+:global([data-theme="dark"]) .title,
+:global([data-theme="dark"]) .sectionTitle,
+:global([data-theme="dark"]) .optionTitle {
+  color: var(--gray-100);
+}
+
+/* ── Preview ── */
+
+.previewLight,
+.previewDark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 52px;
+  height: 42px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.previewLight {
+  background: #ffffff;
+  border: 1px solid var(--gray-200);
+}
+
+.previewLight span {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gray-200);
+}
+
+.previewLight span:first-child {
+  width: 65%;
+  background: var(--primary-500);
+}
+
+.previewLight span:last-child {
+  width: 45%;
+}
+
+.previewDark {
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.previewDark span {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  background: #334155;
+}
+
+.previewDark span:first-child {
+  width: 65%;
+  background: var(--primary-500);
+}
+
+.previewDark span:last-child {
+  width: 45%;
+}
+
+/* ── Option Content ── */
+
+.optionContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.optionTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--gray-900);
+}
+
+.optionDescription {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--gray-500);
+}
+
+/* ── Radio Indicator ── */
+
+.radio {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  position: relative;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
+}
+
+.optionActive .radio {
+  border-color: var(--primary-500);
+}
+
+.optionActive .radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: var(--radius-full);
+  background: var(--primary-500);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 640px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}

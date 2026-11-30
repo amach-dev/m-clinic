@@ -1,0 +1,216 @@
+/* ============================================
+   SIDEBAR
+   ============================================ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--surface-sidebar);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sidebar);
+  transition: width var(--duration-slow) var(--ease-default);
+  user-select: none;
+}
+
+.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+/* ── Brand ── */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  height: var(--header-height);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.collapsed .brand {
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-md);
+
+  background: var(--surface-sidebar);
+
+  color: #ffffff;
+
+  font-weight: var(--weight-bold);
+  font-size: var(--text-md);
+}
+
+.logoImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 3px;
+
+  border-radius: inherit;
+
+  background: transparent;
+}
+
+.logoFallback {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.brandName {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Navigation ── */
+
+.nav {
+  flex: 1;
+  padding: var(--space-2) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-3);
+}
+
+.sectionTitle {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.25);
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  white-space: nowrap;
+}
+
+/* ── Nav Item ── */
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+  margin-bottom: 2px;
+}
+
+.collapsed .navItem {
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.navItem:hover {
+  background-color: var(--surface-sidebar-hover);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.navItemActive {
+  background-color: var(--surface-sidebar-active);
+  color: #ffffff;
+}
+
+.navItemActive:hover {
+  background-color: var(--primary-600);
+  color: #ffffff;
+}
+
+.navIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navText {
+  flex: 1;
+}
+
+.navBadge {
+  margin-left: auto;
+  background-color: var(--danger);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Footer ── */
+
+.footer {
+  padding: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.collapseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: var(--text-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default);
+}
+
+.collapsed .collapseBtn span {
+  display: none;
+}
+
+.collapseBtn:hover {
+  background-color: var(--surface-sidebar-hover);
+  color: rgba(255, 255, 255, 0.8);
+}
