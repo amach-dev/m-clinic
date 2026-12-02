@@ -1,5 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import * as dashboardService from "../services/dashboardService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 export default function useDashboard() {
   const [stats, setStats] = useState(null);
@@ -9,8 +13,11 @@ export default function useDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const loadDashboard = useCallback(async () => {
-    setLoading(true);
+  const loadDashboard = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+    }
+
     setError(null);
 
     try {
@@ -24,22 +31,57 @@ export default function useDashboard() {
 
       setError(err.message || "Failed to load dashboard.");
 
-      setStats((prev) => prev || {
-        totalPatients: 0,
-        todayAppointments: 0,
-        newPatientsThisMonth: 0,
-        completedVisitsThisMonth: 0,
-      });
+      if (!silent) {
+        setStats((prev) => prev || {
+          totalPatients: 0,
+          todayAppointments: 0,
+          newPatientsThisMonth: 0,
+          completedVisitsThisMonth: 0,
+        });
 
-      setTodayAppointments([]);
-      setRecentActivity([]);
+        setTodayAppointments([]);
+        setRecentActivity([]);
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     loadDashboard();
+  }, [loadDashboard]);
+
+  useEffect(() => {
+    const dashboardEventTypes = new Set([
+      REALTIME_EVENTS.PATIENTS_CREATED,
+      REALTIME_EVENTS.PATIENTS_DELETED,
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+      REALTIME_EVENTS.APPOINTMENTS_DELETED,
+      REALTIME_EVENTS.BILLINGS_CREATED,
+      REALTIME_EVENTS.BILLINGS_UPDATED,
+      REALTIME_EVENTS.BILLINGS_PAY,
+      REALTIME_EVENTS.VISITS_CREATED,
+    ]);
+
+    const handleRealtimeEvent = (event) => {
+      if (!dashboardEventTypes.has(event.detail?.type)) {
+        return;
+      }
+
+      loadDashboard({ silent: true });
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [loadDashboard]);
 
   return {

@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { getPatientOptions } from "../services/patientService";
 import * as appointmentService from "../services/appointmentService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 export default function useAppointments() {
   const today = new Date().toISOString().split("T")[0];
@@ -42,6 +46,34 @@ export default function useAppointments() {
     setLoading(true);
     fetchAppointments(selectedDate);
   }, [selectedDate, fetchAppointments]);
+
+  useEffect(() => {
+    const appointmentEventTypes = new Set([
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+      REALTIME_EVENTS.APPOINTMENTS_DELETED,
+    ]);
+
+    const handleRealtimeEvent = (event) => {
+      if (!appointmentEventTypes.has(event.detail?.type)) {
+        return;
+      }
+
+      fetchAppointments(selectedDate);
+    };
+
+    window.addEventListener(
+      REALTIME_EVENT_NAME,
+      handleRealtimeEvent
+    );
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent
+      );
+    };
+  }, [fetchAppointments, selectedDate]);
 
   // 2. Fetch Patient Options for Dropdown (Simple fetch -> Hook calls Repo directly)
   const [patientOptions, setPatientOptions] = useState([]);

@@ -41,7 +41,7 @@ export default function AppointmentRow({
       {/* Time */}
       <div className={styles.timeBlock}>
         <span className={styles.time}>
-          {appointment.appointmentTime}
+          {appointment.formattedTime}
         </span>
       </div>
 

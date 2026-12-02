@@ -1,6 +1,10 @@
 
 import { useState, useEffect, useCallback } from "react";
 import * as userService from "../services/userService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 function getErrorMessage(error) {
   const detail = error.response?.data?.detail;
@@ -24,8 +28,11 @@ export default function useUsers() {
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
+  const fetchData = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+    }
+
     setError(null);
 
     try {
@@ -40,12 +47,39 @@ export default function useUsers() {
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     fetchData();
+  }, [fetchData]);
+
+  useEffect(() => {
+    const userEventTypes = new Set([
+      REALTIME_EVENTS.USERS_PERMISSIONS_UPDATED,
+      REALTIME_EVENTS.USERS_CREATED,
+      REALTIME_EVENTS.USERS_UPDATED,
+    ]);
+
+    const handleRealtimeEvent = (event) => {
+      if (!userEventTypes.has(event.detail?.type)) {
+        return;
+      }
+
+      fetchData({ silent: true });
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [fetchData]);
 
   const executeMutation = useCallback(

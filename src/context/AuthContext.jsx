@@ -13,6 +13,13 @@ import {
 } from "../services/authService";
 
 
+import api, {
+  getServerBaseUrl,
+} from "../api/api";
+import {
+  REALTIME_CONNECTED_EVENT_NAME,
+  REALTIME_EVENT_NAME,
+} from "../constants/realtimeEvents";
 const AuthContext = createContext(null);
 
 const ACCESS_TOKEN_KEY = "clinic_access_token";
@@ -131,6 +138,167 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+
+  // Manage one WebSocket connection per authenticated user.
+useEffect(() => {
+  const userId = user?.id;
+
+  if (!userId) {
+    return;
+  }
+
+  let disposed = false;
+  let socket = null;
+
+  let reconnectTimer = null;
+  let heartbeatTimer = null;
+
+  let reconnectDelay = 3000;
+
+  function scheduleReconnect() {
+    if (disposed || reconnectTimer !== null) {
+      return;
+    }
+
+    reconnectTimer = window.setTimeout(() => {
+      reconnectTimer = null;
+      connect();
+    }, reconnectDelay);
+
+    // Gradually increase delay, up to 30 seconds.
+    reconnectDelay = Math.min(
+      reconnectDelay * 2,
+      30000
+    );
+  }
+
+  async function connect() {
+    try {
+      // Request a fresh WebSocket ticket using Axios.
+      const response = await api.post("/realtime/ticket");
+
+      if (disposed) {
+        return;
+      }
+
+      const serverUrl = getServerBaseUrl();
+
+      if (!serverUrl) {
+        throw new Error("Server address is not configured.");
+      }
+
+      const wsUrl = new URL("/realtime/ws", serverUrl);
+
+      wsUrl.protocol =
+        wsUrl.protocol === "https:"
+          ? "wss:"
+          : "ws:";
+
+      wsUrl.searchParams.set(
+        "ticket",
+        response.data.ticket
+      );
+
+      const currentSocket = new WebSocket(
+        wsUrl.toString()
+      );
+
+      socket = currentSocket;
+
+      currentSocket.onopen = () => {
+        if (disposed) {
+          currentSocket.close();
+          return;
+        }
+
+        reconnectDelay = 3000;
+
+        // Keep the connection alive.
+        heartbeatTimer = window.setInterval(() => {
+          if (
+            currentSocket.readyState === WebSocket.OPEN
+          ) {
+            currentSocket.send("ping");
+          }
+        }, 25000);
+
+        window.dispatchEvent(
+          new Event(REALTIME_CONNECTED_EVENT_NAME)
+        );
+      };
+
+      currentSocket.onmessage = (event) => {
+        if (event.data === "pong") {
+          return;
+        }
+
+        try {
+          const realtimeEvent = JSON.parse(event.data);
+
+          window.dispatchEvent(
+            new CustomEvent(REALTIME_EVENT_NAME, {
+              detail: realtimeEvent,
+            })
+          );
+        } catch {
+          console.warn(
+            "Invalid realtime event received:",
+            event.data
+          );
+        }
+      };
+
+      currentSocket.onclose = () => {
+        if (socket === currentSocket) {
+          socket = null;
+        }
+
+        if (heartbeatTimer !== null) {
+          clearInterval(heartbeatTimer);
+          heartbeatTimer = null;
+        }
+
+        window.dispatchEvent(
+          new Event("clinic:realtime-disconnected")
+        );
+
+        scheduleReconnect();
+      };
+
+      currentSocket.onerror = () => {
+        currentSocket.close();
+      };
+
+    } catch (error) {
+      console.warn(
+        "Realtime connection failed:",
+        error
+      );
+
+      scheduleReconnect();
+    }
+  }
+
+  connect();
+
+  return () => {
+    disposed = true;
+
+    if (reconnectTimer !== null) {
+      clearTimeout(reconnectTimer);
+    }
+
+    if (heartbeatTimer !== null) {
+      clearInterval(heartbeatTimer);
+    }
+
+    if (socket) {
+      socket.close();
+      socket = null;
+    }
+  };
+
+}, [user?.id]);
 
   async function login(username, password) {
   clearTokens();

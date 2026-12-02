@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import * as appointmentService from "../services/appointmentService";
 import * as billingService from "../services/billingService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 export default function useAppointmentDetails(appointmentId) {
   const [data, setData] = useState(null);
@@ -77,6 +81,39 @@ export default function useAppointmentDetails(appointmentId) {
 
   useEffect(() => {
     fetchDetails(true);
+  }, [fetchDetails]);
+
+  useEffect(() => {
+    const handleRealtimeEvent = (event) => {
+      if (
+        ![
+          REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+          REALTIME_EVENTS.APPOINTMENTS_DELETED,
+          REALTIME_EVENTS.PATIENTS_UPDATED,
+          REALTIME_EVENTS.VISITS_CREATED,
+          REALTIME_EVENTS.PRESCRIPTIONS_CREATED,
+          REALTIME_EVENTS.LAB_ORDERS_CREATED,
+          REALTIME_EVENTS.BILLINGS_CREATED,
+          REALTIME_EVENTS.BILLINGS_UPDATED,
+          REALTIME_EVENTS.BILLINGS_PAY,
+        ].includes(
+          event.detail?.type,
+        )
+      ) {
+        return;
+      }
+
+      fetchDetails(false);
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [fetchDetails]);
 
   const updateStatus = async (appointment, newStatus) => {

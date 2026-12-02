@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { settingsService } from "../services/settingsService";
 import { SETTINGS_KEYS } from "../constants/settingsKeys";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 const DEFAULT_SETTINGS = {
   clinicName: "",
@@ -66,8 +70,11 @@ export default function useSettings() {
     [clearErrorTimer],
   );
 
-  const loadSettings = useCallback(async () => {
-    setLoading(true);
+  const loadSettings = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+    }
+
     clearErrorTimer();
     setError(null);
 
@@ -92,7 +99,9 @@ export default function useSettings() {
     } catch (err) {
       showError(err?.message || "Failed to load clinic settings");
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, [clearErrorTimer, showError]);
 
@@ -104,6 +113,25 @@ export default function useSettings() {
       clearErrorTimer();
     };
   }, [loadSettings, clearSuccessTimer, clearErrorTimer]);
+
+  useEffect(() => {
+    const handleRealtimeEvent = (event) => {
+      if (event.detail?.type !== REALTIME_EVENTS.SETTINGS_UPDATED) {
+        return;
+      }
+
+      loadSettings({ silent: true });
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
+  }, [loadSettings]);
 
   const updateSettings = useCallback(
     async (values) => {

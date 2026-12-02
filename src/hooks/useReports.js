@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { getReports } from "../services/reportService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 const DEFAULT_PERIOD = {
   startDate: null,
@@ -12,7 +16,7 @@ export default function useReports(period = DEFAULT_PERIOD) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const loadReports = useCallback(async () => {
+  const loadReports = useCallback(async ({ silent = false } = {}) => {
     if (!period?.startDate || !period?.endDate) {
       setReport(null);
       setLoading(false);
@@ -20,7 +24,10 @@ export default function useReports(period = DEFAULT_PERIOD) {
     }
 
     try {
-      setLoading(true);
+      if (!silent) {
+        setLoading(true);
+      }
+
       setError(null);
 
       const data = await getReports(period);
@@ -30,12 +37,47 @@ export default function useReports(period = DEFAULT_PERIOD) {
       console.error("Failed to load reports:", err);
       setError(err?.message || "Failed to load reports");
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, [period?.startDate, period?.endDate]);
 
   useEffect(() => {
     loadReports();
+  }, [loadReports]);
+
+  useEffect(() => {
+    const reportEventTypes = new Set([
+      REALTIME_EVENTS.PATIENTS_CREATED,
+      REALTIME_EVENTS.PATIENTS_DELETED,
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+      REALTIME_EVENTS.APPOINTMENTS_DELETED,
+      REALTIME_EVENTS.BILLINGS_CREATED,
+      REALTIME_EVENTS.BILLINGS_UPDATED,
+      REALTIME_EVENTS.BILLINGS_PAY,
+      REALTIME_EVENTS.PRESCRIPTIONS_CREATED,
+      REALTIME_EVENTS.LAB_ORDERS_CREATED,
+      REALTIME_EVENTS.VISITS_CREATED,
+    ]);
+
+    const handleRealtimeEvent = (event) => {
+      if (!reportEventTypes.has(event.detail?.type)) {
+        return;
+      }
+
+      loadReports({ silent: true });
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [loadReports]);
 
   return {

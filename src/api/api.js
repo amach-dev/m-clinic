@@ -1,19 +1,67 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://localhost:8000";
+const SERVER_URL_KEY = "clinic_server_url";
+
+// localhost يُستخدم في بيئة التطوير فقط.
+const DEVELOPMENT_API_URL = import.meta.env.DEV
+  ? "http://localhost:8000"
+  : null;
+
+export function normalizeServerUrl(value) {
+  const input = String(value || "").trim();
+
+  if (!input) {
+    throw new Error("Server address is required.");
+  }
+
+  let url;
+
+  try {
+    url = new URL(input);
+  } catch {
+    throw new Error("Invalid server address.");
+  }
+
+  if (!["http:", "https:"].includes(url.protocol)) {
+    throw new Error("Server URL must use HTTP or HTTPS.");
+  }
+
+  if (
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error("Invalid server address format.");
+  }
+
+  if (url.pathname !== "/" && url.pathname !== "") {
+    throw new Error("Server URL must not contain an API path.");
+  }
+
+  return url.origin;
+}
+
+export function getServerBaseUrl() {
+  const savedUrl = localStorage.getItem(SERVER_URL_KEY);
+
+  if (savedUrl) {
+    try {
+      return normalizeServerUrl(savedUrl);
+    } catch {
+      return null;
+    }
+  }
+
+  return DEVELOPMENT_API_URL;
+}
 
 const ACCESS_TOKEN_KEY = "clinic_access_token";
 const REFRESH_TOKEN_KEY = "clinic_refresh_token";
 
-const api = axios.create({
-  baseURL: API_BASE_URL,
-});
+const api = axios.create();
 
-// Separate Axios instance.
-// Refresh requests must not pass through the main response interceptor.
-const refreshClient = axios.create({
-  baseURL: API_BASE_URL,
-});
+const refreshClient = axios.create();
 
 let refreshPromise = null;
 
@@ -44,6 +92,20 @@ function clearTokens() {
       new Event("clinic:session-expired")
     );
   }
+}
+
+export function saveServerBaseUrl(value) {
+  const newUrl = normalizeServerUrl(value);
+  const previousUrl = getServerBaseUrl();
+
+  // عند تغيير الخادم يجب عدم استخدام Tokens الخادم السابق.
+  if (previousUrl && previousUrl !== newUrl) {
+    clearTokens();
+  }
+
+  localStorage.setItem(SERVER_URL_KEY, newUrl);
+
+  return newUrl;
 }
 
 function setAuthorization(config, token) {
@@ -116,6 +178,17 @@ function getAuthorizationToken(config) {
 // Attach the current Access Token, refreshing first when it is missing.
 api.interceptors.request.use(
   async (config) => {
+    const serverUrl = getServerBaseUrl();
+
+    if (!serverUrl) {
+      throw new Error(
+        "Server address is not configured. Please configure the clinic server."
+      );
+    }
+
+    config.baseURL = serverUrl;
+
+
     if (isRefreshExcluded(config)) {
       return config;
     }
@@ -198,5 +271,21 @@ api.interceptors.response.use(
     }
   }
 );
+
+refreshClient.interceptors.request.use(
+  (config) => {
+    const serverUrl = getServerBaseUrl();
+
+    if (!serverUrl) {
+      throw new Error("Server address is not configured.");
+    }
+
+    config.baseURL = serverUrl;
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 
 export default api;

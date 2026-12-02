@@ -6,12 +6,21 @@ import {
   markAllNotificationsAsRead,
   markNotificationAsRead,
 } from "../services/notificationService";
+import {
+  REALTIME_CONNECTED_EVENT_NAME,
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
-const REFRESH_INTERVAL = 30_000;
 const NOTIFICATIONS_UPDATED_EVENT = "clinic:notifications-updated";
+const NOTIFICATION_REALTIME_EVENTS = new Set([
+  REALTIME_EVENTS.NOTIFICATIONS_CREATED,
+  REALTIME_EVENTS.NOTIFICATIONS_UPDATED,
+  REALTIME_EVENTS.NOTIFICATIONS_READ_ALL,
+]);
 
 const subscribers = new Map();
-let intervalId = null;
+let realtimeSyncStarted = false;
 
 function refreshSubscribers(exceptId) {
   subscribers.forEach((refresh, id) => {
@@ -19,35 +28,50 @@ function refreshSubscribers(exceptId) {
   });
 }
 
-function handleAppFocus() {
-  if (!document.hidden) refreshSubscribers();
-}
-
 function handleNotificationsUpdated(event) {
   refreshSubscribers(event.detail?.sourceId);
 }
 
-function startPolling() {
-  if (intervalId !== null) return;
+function handleRealtimeEvent(event) {
+  if (!NOTIFICATION_REALTIME_EVENTS.has(event.detail?.type)) return;
 
-  intervalId = window.setInterval(() => {
-    if (!document.hidden) refreshSubscribers();
-  }, REFRESH_INTERVAL);
-  window.addEventListener("focus", handleAppFocus);
-  document.addEventListener("visibilitychange", handleAppFocus);
+  refreshSubscribers();
+}
+
+function handleRealtimeConnected() {
+  refreshSubscribers();
+}
+
+function startRealtimeSync() {
+  if (realtimeSyncStarted) return;
+
+  realtimeSyncStarted = true;
+  window.addEventListener(
+    REALTIME_EVENT_NAME,
+    handleRealtimeEvent,
+  );
+  window.addEventListener(
+    REALTIME_CONNECTED_EVENT_NAME,
+    handleRealtimeConnected,
+  );
   window.addEventListener(
     NOTIFICATIONS_UPDATED_EVENT,
     handleNotificationsUpdated,
   );
 }
 
-function stopPolling() {
-  if (intervalId === null) return;
+function stopRealtimeSync() {
+  if (!realtimeSyncStarted) return;
 
-  window.clearInterval(intervalId);
-  intervalId = null;
-  window.removeEventListener("focus", handleAppFocus);
-  document.removeEventListener("visibilitychange", handleAppFocus);
+  realtimeSyncStarted = false;
+  window.removeEventListener(
+    REALTIME_EVENT_NAME,
+    handleRealtimeEvent,
+  );
+  window.removeEventListener(
+    REALTIME_CONNECTED_EVENT_NAME,
+    handleRealtimeConnected,
+  );
   window.removeEventListener(
     NOTIFICATIONS_UPDATED_EVENT,
     handleNotificationsUpdated,
@@ -56,11 +80,11 @@ function stopPolling() {
 
 function subscribe(id, refresh) {
   subscribers.set(id, refresh);
-  startPolling();
+  startRealtimeSync();
 
   return () => {
     subscribers.delete(id);
-    if (subscribers.size === 0) stopPolling();
+    if (subscribers.size === 0) stopRealtimeSync();
   };
 }
 

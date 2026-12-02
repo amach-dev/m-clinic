@@ -2,6 +2,10 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import * as patientService from "../services/patientService";
 import * as billingService from "../services/billingService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 export default function usePatientProfile(patientId) {
 
@@ -56,7 +60,7 @@ export default function usePatientProfile(patientId) {
   // Load Profile
   // ---------------------------------------------------------
 
-  const loadProfile = useCallback(async () => {
+  const loadProfile = useCallback(async (showLoading = true) => {
     if (!patientId) {
       setPatient(null);
       setStats(null);
@@ -66,7 +70,10 @@ export default function usePatientProfile(patientId) {
       return;
     }
 
-    setLoading(true);
+    if (showLoading) {
+      setLoading(true);
+    }
+
     setError(null);
 
     try {
@@ -81,12 +88,47 @@ export default function usePatientProfile(patientId) {
       console.error("Profile fetch error:", err);
       setError(err.message || "Failed to load patient profile.");
     } finally {
-      setLoading(false);
+      if (showLoading) {
+        setLoading(false);
+      }
     }
   }, [patientId]);
 
   useEffect(() => {
     loadProfile();
+  }, [loadProfile]);
+
+  useEffect(() => {
+    const handleRealtimeEvent = (event) => {
+      if (
+        ![
+          REALTIME_EVENTS.PATIENTS_UPDATED,
+          REALTIME_EVENTS.PATIENTS_DELETED,
+          REALTIME_EVENTS.APPOINTMENTS_CREATED,
+          REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+          REALTIME_EVENTS.APPOINTMENTS_DELETED,
+          REALTIME_EVENTS.BILLINGS_CREATED,
+          REALTIME_EVENTS.BILLINGS_UPDATED,
+          REALTIME_EVENTS.BILLINGS_PAY,
+          REALTIME_EVENTS.VISITS_CREATED,
+        ].includes(
+          event.detail?.type,
+        )
+      ) {
+        return;
+      }
+
+      loadProfile(false);
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [loadProfile]);
 
 const handleDelete = async () => {

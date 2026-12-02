@@ -1,5 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import * as billingService from "../services/billingService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 const INITIAL_STATUS = "all";
 
@@ -52,8 +56,11 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
+  const fetchData = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+    }
+
     setError(null);
 
     try {
@@ -98,7 +105,9 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
         err?.message || "Failed to load billing data.",
       );
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, [
     statusFilter,
@@ -110,6 +119,31 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
 
   useEffect(() => {
     fetchData();
+  }, [fetchData]);
+
+  useEffect(() => {
+    const billingEventTypes = new Set([
+      REALTIME_EVENTS.BILLINGS_CREATED,
+      REALTIME_EVENTS.BILLINGS_UPDATED,
+      REALTIME_EVENTS.BILLINGS_PAY,
+    ]);
+
+    const handleRealtimeEvent = (event) => {
+      if (!billingEventTypes.has(event.detail?.type)) {
+        return;
+      }
+
+      fetchData({ silent: true });
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+
+    return () => {
+      window.removeEventListener(
+        REALTIME_EVENT_NAME,
+        handleRealtimeEvent,
+      );
+    };
   }, [fetchData]);
 
   const changeFilter = useCallback((newStatus) => {
@@ -221,6 +255,6 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
     handleUpdateAmount,
 
     // Utilities
-    refetch: fetchData,
+    refetch: () => fetchData(),
   };
 }

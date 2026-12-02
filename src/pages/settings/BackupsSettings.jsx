@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import Alert from "../../components/ui/Alert";
@@ -8,30 +8,8 @@ import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import EmptyState from "../../components/ui/EmptyState";
 import Table from "../../components/ui/Table";
 import { formatDateTime } from "../../utils/dateUtils";
-import {
-  createBackup,
-  deleteBackup,
-  downloadBackup,
-  getBackups,
-} from "../../services/backupService";
-import { saveBackupFile } from "../../features/settings/utils/saveBackupFile";
+import useBackups from "../../hooks/useBackups";
 import styles from "./BackupsSettings.module.css";
-
-function getErrorMessage(error, fallback) {
-  const detail = error.response?.data?.detail;
-
-  if (typeof detail === "string") return detail;
-
-  if (Array.isArray(detail)) {
-    const messages = detail
-      .map((item) => item?.msg)
-      .filter((message) => typeof message === "string");
-
-    if (messages.length > 0) return messages.join(", ");
-  }
-
-  return error.message || fallback;
-}
 
 function formatFileSize(bytes, locale) {
   if (!Number.isFinite(bytes) || bytes < 0) return "—";
@@ -52,99 +30,21 @@ function formatFileSize(bytes, locale) {
 
 export default function BackupsSettings() {
   const { t, i18n } = useTranslation("settings");
-  const [backups, setBackups] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [creating, setCreating] = useState(false);
-  const [downloading, setDownloading] = useState(null);
-  const [pendingDelete, setPendingDelete] = useState(null);
-  const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-
-  const loadBackups = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
-    try {
-      setBackups(await getBackups());
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, t("backups.errors.load")));
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
-
-  useEffect(() => {
-    loadBackups();
-  }, [loadBackups]);
-
-  const handleCreateBackup = async () => {
-    setCreating(true);
-    setError("");
-    setSuccess("");
-
-    try {
-      const createdBackup = await createBackup();
-      setSuccess(
-        t("backups.messages.created", {
-          fileName: createdBackup.file_name,
-        }),
-      );
-      await loadBackups();
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, t("backups.errors.create")));
-    } finally {
-      setCreating(false);
-    }
-  };
-
-  const handleDownload = async (backup) => {
-    setDownloading(backup.file_name);
-    setError("");
-    setSuccess("");
-
-    try {
-      const blob = await downloadBackup(backup.file_name);
-      const saved = await saveBackupFile(blob, backup.file_name, t);
-
-      if (saved) {
-        setSuccess(
-          t("backups.messages.downloaded", {
-            fileName: backup.file_name,
-          }),
-        );
-      }
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, t("backups.errors.download")));
-    } finally {
-      setDownloading(null);
-    }
-  };
-
-  const handleDeleteBackup = async () => {
-    if (!pendingDelete) return;
-
-    const backup = pendingDelete;
-    setDeleting(true);
-    setError("");
-    setSuccess("");
-
-    try {
-      await deleteBackup(backup.file_name);
-      setBackups((current) =>
-        current.filter((item) => item.file_name !== backup.file_name),
-      );
-      setSuccess(
-        t("backups.messages.deleted", { fileName: backup.file_name }),
-      );
-      setPendingDelete(null);
-    } catch (requestError) {
-      setPendingDelete(null);
-      setError(getErrorMessage(requestError, t("backups.errors.delete")));
-    } finally {
-      setDeleting(false);
-    }
-  };
+  const {
+    backups,
+    loading,
+    creating,
+    downloading,
+    pendingDelete,
+    setPendingDelete,
+    deleting,
+    error,
+    success,
+    loadBackups,
+    handleCreateBackup,
+    handleDownload,
+    handleDeleteBackup,
+  } = useBackups();
 
   const columns = useMemo(
     () => [
