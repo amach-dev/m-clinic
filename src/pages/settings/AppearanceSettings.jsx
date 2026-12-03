@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import Alert from "../../components/ui/Alert";
 import Card from "../../components/ui/Card";
 import styles from "./AppearanceSettings.module.css";
 
@@ -269,13 +270,12 @@ export default function AppearanceSettings() {
             </div>
 
             {languageError && (
-              <p
-                className={
-                  styles.sectionDescription
-                }
+              <Alert
+                variant="danger"
+                title={t("appearance.language.errorTitle")}
               >
                 {languageError}
-              </p>
+              </Alert>
             )}
           </div>
         </Card.Body>

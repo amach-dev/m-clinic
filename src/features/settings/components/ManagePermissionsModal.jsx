@@ -3,9 +3,10 @@
 
   import Button from "../../../components/ui/Button";
   import ConfirmDialog from "../../../components/ui/ConfirmDialog";
+  import Alert from "../../../components/ui/Alert";
   import Modal from "../../../components/ui/Modal";
   import Select from "../../../components/ui/Select";
-  import { PERMISSION_GROUPS } from "../data/userAccess";
+  import { PERMISSION_GROUPS } from "../../../constants/permissions";
 
   import styles from "./ManagePermissionsModal.module.css";
 
@@ -295,15 +296,14 @@
               })}
             </div>
             {error && (
-              <p
-                className={styles.modalIntro}
-                role="alert"
-                aria-live="polite"
+              <Alert
+                variant="danger"
+                title={t("users.management.errors.title")}
               >
                 {typeof error === "string"
                   ? error
                   : "Unable to save permissions. Please try again."}
-              </p>
+              </Alert>
             )}
           </div>
         </Modal>

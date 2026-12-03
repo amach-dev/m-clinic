@@ -9,11 +9,13 @@ import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Input from "../../components/ui/Input";
 import Modal from "../../components/ui/Modal";
 import Select from "../../components/ui/Select";
+import Skeleton from "../../components/ui/Skeleton";
 import Table from "../../components/ui/Table";
 import ManagePermissionsModal from "../../features/settings/components/ManagePermissionsModal";
 import {
+  PERMISSIONS,
   PERMISSION_GROUPS,
-} from "../../features/settings/data/userAccess";
+} from "../../constants/permissions";
 import useUsers from "../../hooks/useUsers";
 import useRoles from "../../hooks/useRoles";
 import useUserPermissions from "../../hooks/useUserPermissions";
@@ -26,7 +28,7 @@ import styles from "./UsersSettings.module.css";
 export default function UsersSettings() {
   const { t } = useTranslation("settings");
   const { can } = useAuth();
-  const canManagePermissions = can("permissions.manage");
+  const canManagePermissions = can(PERMISSIONS.PERMISSIONS.MANAGE);
   const {
     users,
     loading,
@@ -324,35 +326,47 @@ export default function UsersSettings() {
       )}
 
       {(error || rolesError || operationError) && (
-        <p className={styles.description} role="alert">
+        <Alert
+          variant="danger"
+          title={t("users.management.errors.title")}
+        >
           {operationError || error || rolesError}
-        </p>
+        </Alert>
       )}
 
       <div
         className={styles.stats}
         aria-label={t("users.management.stats.label")}
+        aria-busy={loading}
       >
-        <Stat
-          label={t("users.management.stats.total")}
-          value={totalCount}
-          icon={<UsersIcon />}
-          tone="blue"
-        />
+        {loading ? (
+          Array.from({ length: 3 }, (_, index) => (
+            <Skeleton key={index} variant="card" height={82} />
+          ))
+        ) : (
+          <>
+            <Stat
+              label={t("users.management.stats.total")}
+              value={totalCount}
+              icon={<UsersIcon />}
+              tone="blue"
+            />
 
-        <Stat
-          label={t("users.management.stats.active")}
-          value={activeCount}
-          icon={<CheckIcon />}
-          tone="green"
-        />
+            <Stat
+              label={t("users.management.stats.active")}
+              value={activeCount}
+              icon={<CheckIcon />}
+              tone="green"
+            />
 
-        <Stat
-          label={t("users.management.stats.inactive")}
-          value={inactiveCount}
-          icon={<PauseIcon />}
-          tone="gray"
-        />
+            <Stat
+              label={t("users.management.stats.inactive")}
+              value={inactiveCount}
+              icon={<PauseIcon />}
+              tone="gray"
+            />
+          </>
+        )}
       </div>
 
       <div className={styles.tableCard}>
@@ -392,12 +406,12 @@ export default function UsersSettings() {
           columns={columns}
           data={visibleUsers}
           keyField="id"
+          loading={loading}
+          loadingRows={5}
           emptyMessage={
-            loading
-              ? t("common:loading", { defaultValue: "Loading..." })
-              : search
-                ? t("users.empty.search")
-                : t("users.management.table.empty")
+            search
+              ? t("users.empty.search")
+              : t("users.management.table.empty")
           }
         />
       </div>
@@ -458,12 +472,25 @@ export default function UsersSettings() {
             onClose={() => setDialog(null)}
             title={t("users.management.permissions.title")}
           >
-            <p className={styles.modalIntro} role="status">
-              {permissionsError ||
-                (permissionsLoading
-                  ? t("common:loading", { defaultValue: "Loading..." })
-                  : "Unable to load user permissions")}
-            </p>
+            {permissionsError ? (
+              <Alert
+                variant="danger"
+                title={t("users.management.errors.title")}
+              >
+                {permissionsError}
+              </Alert>
+            ) : permissionsLoading ? (
+              <div role="status" aria-label={t("common:loading")}>
+                <Skeleton variant="card" height={180} />
+              </div>
+            ) : (
+              <Alert
+                variant="danger"
+                title={t("users.management.errors.title")}
+              >
+                {t("users.management.errors.permissionsLoad")}
+              </Alert>
+            )}
           </Modal>
         )
       )}

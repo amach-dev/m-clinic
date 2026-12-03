@@ -26,8 +26,10 @@ import AboutSettings from "./pages/settings/AboutSettings";
 import UsersSettings from "./pages/settings/UsersSettings";
 
 import Unauthorized from "./pages/Unauthorized";
+import ServerConnectionSkeleton from "./components/ui/ServerConnectionSkeleton";
+import { PERMISSIONS } from "./constants/permissions";
 
-export default function App() {
+export default function App({ serverConnected }) {
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -36,27 +38,36 @@ export default function App() {
               Public Routes
           ========================= */}
 
-          <Route path="/setup" element={<Setup />} />
+          <Route
+            path="/setup"
+            element={
+              serverConnected
+                ? <Setup />
+                : <ServerConnectionSkeleton />
+            }
+          />
           <Route path="/login" element={<Login />} />
 
           {/* =========================
               Protected Application
           ========================= */}
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
+          <Route
+            element={<ProtectedRoute serverConnected={serverConnected} />}
+          >
+            <Route element={<AppLayout serverConnected={serverConnected} />}>
               {/* Dashboard */}
                 <Route path="/" element={<Dashboard />} />
 
               {/* Patients */}
-              <Route element={<PermissionRoute permission="patients.view" />}>
+              <Route element={<PermissionRoute permission={PERMISSIONS.PATIENTS.VIEW} />}>
                 <Route path="patients" element={<Patients />} />
                 <Route path="patients/:id" element={<PatientProfile />} />
               </Route>
 
               {/* Appointments */}
               <Route
-                element={<PermissionRoute permission="appointments.view" />}
+                element={<PermissionRoute permission={PERMISSIONS.APPOINTMENTS.VIEW} />}
               >
                 <Route path="appointments" element={<Appointments />} />
 
@@ -67,7 +78,7 @@ export default function App() {
               </Route>
 
               {/* Billing */}
-              <Route element={<PermissionRoute permission="billing.view" />}>
+              <Route element={<PermissionRoute permission={PERMISSIONS.BILLING.VIEW} />}>
                 <Route path="billing" element={<Billing />} />
               </Route>
 
@@ -83,18 +94,18 @@ export default function App() {
 
 
 
-                  <Route element={<PermissionRoute permission="settings.manage" />}>
+                  <Route element={<PermissionRoute permission={PERMISSIONS.SETTINGS.MANAGE} />}>
                     <Route path="backups" element={<BackupsSettings />} />
                   </Route>
 
-                  <Route element={<PermissionRoute permission="users.view" />}>
+                  <Route element={<PermissionRoute permission={PERMISSIONS.USERS.VIEW} />}>
                     <Route path="users" element={<UsersSettings />} />
                   </Route>
 
                 </Route>
 
               {/* Reports */}
-              <Route element={<PermissionRoute permission="reports.view" />}>
+              <Route element={<PermissionRoute permission={PERMISSIONS.REPORTS.VIEW} />}>
                 <Route path="reports" element={<Reports />} />
               </Route>
 
@@ -102,7 +113,7 @@ export default function App() {
               <Route path="profile" element={<Profile />} />
 
               {/* Notifications */}
-              <Route element={<PermissionRoute permission="notifications.view" />}>
+              <Route element={<PermissionRoute permission={PERMISSIONS.NOTIFICATIONS.VIEW} />}>
                 <Route path="notifications" element={<Notifications />} />
               </Route>
             </Route>

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
+import Skeleton from "../components/ui/Skeleton";
 
 import RevenueChart from "../features/reports/components/RevenueChart";
 import AppointmentBreakdown from "../features/reports/components/AppointmentBreakdown";
@@ -399,7 +400,7 @@ export default function Reports() {
       {/* ── Error ──────────────────────────── */}
 
       {error && (
-        <Alert variant="error">
+        <Alert variant="danger" title={t("errors.title")}>
           {error}
         </Alert>
       )}
@@ -407,8 +408,24 @@ export default function Reports() {
       {/* ── Loading ───────────────────────── */}
 
       {loading && (
-        <div className={styles.loading}>
-          {t("loading")}
+        <div
+          className={styles.loading}
+          role="status"
+          aria-label={t("loading")}
+        >
+          <section className={`${styles.kpiGrid} ${styles.loadingGrid}`}>
+            {Array.from({ length: 3 }, (_, index) => (
+              <Skeleton key={index} variant="card" height={116} />
+            ))}
+          </section>
+          <section className={`${styles.mainGrid} ${styles.loadingGrid}`}>
+            <Skeleton variant="card" height={300} />
+            <Skeleton variant="card" height={300} />
+          </section>
+          <section className={`${styles.bottomGrid} ${styles.loadingGrid}`}>
+            <Skeleton variant="card" height={220} />
+            <Skeleton variant="card" height={220} />
+          </section>
         </div>
       )}
 

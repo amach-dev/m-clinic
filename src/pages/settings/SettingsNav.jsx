@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
+import { PERMISSIONS } from "../../constants/permissions";
 import styles from "./SettingsNav.module.css";
 
 const SETTINGS_SECTIONS = [
@@ -32,7 +33,7 @@ const SETTINGS_SECTIONS = [
         to: "/settings/users",
         labelKey: "navigation.items.users",
         icon: <UsersIcon />,
-        permission: "users.view",
+        permission: PERMISSIONS.USERS.VIEW,
       },
     ],
   },
@@ -44,7 +45,7 @@ const SETTINGS_SECTIONS = [
         to: "/settings/backups",
         labelKey: "navigation.items.backups",
         icon: <BackupsIcon />,
-        permission: "settings.manage",
+        permission: PERMISSIONS.SETTINGS.MANAGE,
       },
     ],
   },

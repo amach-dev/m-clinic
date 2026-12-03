@@ -9,6 +9,7 @@ import Table from "../components/ui/Table";
 import Pagination from "../components/ui/Pagination";
 import Alert from "../components/ui/Alert";
 import Can from "../components/auth/Can";
+import { PERMISSIONS } from "../constants/permissions";
 import AddPatientModal from "../features/patients/components/AddPatientModal";
 
 import styles from "./Patients.module.css";
@@ -181,7 +182,7 @@ export default function PatientsPage() {
           </p>
         </div>
 
-        <Can permission="patients.create">
+        <Can permission={PERMISSIONS.PATIENTS.CREATE}>
           <Button
             variant="primary"
             leftIcon={<PlusIcon />}

@@ -2,6 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../../context/AuthContext";
+import { PERMISSIONS } from "../../constants/permissions";
 import styles from "./Sidebar.module.css";
 
 const NAV_SECTIONS = [
@@ -22,13 +23,13 @@ const NAV_SECTIONS = [
         to: "/patients",
         labelKey: "sidebar.items.patients",
         icon: <PatientsIcon />,
-        permission: "patients.view",
+        permission: PERMISSIONS.PATIENTS.VIEW,
       },
       {
         to: "/appointments",
         labelKey: "sidebar.items.appointments",
         icon: <CalendarIcon />,
-        permission: "appointments.view",
+        permission: PERMISSIONS.APPOINTMENTS.VIEW,
       },
     ],
   },
@@ -39,13 +40,13 @@ const NAV_SECTIONS = [
         to: "/billing",
         labelKey: "sidebar.items.billing",
         icon: <BillingIcon />,
-        permission: "billing.view",
+        permission: PERMISSIONS.BILLING.VIEW,
       },
       {
         to: "/reports",
         labelKey: "sidebar.items.reports",
         icon: <ReportsIcon />,
-        permission: "reports.view",
+        permission: PERMISSIONS.REPORTS.VIEW,
       },
     ],
   },

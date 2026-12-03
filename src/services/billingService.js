@@ -99,37 +99,6 @@ export async function fetchBillingDashboard(
       Number(data.total_count ?? 0) /
       Number(data.limit || ITEMS_PER_PAGE)
     ),
-    totalUnpaid: Number(data.total_unpaid ?? 0),
-  };
-}
-
-/**
- * Get billing summary for the selected date range.
- */
-export async function getBillingSummary(filters = {}) {
-  const params = {};
-
-  if (filters.dateFrom) {
-    params.date_from = filters.dateFrom;
-  }
-
-  if (filters.dateTo) {
-    params.date_to = filters.dateTo;
-  }
-
-  const { data } = await api.get("/billings/summary", {
-    params,
-  });
-
-  return {
-    totalCount: Number(data.total_count ?? 0),
-    totalAmount: Number(data.total_amount ?? 0),
-
-    paidCount: Number(data.paid_count ?? 0),
-    paidAmount: Number(data.paid_amount ?? 0),
-
-    unpaidCount: Number(data.unpaid_count ?? 0),
-    unpaidAmount: Number(data.unpaid_amount ?? 0),
   };
 }
 
@@ -200,11 +169,3 @@ export async function updateBillAmount(billId, amount) {
 
 
 
-/**
- * Get number of patients with unpaid billing records.
- */
-export async function getUnpaidLength() {
-  const { data } = await api.get("/billings/unpaid/count");
-
-  return Number(data.count ?? 0);
-}

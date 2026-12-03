@@ -18,6 +18,7 @@ import api, {
 } from "../api/api";
 import {
   REALTIME_CONNECTED_EVENT_NAME,
+  REALTIME_DISCONNECTED_EVENT_NAME,
   REALTIME_EVENT_NAME,
 } from "../constants/realtimeEvents";
 const AuthContext = createContext(null);
@@ -258,11 +259,13 @@ useEffect(() => {
           heartbeatTimer = null;
         }
 
-        window.dispatchEvent(
-          new Event("clinic:realtime-disconnected")
-        );
+        if (!disposed) {
+          window.dispatchEvent(
+            new Event(REALTIME_DISCONNECTED_EVENT_NAME)
+          );
 
-        scheduleReconnect();
+          scheduleReconnect();
+        }
       };
 
       currentSocket.onerror = () => {

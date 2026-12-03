@@ -4,12 +4,13 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import CommandPalette from "./CommandPalette";
+import ServerConnectionSkeleton from "../ui/ServerConnectionSkeleton";
 
 import { SettingsProvider, useSettingsContext } from "../../context/SettingsContext";
 
 import styles from "./AppLayout.module.css";
 
-function AppLayoutContent() {
+function AppLayoutContent({ serverConnected }) {
   const [collapsed, setCollapsed] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
 
@@ -53,8 +54,8 @@ function AppLayoutContent() {
           onOpenCommandPalette={() => setCmdOpen(true)}
         />
 
-        <main className={styles.content}>
-          <Outlet />
+        <main className={styles.content} aria-busy={!serverConnected}>
+          {serverConnected ? <Outlet /> : <ServerConnectionSkeleton />}
         </main>
       </div>
 
@@ -66,10 +67,10 @@ function AppLayoutContent() {
   );
 }
 
-export default function AppLayout() {
+export default function AppLayout({ serverConnected }) {
   return (
     <SettingsProvider>
-      <AppLayoutContent />
+      <AppLayoutContent serverConnected={serverConnected} />
     </SettingsProvider>
   );
 }

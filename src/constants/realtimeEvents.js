@@ -1,5 +1,6 @@
 export const REALTIME_EVENT_NAME = "clinic:realtime-event";
 export const REALTIME_CONNECTED_EVENT_NAME = "clinic:realtime-connected";
+export const REALTIME_DISCONNECTED_EVENT_NAME = "clinic:realtime-disconnected";
 
 export const REALTIME_EVENTS = Object.freeze({
     APPOINTMENTS_CREATED: "appointments.created",

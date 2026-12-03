@@ -17,15 +17,9 @@ function getErrorMessage(error, fallback) {
 }
 
 export async function hasUsers() {
-  try {
-    const { data } = await api.get("/auth/setup-status");
+  const { data } = await api.get("/auth/setup-status");
 
-    return !data.setup_required;
-  } catch (error) {
-    throw new Error(
-      getErrorMessage(error, "Failed to check application setup status.")
-    );
-  }
+  return !data.setup_required;
 }
 
 export async function createFirstAdmin({

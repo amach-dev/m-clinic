@@ -21,6 +21,7 @@ import Select from "../components/ui/Select";
 import ConfirmDialog from "../components/ui/ConfirmDialog";
 import Modal from "../components/ui/Modal";
 import Can from "../components/auth/Can";
+import { PERMISSIONS } from "../constants/permissions";
 
 function formatCurrency(value, language) {
   const locale = language?.startsWith("fr")
@@ -258,7 +259,7 @@ export default function BillingPage() {
 
           {row.status === "Unpaid" && (
             <>
-              <Can permission="billing.edit">
+              <Can permission={PERMISSIONS.BILLING.EDIT}>
                 <Button
                   size="sm"
                   variant="secondary"
@@ -271,7 +272,7 @@ export default function BillingPage() {
                 </Button>
               </Can>
 
-              <Can permission="billing.pay">
+              <Can permission={PERMISSIONS.BILLING.PAY}>
                 <Button
                   size="sm"
                   variant="primary"
@@ -629,7 +630,7 @@ export default function BillingPage() {
               </Button>
 
               {detailsBill.status === "Unpaid" && (
-                <Can permission="billing.pay">
+                <Can permission={PERMISSIONS.BILLING.PAY}>
                   <Button
                     variant="primary"
                     onClick={() => {

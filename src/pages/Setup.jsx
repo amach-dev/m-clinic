@@ -70,16 +70,25 @@ export default function Setup() {
   }, []);
 
   async function checkInitialization() {
+    let connectionUnavailable = false;
+
     try {
       const usersExist = await hasUsers();
 
       setInitialized(usersExist);
     } catch (error) {
+      if (!error.response) {
+        connectionUnavailable = true;
+        return;
+      }
+
       console.error("Failed to check application initialization:", error);
 
       setServerError(t("errors.initialization"));
     } finally {
-      setChecking(false);
+      if (!connectionUnavailable) {
+        setChecking(false);
+      }
     }
   }
 

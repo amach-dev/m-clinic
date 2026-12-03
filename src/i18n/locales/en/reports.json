@@ -24,6 +24,10 @@
 
   "loading": "Loading reports...",
 
+  "errors": {
+    "title": "Unable to load reports"
+  },
+
   "kpis": {
     "revenue": "Revenue",
     "visits": "Visits",

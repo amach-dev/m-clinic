@@ -8,6 +8,7 @@ import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
 import Skeleton from "../components/ui/Skeleton";
 import Can from "../components/auth/Can";
+import { PERMISSIONS } from "../constants/permissions";
 
 import AddAppointmentModal from "../features/appointments/components/AddAppointmentModal";
 import CreateVisitModal from "../features/visits/components/CreateVisitModal";
@@ -143,7 +144,7 @@ export default function AppointmentsPage() {
           </p>
         </div>
 
-        <Can permission="appointments.create">
+        <Can permission={PERMISSIONS.APPOINTMENTS.CREATE}>
           <Button
             variant="primary"
             leftIcon={<PlusIcon />}
@@ -283,7 +284,7 @@ export default function AppointmentsPage() {
               "empty.description",
             )}
             action={
-              <Can permission="appointments.create">
+              <Can permission={PERMISSIONS.APPOINTMENTS.CREATE}>
                 <Button
                   variant="secondary"
                   onClick={() =>

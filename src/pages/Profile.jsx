@@ -11,21 +11,11 @@ import Modal from "../components/ui/Modal";
 
 import { useAuth } from "../context/AuthContext";
 import useProfile from "../hooks/useProfile";
+import { PERMISSION_GROUPS } from "../constants/permissions";
 
 import styles from "./Profile.module.css";
 
-const PERMISSION_GROUP_ORDER = [
-  "patients",
-  "appointments",
-  "visits",
-  "prescriptions",
-  "labOrders",
-  "billing",
-  "reports",
-  "users",
-  "settings",
-  "permissions",
-];
+const PERMISSION_GROUP_ORDER = PERMISSION_GROUPS.map((group) => group.key);
 
 function getInitials(name) {
   return (

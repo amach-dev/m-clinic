@@ -4,6 +4,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import Can from "../auth/Can";
+import { PERMISSIONS } from "../../constants/permissions";
 import styles from "./CommandPalette.module.css";
 
 const COMMANDS = [
@@ -14,7 +15,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/patients",
     groupKey: "commandPalette.groups.navigation",
-    permission: "patients.view",
+    permission: PERMISSIONS.PATIENTS.VIEW,
   },
   {
     id: "nav-appointments",
@@ -23,7 +24,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/appointments",
     groupKey: "commandPalette.groups.navigation",
-    permission: "appointments.view",
+    permission: PERMISSIONS.APPOINTMENTS.VIEW,
   },
   {
     id: "nav-reports",
@@ -32,7 +33,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/reports",
     groupKey: "commandPalette.groups.navigation",
-    permission: "reports.view",
+    permission: PERMISSIONS.REPORTS.VIEW,
   },
   {
     id: "nav-billing",
@@ -41,7 +42,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/billing",
     groupKey: "commandPalette.groups.navigation",
-    permission: "billing.view",
+    permission: PERMISSIONS.BILLING.VIEW,
   },
   {
     id: "action-add-patient",
@@ -50,7 +51,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/patients?modal=patient",
     groupKey: "commandPalette.groups.actions",
-    permission: "patients.create",
+    permission: PERMISSIONS.PATIENTS.CREATE,
   },
   {
     id: "action-add-appt",
@@ -59,7 +60,7 @@ const COMMANDS = [
     action: "navigate",
     to: "/appointments?modal=appointment",
     groupKey: "commandPalette.groups.actions",
-    permission: "appointments.create",
+    permission: PERMISSIONS.APPOINTMENTS.CREATE,
   },
   {
     id: "action-toggle-theme",

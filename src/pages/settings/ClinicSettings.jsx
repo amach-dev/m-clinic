@@ -5,8 +5,10 @@ import { useTranslation } from "react-i18next";
 import Card from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
 import Alert from "../../components/ui/Alert";
+import Skeleton from "../../components/ui/Skeleton";
 import Can from "../../components/auth/Can";
 import { useAuth } from "../../context/AuthContext";
+import { PERMISSIONS } from "../../constants/permissions";
 import ClinicLogoField from "../../features/settings/components/ClinicLogoField";
 import Form, {
   FormInput,
@@ -32,7 +34,7 @@ export default function ClinicSettings() {
     updateSettings,
   } = useSettingsContext();
 
-  const canManageSettings = can("settings.manage");
+  const canManageSettings = can(PERMISSIONS.SETTINGS.MANAGE);
 
   const methods = useForm({
     defaultValues: settings,
@@ -60,8 +62,14 @@ export default function ClinicSettings() {
 
   if (loading) {
     return (
-      <div className={styles.state}>
-        <p>{t("clinic.loading")}</p>
+      <div
+        className={styles.state}
+        role="status"
+        aria-label={t("clinic.loading")}
+      >
+        <Skeleton variant="heading" width="38%" />
+        <Skeleton variant="card" height={320} />
+        <Skeleton variant="card" height={160} />
       </div>
     );
   }
@@ -278,7 +286,7 @@ export default function ClinicSettings() {
           </Card>
 
           <div className={styles.actions}>
-            <Can permission="settings.manage">
+            <Can permission={PERMISSIONS.SETTINGS.MANAGE}>
               <Button
                 type="submit"
                 variant="primary"

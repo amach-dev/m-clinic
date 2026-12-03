@@ -37,20 +37,8 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
   const [dateTo, setDateToState] = useState("");
 
   const [bills, setBills] = useState([]);
-  const [summary, setSummary] = useState({
-    totalCount: 0,
-    totalAmount: 0,
-    paidCount: 0,
-    paidAmount: 0,
-    unpaidCount: 0,
-    unpaidAmount: 0,
-  });
-
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
-
-  const [totalUnpaid, setTotalUnpaid] = useState(0);
-  const [unpaidLength, setUnpaidLength] = useState(0);
 
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -70,36 +58,15 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
         dateTo,
       };
 
-      const [dashboard, billingSummary, unpaidCount] = await Promise.all([
-        billingService.fetchBillingDashboard(
-          statusFilter,
-          page,
-          filters,
-        ),
-
-        billingService.getBillingSummary({
-          dateFrom,
-          dateTo,
-        }),
-
-        billingService.getUnpaidLength(),
-      ]);
+      const dashboard = await billingService.fetchBillingDashboard(
+        statusFilter,
+        page,
+        filters,
+      );
 
       setBills(dashboard.bills ?? []);
       setTotal(Number(dashboard.total ?? 0));
       setTotalPages(Number(dashboard.totalPages ?? 0));
-      setTotalUnpaid(Number(dashboard.totalUnpaid ?? 0));
-
-      setSummary({
-        totalCount: Number(billingSummary?.totalCount ?? 0),
-        totalAmount: Number(billingSummary?.totalAmount ?? 0),
-        paidCount: Number(billingSummary?.paidCount ?? 0),
-        paidAmount: Number(billingSummary?.paidAmount ?? 0),
-        unpaidCount: Number(billingSummary?.unpaidCount ?? 0),
-        unpaidAmount: Number(billingSummary?.unpaidAmount ?? 0),
-      });
-
-      setUnpaidLength(Number(unpaidCount ?? 0));
     } catch (err) {
       setError(
         err?.message || "Failed to load billing data.",
@@ -222,10 +189,7 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
   return {
     // Data
     bills,
-    summary,
     total,
-    totalUnpaid,
-    unpaidLength,
 
     // Pagination
     totalPages,

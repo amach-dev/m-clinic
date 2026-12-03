@@ -24,8 +24,14 @@
   "name": "Name",
   "phone": "Phone",
   "email": "E-mail",
-  "address": "Address"
-  ,
+  "address": "Address",
+  "serverConnection": {
+    "connected": "Connected to clinic server",
+    "disconnected": "Server connection lost",
+    "unavailableMessage": "Check your network and make sure the clinic server is running.",
+    "retry": "Retry connection",
+    "checking": "Checking..."
+  },
   "time": {
     "justNow": "Just now",
     "minute_one": "{{count}} minute ago",

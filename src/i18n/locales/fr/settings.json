@@ -196,7 +196,8 @@
       "ariaLabel": "Langue de l’interface",
       "english": "Interface anglaise",
       "french": "Interface française",
-      "arabic": "Interface arabe"
+      "arabic": "Interface arabe",
+      "errorTitle": "Impossible d’enregistrer la langue"
     }
   },
 
@@ -311,6 +312,10 @@
       "eyebrow": "Contrôle des accès",
       "title": "Utilisateurs et autorisations",
       "description": "Gérez les comptes du personnel et l’accès aux fonctionnalités de la clinique.",
+      "errors": {
+        "title": "Impossible de terminer la demande",
+        "permissionsLoad": "Impossible de charger les autorisations de l’utilisateur."
+      },
       "stats": {
         "label": "Résumé des comptes utilisateurs",
         "total": "Utilisateurs au total",
@@ -397,6 +402,7 @@
         "labOrders": "Demandes d’analyses",
         "billing": "Facturation",
         "reports": "Rapports",
+        "notifications": "Notifications",
         "users": "Utilisateurs",
         "settings": "Paramètres",
         "permissions": "Autorisations"
@@ -460,6 +466,9 @@
           },
           "reports": {
             "view": "Voir les rapports"
+          },
+          "notifications": {
+            "view": "Voir les notifications"
           },
           "users": {
             "view": "Voir les utilisateurs",

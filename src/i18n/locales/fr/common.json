@@ -25,6 +25,13 @@
   "phone": "Téléphone",
   "email": "E-mail",
   "address": "Adresse",
+  "serverConnection": {
+    "connected": "Connecté au serveur de la clinique",
+    "disconnected": "Connexion au serveur interrompue",
+    "unavailableMessage": "Vérifiez votre réseau et assurez-vous que le serveur de la clinique fonctionne.",
+    "retry": "Réessayer la connexion",
+    "checking": "Vérification..."
+  },
 
   "time": {
     "justNow": "À l’instant",

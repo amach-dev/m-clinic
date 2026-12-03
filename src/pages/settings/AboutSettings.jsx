@@ -4,6 +4,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 
 import Card from "../../components/ui/Card";
+import Skeleton from "../../components/ui/Skeleton";
 import contactInfo from "../../features/settings/data/about.json";
 import { getCurrentAppVersion } from "../../services/appVersionService";
 import appLogo from "../../../src-tauri/icons/icon.png";
@@ -120,16 +121,15 @@ export default function AboutSettings() {
             <span className={styles.versionLabel}>
               {t("about.application.version")}
             </span>
-            <span
-              className={styles.versionValue}
-              aria-live="polite"
-            >
-              {versionLoading
-                ? t("about.application.versionLoading")
-                : versionError
+            {versionLoading ? (
+              <Skeleton variant="rect" width={72} height={14} />
+            ) : (
+              <span className={styles.versionValue} aria-live="polite">
+                {versionError
                   ? t("about.application.versionError")
                   : version || t("about.application.versionUnavailable")}
-            </span>
+              </span>
+            )}
           </div>
         </Card.Body>
       </Card>

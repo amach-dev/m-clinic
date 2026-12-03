@@ -12,6 +12,7 @@ import Skeleton from "../components/ui/Skeleton";
 import Alert from "../components/ui/Alert";
 
 import Can from "../components/auth/Can";
+import { PERMISSIONS } from "../constants/permissions";
 import EditPatientModal from "../features/patients/components/EditPatientModal";
 import styles from "./PatientProfile.module.css";
 
@@ -239,7 +240,7 @@ export default function PatientProfilePage() {
 
               render: (val, row) =>
                 val === "Unpaid" ? (
-                  <Can permission="billing.pay">
+                  <Can permission={PERMISSIONS.BILLING.PAY}>
                     <Button
                       variant="primary"
                       size="sm"
@@ -312,7 +313,7 @@ export default function PatientProfilePage() {
 
         {/* Header Actions */}
         <div className={styles.headerActions}>
-          <Can permission="patients.edit">
+          <Can permission={PERMISSIONS.PATIENTS.EDIT}>
             <Button
               onClick={() => setShowEditModal(true)}
               leftIcon={<EditIcon />}
@@ -321,7 +322,7 @@ export default function PatientProfilePage() {
             </Button>
           </Can>
 
-          <Can permission="patients.delete">
+          <Can permission={PERMISSIONS.PATIENTS.DELETE}>
             <div className={styles.moreWrapper} ref={moreRef}>
               <Button
                 variant="ghost"

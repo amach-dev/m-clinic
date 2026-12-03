@@ -19,6 +19,7 @@ import Skeleton from "../components/ui/Skeleton";
 import Alert from "../components/ui/Alert";
 import Can from "../components/auth/Can";
 import ConfirmDialog from "../components/ui/ConfirmDialog";
+import { PERMISSIONS } from "../constants/permissions";
 
 import CreateVisitModal from "../features/visits/components/CreateVisitModal";
 import EditAppointmentModal from "../features/appointments/components/EditAppointmentModal";
@@ -321,7 +322,7 @@ export default function AppointmentDetailsPage() {
               count: prescriptions.length,
             })}
           </span>
-          <Can permission="prescriptions.print">
+          <Can permission={PERMISSIONS.PRESCRIPTIONS.PRINT}>
             <Button
               variant="secondary"
               size="sm"
@@ -493,7 +494,7 @@ export default function AppointmentDetailsPage() {
               count: labOrders.length,
             })}
           </span>
-          <Can permission="labOrders.print">
+          <Can permission={PERMISSIONS.LAB_ORDERS.PRINT}>
             <Button
               variant="secondary"
               size="sm"
@@ -662,7 +663,7 @@ export default function AppointmentDetailsPage() {
             styles.billingActions
           }
         >
-          <Can permission="billing.pay">
+          <Can permission={PERMISSIONS.BILLING.PAY}>
             <Button
               variant="primary"
               size="sm"
@@ -750,7 +751,7 @@ export default function AppointmentDetailsPage() {
                 })}
               </h1>
 
-              <Can permission="appointments.edit">
+              <Can permission={PERMISSIONS.APPOINTMENTS.EDIT}>
                 <div
                   className={
                     styles.statusWrapper
@@ -887,7 +888,7 @@ export default function AppointmentDetailsPage() {
 
         <div className={styles.headerActions}>
           {isVisitAllowed && (
-            <Can permission="visits.create">
+            <Can permission={PERMISSIONS.VISITS.CREATE}>
               <Button
                 variant="primary"
                 leftIcon={<PlusIcon />}
@@ -900,7 +901,7 @@ export default function AppointmentDetailsPage() {
             </Can>
           )}
 
-          <Can permission="appointments.edit">
+          <Can permission={PERMISSIONS.APPOINTMENTS.EDIT}>
             <div
               className={
                 styles.moreWrapper
@@ -983,7 +984,7 @@ export default function AppointmentDetailsPage() {
                     </button>
                   )}
 
-                  <Can permission="appointments.delete">
+                  <Can permission={PERMISSIONS.APPOINTMENTS.DELETE}>
                     <button
                       type="button"
                       className={

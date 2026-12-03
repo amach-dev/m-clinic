@@ -1,4 +1,9 @@
 import axios from "axios";
+import { isTauri } from "@tauri-apps/api/core";
+import {
+  SERVER_CONNECTED_EVENT_NAME,
+  SERVER_DISCONNECTED_EVENT_NAME,
+} from "../constants/serverConnectionEvents";
 
 const SERVER_URL_KEY = "clinic_server_url";
 
@@ -53,6 +58,22 @@ export function getServerBaseUrl() {
     }
   }
 
+  // Browser: derive API host from the frontend host.
+  if (!isTauri() && typeof window !== "undefined") {
+    const protocol =
+      window.location.protocol === "https:"
+        ? "https:"
+        : "http:";
+
+    const hostname = window.location.hostname;
+    const port = import.meta.env.VITE_API_PORT?.trim() || "8000";
+
+    return normalizeServerUrl(
+      `${protocol}//${hostname}:${port}`
+    );
+  }
+
+  // Tauri development fallback.
   return DEVELOPMENT_API_URL;
 }
 
@@ -64,6 +85,16 @@ const api = axios.create();
 const refreshClient = axios.create();
 
 let refreshPromise = null;
+
+function notifyServerConnected() {
+  window.dispatchEvent(new Event(SERVER_CONNECTED_EVENT_NAME));
+}
+
+function notifyServerDisconnected(error) {
+  if (!error.response && error.code !== "ERR_CANCELED") {
+    window.dispatchEvent(new Event(SERVER_DISCONNECTED_EVENT_NAME));
+  }
+}
 
 function getAccessToken() {
   return localStorage.getItem(ACCESS_TOKEN_KEY);
@@ -181,9 +212,11 @@ api.interceptors.request.use(
     const serverUrl = getServerBaseUrl();
 
     if (!serverUrl) {
-      throw new Error(
+      const error = new Error(
         "Server address is not configured. Please configure the clinic server."
       );
+      notifyServerDisconnected(error);
+      throw error;
     }
 
     config.baseURL = serverUrl;
@@ -211,9 +244,18 @@ api.interceptors.request.use(
 
 // Automatically refresh expired Access Tokens.
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    notifyServerConnected();
+    return response;
+  },
 
   async (error) => {
+    if (error.response) {
+      notifyServerConnected();
+    } else {
+      notifyServerDisconnected(error);
+    }
+
     const originalRequest = error.config;
 
     if (!originalRequest) {
@@ -272,12 +314,30 @@ api.interceptors.response.use(
   }
 );
 
+refreshClient.interceptors.response.use(
+  (response) => {
+    notifyServerConnected();
+    return response;
+  },
+  (error) => {
+    if (error.response) {
+      notifyServerConnected();
+    } else {
+      notifyServerDisconnected(error);
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 refreshClient.interceptors.request.use(
   (config) => {
     const serverUrl = getServerBaseUrl();
 
     if (!serverUrl) {
-      throw new Error("Server address is not configured.");
+      const error = new Error("Server address is not configured.");
+      notifyServerDisconnected(error);
+      throw error;
     }
 
     config.baseURL = serverUrl;

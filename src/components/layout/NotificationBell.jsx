@@ -2,6 +2,7 @@ import { useCallback, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../../context/AuthContext";
+import { PERMISSIONS } from "../../constants/permissions";
 import { useUnreadNotificationCount } from "../../hooks/useNotifications";
 import NotificationDropdown from "../../features/notifications/components/NotificationDropdown";
 import styles from "./NotificationBell.module.css";
@@ -9,7 +10,7 @@ import styles from "./NotificationBell.module.css";
 export default function NotificationBell() {
   const { can } = useAuth();
 
-  if (!can("notifications.view")) return null;
+  if (!can(PERMISSIONS.NOTIFICATIONS.VIEW)) return null;
 
   return <NotificationBellContent />;
 }

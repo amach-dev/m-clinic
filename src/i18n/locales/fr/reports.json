@@ -24,6 +24,10 @@
 
   "loading": "Chargement des rapports...",
 
+  "errors": {
+    "title": "Impossible de charger les rapports"
+  },
+
   "kpis": {
     "revenue": "Revenus",
     "visits": "Visites",

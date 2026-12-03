@@ -197,7 +197,8 @@
       "ariaLabel": "Interface language",
       "english": "English interface",
       "french": "French interface",
-      "arabic": "Arabic interface"
+      "arabic": "Arabic interface",
+      "errorTitle": "Unable to save language"
     }
   },
 
@@ -315,6 +316,10 @@
       "eyebrow": "Access control",
       "title": "Users & permissions",
       "description": "Manage staff accounts and control access to clinic features.",
+      "errors": {
+        "title": "Unable to complete request",
+        "permissionsLoad": "Unable to load user permissions."
+      },
       "stats": {
         "label": "User account summary",
         "total": "Total users",
@@ -401,6 +406,7 @@
         "labOrders": "Lab orders",
         "billing": "Billing",
         "reports": "Reports",
+        "notifications": "Notifications",
         "users": "Users",
         "settings": "Settings",
         "permissions": "Permissions"
@@ -464,6 +470,9 @@
           },
           "reports": {
             "view": "View reports"
+          },
+          "notifications": {
+            "view": "View notifications"
           },
           "users": {
             "view": "View users",
