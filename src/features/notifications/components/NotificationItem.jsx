@@ -68,7 +68,11 @@ export default function NotificationItem({
 
           <span className={styles.message}>{message}</span>
 
-          <span className={styles.viewDetails}>{t("item.viewDetails")}</span>
+          {!compact && (
+            <span className={styles.viewDetails}>
+              {t("item.viewDetails")}
+            </span>
+          )}
         </span>
       </button>
     </Card>

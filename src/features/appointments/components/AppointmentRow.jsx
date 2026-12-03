@@ -25,10 +25,15 @@ export default function AppointmentRow({
   const translatedStatus = statusKey
     ? t(statusKey)
     : appointment.status;
+  const hasReason =
+    typeof appointment.reason === "string" &&
+    appointment.reason.trim().length > 0;
 
   return (
     <div
-      className={`${styles.card} ${styles[statusClass]}`}
+      className={`${styles.card} ${styles[statusClass]} ${
+        hasReason ? "" : styles.noReason
+      }`}
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -64,10 +69,8 @@ export default function AppointmentRow({
           </Badge>
         </div>
 
-        {appointment.reason && (
-          <p className={styles.reason}>
-            {appointment.reason}
-          </p>
+        {hasReason && (
+          <p className={styles.reason}>{appointment.reason}</p>
         )}
       </div>
     </div>

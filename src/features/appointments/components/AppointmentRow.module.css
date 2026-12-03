@@ -34,6 +34,18 @@
   box-shadow: var(--focus-ring);
 }
 
+.noReason {
+  align-items: center;
+}
+
+.noReason .timeBlock {
+  padding-top: 0;
+}
+
+.noReason .contentTop {
+  margin-bottom: 0;
+}
+
 
 
 .status-scheduled { border-left: 3px solid var(--status-scheduled); }

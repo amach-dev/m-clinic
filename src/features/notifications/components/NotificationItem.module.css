@@ -150,10 +150,6 @@
   -webkit-line-clamp: 2;
 }
 
-.compact .viewDetails {
-  margin-top: 0;
-}
-
 :global([data-theme="dark"]) .message {
   color: var(--gray-400);
 }

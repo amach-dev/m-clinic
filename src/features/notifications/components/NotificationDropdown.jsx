@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import useNotifications from "../../../hooks/useNotifications";
 import Button from "../../../components/ui/Button";
 import EmptyState from "../../../components/ui/EmptyState";
+import NotificationDetailsModal from "./NotificationDetailsModal";
 import NotificationItem from "./NotificationItem";
 import styles from "./NotificationDropdown.module.css";
 
@@ -24,6 +25,7 @@ export default function NotificationDropdown({
   const navigate = useNavigate();
   const panelRef = useRef(null);
   const [position, setPosition] = useState(null);
+  const [selectedNotification, setSelectedNotification] = useState(null);
   const {
     notifications,
     loading,
@@ -52,6 +54,8 @@ export default function NotificationDropdown({
     };
 
     const handlePointerDown = (event) => {
+      if (selectedNotification) return;
+
       if (
         !triggerRef.current?.contains(event.target) &&
         !panelRef.current?.contains(event.target)
@@ -61,7 +65,7 @@ export default function NotificationDropdown({
     };
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !selectedNotification) {
         onClose();
         triggerRef.current?.focus();
       }
@@ -79,18 +83,23 @@ export default function NotificationDropdown({
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
-  }, [open, onClose, triggerRef]);
+  }, [open, onClose, selectedNotification, triggerRef]);
 
   const handleOpenNotification = async (notification) => {
+    setSelectedNotification(notification);
+
     if (!notification.is_read) {
       try {
-        await markAsRead(notification.id);
+        const updatedNotification = await markAsRead(notification.id);
+        setSelectedNotification((current) =>
+          current?.id === notification.id
+            ? { ...current, ...updatedNotification }
+            : current,
+        );
       } catch {
-        return;
+        // The hook exposes the API error in this dropdown.
       }
     }
-
-    
   };
 
   const handleMarkAllRead = async () => {
@@ -101,87 +110,97 @@ export default function NotificationDropdown({
     }
   };
 
-  if (!open || !position) return null;
+  if (!open) return null;
 
   return createPortal(
-    <section
-      ref={panelRef}
-      id={id}
-      className={styles.panel}
-      role="dialog"
-      aria-label={t("title")}
-      dir={i18n.dir()}
-      style={{ left: position.left, top: position.top }}
-    >
-      <header className={styles.header}>
-        <div>
-          <h2 className={styles.title}>{t("title")}</h2>
-          <p className={styles.subtitle}>
-            {t("preview.unreadCount", { count: unreadCount })}
-          </p>
-        </div>
-        {unreadCount > 0 && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleMarkAllRead}
-            loading={actionLoading}
-          >
-            {t("markAllRead")}
-          </Button>
-        )}
-      </header>
-
-      {error && (
-        <div className={styles.error} role="alert">
-          <span>{error}</span>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => refresh({ showLoading: true })}
-          >
-            {t("preview.retry")}
-          </Button>
-        </div>
-      )}
-
-      <div className={styles.list}>
-        {loading ? (
-          <p className={styles.status}>{t("loading")}</p>
-        ) : notifications.length > 0 ? (
-          notifications.map((notification) => (
-            <NotificationItem
-              key={notification.id}
-              notification={notification}
-              t={t}
-              locale={locale}
-              compact
-              actionLoading={actionLoading}
-              onOpen={handleOpenNotification}
-            />
-          ))
-        ) : !error ? (
-          <EmptyState
-            className={styles.empty}
-            title={t("emptyTitle")}
-            description={t("emptyDescription")}
-          />
-        ) : null}
-      </div>
-
-      <footer className={styles.footer}>
-        <Button
-          variant="ghost"
-          fullWidth
-          onClick={() => {
-            onClose();
-            navigate("/notifications");
-          }}
+    <>
+      {position && (
+        <section
+          ref={panelRef}
+          id={id}
+          className={styles.panel}
+          role="dialog"
+          aria-label={t("title")}
+          dir={i18n.dir()}
+          style={{ left: position.left, top: position.top }}
         >
-          {t("preview.viewAll")}
-        </Button>
-      </footer>
-    </section>,
+          <header className={styles.header}>
+            <div>
+              <h2 className={styles.title}>{t("title")}</h2>
+              <p className={styles.subtitle}>
+                {t("preview.unreadCount", { count: unreadCount })}
+              </p>
+            </div>
+            {unreadCount > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleMarkAllRead}
+                loading={actionLoading}
+              >
+                {t("markAllRead")}
+              </Button>
+            )}
+          </header>
+
+          {error && (
+            <div className={styles.error} role="alert">
+              <span>{error}</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => refresh({ showLoading: true })}
+              >
+                {t("preview.retry")}
+              </Button>
+            </div>
+          )}
+
+          <div className={styles.list}>
+            {loading ? (
+              <p className={styles.status}>{t("loading")}</p>
+            ) : notifications.length > 0 ? (
+              notifications.map((notification) => (
+                <NotificationItem
+                  key={notification.id}
+                  notification={notification}
+                  t={t}
+                  locale={locale}
+                  compact
+                  actionLoading={actionLoading}
+                  onOpen={handleOpenNotification}
+                />
+              ))
+            ) : !error ? (
+              <EmptyState
+                className={styles.empty}
+                title={t("emptyTitle")}
+                description={t("emptyDescription")}
+              />
+            ) : null}
+          </div>
+
+          <footer className={styles.footer}>
+            <Button
+              variant="ghost"
+              fullWidth
+              onClick={() => {
+                onClose();
+                navigate("/notifications");
+              }}
+            >
+              {t("preview.viewAll")}
+            </Button>
+          </footer>
+        </section>
+      )}
+      <NotificationDetailsModal
+        notification={selectedNotification}
+        t={t}
+        locale={locale}
+        onClose={() => setSelectedNotification(null)}
+      />
+    </>,
     document.body,
   );
 }
