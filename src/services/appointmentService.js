@@ -1,4 +1,10 @@
 import api from "../api/api";
+import {
+  beginLocalEntityAction,
+  completeLocalEntityAction,
+  failLocalEntityAction,
+} from "./realtimeToastService";
+import { REALTIME_EVENTS } from "../constants/realtimeEvents";
 
 import {
   formatTimeString,
@@ -71,11 +77,20 @@ export async function createAppointment(data) {
     reason: data.reason || null,
     notes: data.notes ?? null,
   };
+  const creationOperation = beginLocalEntityAction(
+    REALTIME_EVENTS.APPOINTMENTS_CREATED,
+  );
 
   try {
     const { data: created } = await api.post(
       "/appointments/",
       payload
+    );
+
+    completeLocalEntityAction(
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      creationOperation,
+      created.id,
     );
 
     return {
@@ -91,6 +106,10 @@ export async function createAppointment(data) {
       updatedAt: created.updated_at,
     };
   } catch (error) {
+    failLocalEntityAction(
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      creationOperation,
+    );
     const detail = error.response?.data?.detail;
 
     const message =

@@ -1,4 +1,10 @@
 import api from "../api/api";
+import {
+  beginLocalEntityAction,
+  completeLocalEntityAction,
+  failLocalEntityAction,
+} from "./realtimeToastService";
+import { REALTIME_EVENTS } from "../constants/realtimeEvents";
 const ITEMS_PER_PAGE = 20;
 
 function normalizeStatus(value) {
@@ -110,13 +116,27 @@ export async function processPayment(billId) {
     throw new Error("Bill ID is required");
   }
 
+  const paymentOperation = beginLocalEntityAction(
+    REALTIME_EVENTS.BILLINGS_PAY,
+  );
+
   try {
     const { data } = await api.post(
       `/billings/${billId}/pay`
     );
 
+    completeLocalEntityAction(
+      REALTIME_EVENTS.BILLINGS_PAY,
+      paymentOperation,
+      billId,
+    );
+
     return data;
   } catch (error) {
+    failLocalEntityAction(
+      REALTIME_EVENTS.BILLINGS_PAY,
+      paymentOperation,
+    );
     const detail = error.response?.data?.detail;
 
     const message =

@@ -4,7 +4,11 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import CommandPalette from "./CommandPalette";
+import AppointmentCreatedToast from "./AppointmentCreatedToast";
+import VisitCreatedToast from "./VisitCreatedToast";
+import BillingPaidToast from "./BillingPaidToast";
 import ServerConnectionSkeleton from "../ui/ServerConnectionSkeleton";
+import ToastViewport from "../ui/ToastViewport";
 
 import { SettingsProvider, useSettingsContext } from "../../context/SettingsContext";
 
@@ -63,6 +67,11 @@ function AppLayoutContent({ serverConnected }) {
         open={cmdOpen}
         onClose={() => setCmdOpen(false)}
       />
+      <ToastViewport>
+        <AppointmentCreatedToast />
+        <VisitCreatedToast />
+        <BillingPaidToast />
+      </ToastViewport>
     </div>
   );
 }

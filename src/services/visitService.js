@@ -1,4 +1,11 @@
 import api from "../api/api";
+import {
+  beginLocalEntityAction,
+  completeLocalEntityAction,
+  failLocalEntityAction,
+} from "./realtimeToastService";
+import { REALTIME_EVENTS } from "../constants/realtimeEvents";
+
 export async function processNewVisit(payload) {
   const {
     appointmentId,
@@ -72,6 +79,9 @@ export async function processNewVisit(payload) {
       amount: Number(amount),
     },
   };
+  const creationOperation = beginLocalEntityAction(
+    REALTIME_EVENTS.VISITS_CREATED,
+  );
 
   try {
     const { data } = await api.post(
@@ -79,8 +89,18 @@ export async function processNewVisit(payload) {
       requestData
     );
 
+    completeLocalEntityAction(
+      REALTIME_EVENTS.VISITS_CREATED,
+      creationOperation,
+      data.visit?.id,
+    );
+
     return data;
   } catch (error) {
+    failLocalEntityAction(
+      REALTIME_EVENTS.VISITS_CREATED,
+      creationOperation,
+    );
     const detail = error.response?.data?.detail;
 
     let message = "Failed to complete appointment.";

@@ -9,6 +9,11 @@
   "title": "Appointments",
   "totalRecords_one": "{{count}} appointment",
   "totalRecords_other": "{{count}} appointments",
+  "realtime": {
+    "appointmentCreated": "A new appointment was scheduled.",
+    "visitCreated": "A new visit was created.",
+    "billingPaid": "A bill was marked as paid."
+  },
 
   "actions": {
     "newAppointment": "New Appointment",

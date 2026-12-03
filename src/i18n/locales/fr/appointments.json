@@ -9,6 +9,11 @@
   "title": "Rendez-vous",
   "totalRecords_one": "{{count}} rendez-vous",
   "totalRecords_other": "{{count}} rendez-vous",
+  "realtime": {
+    "appointmentCreated": "Un nouveau rendez-vous a été planifié.",
+    "visitCreated": "Une nouvelle consultation a été créée.",
+    "billingPaid": "Une facture a été marquée comme payée."
+  },
 
   "actions": {
     "newAppointment": "Nouveau rendez-vous",
