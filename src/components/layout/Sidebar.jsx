@@ -26,6 +26,18 @@ const NAV_SECTIONS = [
         permission: PERMISSIONS.PATIENTS.VIEW,
       },
       {
+        to: "/doctors",
+        labelKey: "sidebar.items.doctors",
+        icon: <DoctorsIcon />,
+        permission: PERMISSIONS.DOCTORS.DOCTORS_VIEW,
+      },
+      {
+        to: "/doctor-time-offs",
+        labelKey: "sidebar.items.doctorTimeOffs",
+        icon: <CalendarIcon />,
+        permission: PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_VIEW,
+      },
+      {
         to: "/appointments",
         labelKey: "sidebar.items.appointments",
         icon: <CalendarIcon />,

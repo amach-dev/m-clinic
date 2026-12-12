@@ -98,8 +98,12 @@
   align-items: center;
 }
 
-.inputWrapper .field {
+.hasLeftIcon .field {
   padding-left: calc(var(--space-9) + var(--space-1));
+}
+
+.hasRightAction .field {
+  padding-right: calc(var(--space-9) + var(--space-1));
 }
 
 .leftIcon {

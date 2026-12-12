@@ -50,6 +50,7 @@
     "loading": "Loading permissions...",
     "groups": {
       "patients": "Patients",
+      "doctors": "Doctors",
       "appointments": "Appointments",
       "visits": "Visits",
       "prescriptions": "Prescriptions",

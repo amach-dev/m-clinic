@@ -7,6 +7,20 @@ export function createAppointmentSchema(t) {
       .optional()
       .default(""),
 
+    patientSearch: z
+      .string()
+      .optional()
+      .default(""),
+
+    doctorSearch: z
+      .string()
+      .optional()
+      .default(""),
+
+    doctorId: z
+      .string()
+      .min(1, t("validation.doctorRequired")),
+
     appointmentDate: z
       .string()
       .min(

@@ -6,6 +6,7 @@ import enLayout from "./locales/en/layout.json";
 import enDashboard from "./locales/en/dashboard.json";
 import enAppointments from "./locales/en/appointments.json";
 import enPatients from "./locales/en/patients.json";
+import enDoctors from "./locales/en/doctors.json";
 import enBilling from "./locales/en/billing.json";
 import enReports from "./locales/en/reports.json";
 import enAuth from "./locales/en/auth.json";
@@ -19,6 +20,7 @@ import frLayout from "./locales/fr/layout.json";
 import frDashboard from "./locales/fr/dashboard.json";
 import frAppointments from "./locales/fr/appointments.json";
 import frPatients from "./locales/fr/patients.json";
+import frDoctors from "./locales/fr/doctors.json";
 import frBilling from "./locales/fr/billing.json";
 import frReports from "./locales/fr/reports.json";
 import frAuth from "./locales/fr/auth.json";
@@ -37,6 +39,7 @@ const namespaces = [
   "layout",
   "dashboard",
   "patients",
+  "doctors",
   "appointments",
   "billing",
   "reports",
@@ -67,6 +70,7 @@ i18n.use(initReactI18next).init({
       dashboard: enDashboard,
       appointments: enAppointments,
       patients: enPatients,
+      doctors: enDoctors,
       billing: enBilling,
       reports: enReports,
       auth: enAuth,
@@ -82,6 +86,7 @@ i18n.use(initReactI18next).init({
       dashboard: frDashboard,
       appointments: frAppointments,
       patients: frPatients,
+      doctors: frDoctors,
       billing: frBilling,
       reports: frReports,
       auth: frAuth,

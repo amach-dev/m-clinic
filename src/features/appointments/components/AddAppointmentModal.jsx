@@ -12,8 +12,10 @@ import Form, {
   FormRow,
   FormTextarea,
 } from "../../../components/ui/Form";
+import SearchableSelect from "../../../components/ui/SearchableSelect";
 
 import { createAppointmentSchema } from "../../../schemas/appointmentSchema";
+import useDoctorOptions from "../../../hooks/useDoctorOptions";
 import styles from "./AddAppointmentModal.module.css";
 
 // Pure UI helper for date formatting
@@ -57,8 +59,11 @@ export default function AddAppointmentModal({
   );
 
   const [apiError, setApiError] = useState(null);
-  const [showSuggestions, setShowSuggestions] =
-    useState(false);
+  const {
+    doctorOptions,
+    loadingDoctors,
+    doctorOptionsError,
+  } = useDoctorOptions(open);
 
   const today = new Date();
 
@@ -73,7 +78,9 @@ export default function AddAppointmentModal({
 
     defaultValues: {
       patientId: "",
+      doctorId: "",
       patientSearch: "",
+      doctorSearch: "",
       appointmentDate:
         defaultDate || todayDateKey,
       appointmentTime: "09:00",
@@ -89,35 +96,9 @@ export default function AddAppointmentModal({
   const patientSearch = methods.watch(
     "patientSearch",
   );
-
-  const filteredPatients =
-    patientOptions.filter((option) =>
-      option.label
-        .toLowerCase()
-        .includes(
-          (patientSearch || "").toLowerCase(),
-        ),
-    );
-
-  function handleSelectPatient(option) {
-    methods.setValue(
-      "patientSearch",
-      option.label,
-      {
-        shouldValidate: true,
-      },
-    );
-
-    methods.setValue(
-      "patientId",
-      option.value,
-      {
-        shouldValidate: true,
-      },
-    );
-
-    setShowSuggestions(false);
-  }
+  const doctorSearch = methods.watch("doctorSearch");
+  const selectedDoctorId = methods.watch("doctorId");
+  const patientId = methods.watch("patientId");
 
   async function handleFormSubmit(data) {
     setApiError(null);
@@ -156,6 +137,11 @@ export default function AddAppointmentModal({
         ...data,
         patientId: finalPatientId,
       };
+
+      if (doctorOptionsError) {
+        setApiError(doctorOptionsError);
+        return;
+      }
 
       await onSubmit(payload);
 
@@ -197,90 +183,91 @@ export default function AddAppointmentModal({
         </>
       }
     >
-      {apiError && (
+      {(apiError || doctorOptionsError) && (
         <div className={styles.alertWrap}>
           <Alert
             variant="danger"
             title={t("modal.errors.title")}
           >
-            {apiError}
+            {apiError || doctorOptionsError}
           </Alert>
         </div>
       )}
 
       <FormProvider {...methods}>
         <Form onSubmit={handleFormSubmit}>
-          {/* Patient Search */}
-          <div className={styles.suggestionWrapper}>
-            <FormInput
-              name="patientSearch"
-              label={t(
-                "modal.form.patient.label",
-              )}
-              placeholder={t(
-                "modal.form.patient.placeholder",
-              )}
-              autoComplete="off"
-              onFocus={() =>
-                setShowSuggestions(true)
-              }
-              onChange={(event) => {
-                methods.setValue(
-                  "patientSearch",
-                  event.target.value,
-                  {
-                    shouldValidate: true,
-                  },
-                );
+          {/* Patient and doctor selection */}
+          <FormRow>
+            <div className={styles.patientDoctorRow}>
+              <div>
+                <SearchableSelect
+                  label={t("modal.form.patient.label")}
+                  placeholder={t("modal.form.patient.placeholder")}
+                  options={patientOptions}
+                  searchValue={patientSearch || ""}
+                  selectedValue={patientId}
+                  onSearchChange={(value) => {
+                    methods.setValue("patientSearch", value, {
+                      shouldValidate: true,
+                    });
+                    methods.setValue("patientId", "", {
+                      shouldValidate: false,
+                    });
+                    methods.clearErrors("patientSearch");
+                  }}
+                  onSelect={(option) => {
+                    methods.setValue("patientSearch", option.label);
+                    methods.setValue("patientId", option.value, {
+                      shouldValidate: true,
+                    });
+                    methods.clearErrors("patientSearch");
+                  }}
+                  error={methods.formState.errors.patientSearch?.message}
+                  required
+                />
+                <FormInput name="patientId" type="hidden" />
+              </div>
 
-                methods.setValue(
-                  "patientId",
-                  "",
-                  {
-                    shouldValidate: false,
-                  },
-                );
-
-                setShowSuggestions(true);
-              }}
-              required
-            />
-
-            {showSuggestions &&
-              patientSearch &&
-              filteredPatients.length > 0 && (
-                <div
-                  className={
-                    styles.suggestionList
+              <div>
+                <SearchableSelect
+                  label={t("modal.form.doctor.label")}
+                  placeholder={
+                    loadingDoctors
+                      ? t("modal.form.doctor.loading")
+                      : t("modal.form.doctor.placeholder")
                   }
-                >
-                  {filteredPatients
-                    .slice(0, 8)
-                    .map((option) => (
-                      <button
-                        key={option.value}
-                        type="button"
-                        onClick={() =>
-                          handleSelectPatient(
-                            option,
-                          )
-                        }
-                        className={
-                          styles.suggestionItem
-                        }
-                      >
-                        {option.label}
-                      </button>
-                    ))}
-                </div>
-              )}
-          </div>
-
-          {/* Hidden database ID */}
-          <FormInput
-            name="patientId"
-            type="hidden"
-          />
+                  options={doctorOptions}
+                  searchValue={doctorSearch || ""}
+                  selectedValue={selectedDoctorId}
+                  onSearchChange={(value) => {
+                    methods.setValue("doctorSearch", value);
+                    methods.setValue("doctorId", "", {
+                      shouldValidate: false,
+                    });
+                    methods.clearErrors("doctorId");
+                  }}
+                  onSelect={(option) => {
+                    methods.setValue("doctorSearch", option.label);
+                    methods.setValue("doctorId", option.value, {
+                      shouldValidate: true,
+                    });
+                    methods.clearErrors("doctorId");
+                  }}
+                  getOptionDescription={(option) =>
+                    option.specialization
+                      ? t("modal.form.doctor.specialization", {
+                          specialization: option.specialization,
+                        })
+                      : t("modal.form.doctor.noSpecialization")
+                  }
+                  disabled={loadingDoctors || !!doctorOptionsError}
+                  error={methods.formState.errors.doctorId?.message}
+                  required
+                />
+                <FormInput name="doctorId" type="hidden" />
+              </div>
+            </div>
+          </FormRow>
 
           <FormInput
             name="appointmentTime"

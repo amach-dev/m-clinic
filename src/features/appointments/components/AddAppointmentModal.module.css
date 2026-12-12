@@ -2,45 +2,15 @@
   margin-bottom: var(--space-4);
 }
 
-.suggestionWrapper {
-  position: relative;
-}
-
-.suggestionList {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: var(--z-dropdown);
-  margin-top: var(--space-1);
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.suggestionItem {
+.patientDoctorRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
   width: 100%;
-  text-align: left;
-  border: 0;
-  background: transparent;
-  color: var(--gray-700);
-  padding: var(--space-2-5) var(--space-3);
-  cursor: pointer;
-  font-size: var(--text-base);
-  transition: background-color var(--duration-fast) var(--ease-default);
 }
 
-:global([data-theme="dark"]) .suggestionItem {
-  color: var(--gray-300);
-}
-
-.suggestionItem:hover {
-  background-color: var(--gray-100);
-}
-
-:global([data-theme="dark"]) .suggestionItem:hover {
-  background-color: var(--gray-800);
+@media (max-width: 640px) {
+  .patientDoctorRow {
+    grid-template-columns: 1fr;
+  }
 }

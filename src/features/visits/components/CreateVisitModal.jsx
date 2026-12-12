@@ -12,6 +12,7 @@ import useCreateVisit from "../../../hooks/useCreateVisit";
 import { useSettingsContext } from "../../../context/SettingsContext";
 import { printPrescription } from "../print/printPrescription";
 import { printLabRequest } from "../print/printLabRequest";
+import LabRequestPrintLayoutModal from "./LabRequestPrintLayoutModal";
 
 import styles from "./CreateVisitModal.module.css";
 
@@ -36,6 +37,7 @@ export default function CreateVisitModal({
   const resolvedClinicAddress = settings.clinicAddress || "";
 
   const [completed, setCompleted] = useState(false);
+  const [printLayoutOpen, setPrintLayoutOpen] = useState(false);
 
   const {
     currentStep,
@@ -94,6 +96,7 @@ export default function CreateVisitModal({
   const handleClose = () => {
     if (isSubmitting) return;
 
+    setPrintLayoutOpen(false);
     setCompleted(false);
     resetForm();
     onClose();
@@ -126,6 +129,11 @@ export default function CreateVisitModal({
    */
 
   const handlePrintLabRequest = () => {
+    clearError();
+    setPrintLayoutOpen(true);
+  };
+
+  const confirmPrintLabRequest = (labPages) => {
     try {
       clearError();
 
@@ -141,7 +149,9 @@ export default function CreateVisitModal({
         doctorName: resolvedDoctorName,
         doctorSpecialty: resolvedDoctorSpecialty,
         clinicLogo: resolvedClinicLogo,
+        labPages,
       });
+      setPrintLayoutOpen(false);
     } catch (err) {
       console.error("Error printing lab request:", err);
     }
@@ -228,9 +238,12 @@ export default function CreateVisitModal({
   );
 
   return (
-    <Modal
+    <>
+      <Modal
       open={open}
       onClose={handleClose}
+      closeOnEscape={!printLayoutOpen}
+      closeOnOverlay={!printLayoutOpen}
       title={
         completed
           ? t("visit.create.completedTitle")
@@ -703,8 +716,9 @@ export default function CreateVisitModal({
                                 "visit.create.prescription.quantity.placeholder",
                               )}
                               type="number"
-                              min="0"
-                              value={med.quantity}
+                              min="1"
+                              step="1"
+                              value={med.quantity ?? ""}
                               onChange={(e) =>
                                 handleMedChange(
                                   index,
@@ -859,6 +873,15 @@ export default function CreateVisitModal({
           )}
         </>
       )}
-    </Modal>
+      </Modal>
+      {printLayoutOpen && (
+        <LabRequestPrintLayoutModal
+          open={printLayoutOpen}
+          onClose={() => setPrintLayoutOpen(false)}
+          labOrders={validLabOrders}
+          onPrint={confirmPrintLabRequest}
+        />
+      )}
+    </>
   );
 }

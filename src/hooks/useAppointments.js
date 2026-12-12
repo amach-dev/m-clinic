@@ -25,6 +25,7 @@ export default function useAppointments() {
     setAppointments(
       rows.map((row) => ({
         ...row,
+        doctorId: row.doctor_id,
         formattedTime: formatTimeString(row.appointment_time),
         patientName: getPatientDisplayName(row.patient),
       })),

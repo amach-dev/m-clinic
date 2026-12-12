@@ -7,6 +7,8 @@ import PermissionRoute from "./components/auth/PermissionRoute";
 import AppLayout from "./components/layout/AppLayout";
 
 import Patients from "./pages/Patients";
+import Doctors from "./pages/Doctors";
+import DoctorTimeOffs from "./pages/DoctorTimeOffs";
 import PatientProfile from "./pages/PatientProfile";
 import Appointments from "./pages/Appointments";
 import AppointmentDetails from "./pages/AppointmentDetails";
@@ -63,6 +65,30 @@ export default function App({ serverConnected }) {
               <Route element={<PermissionRoute permission={PERMISSIONS.PATIENTS.VIEW} />}>
                 <Route path="patients" element={<Patients />} />
                 <Route path="patients/:id" element={<PatientProfile />} />
+              </Route>
+
+              {/* Doctors */}
+              <Route
+                element={
+                  <PermissionRoute permission={PERMISSIONS.DOCTORS.DOCTORS_VIEW} />
+                }
+              >
+                <Route path="doctors" element={<Doctors />} />
+              </Route>
+
+              <Route
+                element={
+                  <PermissionRoute
+                    permission={
+                      PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_VIEW
+                    }
+                  />
+                }
+              >
+                <Route
+                  path="doctor-time-offs"
+                  element={<DoctorTimeOffs />}
+                />
               </Route>
 
               {/* Appointments */}

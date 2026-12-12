@@ -11,6 +11,8 @@ import styles from "./Header.module.css";
 const ROUTE_TITLES = {
   "/": "header.pageTitles.dashboard",
   "/patients": "header.pageTitles.patients",
+  "/doctors": "header.pageTitles.doctors",
+  "/doctor-time-offs": "header.pageTitles.doctorTimeOffs",
   "/appointments": "header.pageTitles.appointments",
   "/billing": "header.pageTitles.billing",
   "/reports": "header.pageTitles.reports",

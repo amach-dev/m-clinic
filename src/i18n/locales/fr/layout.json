@@ -25,6 +25,8 @@
     "items": {
       "dashboard": "Tableau de bord",
       "patients": "Patients",
+      "doctors": "Médecins",
+      "doctorTimeOffs": "Congés des médecins",
       "appointments": "Rendez-vous",
       "billing": "Facturation",
       "reports": "Rapports",
@@ -41,6 +43,8 @@
     "pageTitles": {
       "dashboard": "Tableau de bord",
       "patients": "Patients",
+      "doctors": "Médecins",
+      "doctorTimeOffs": "Congés des médecins",
       "appointments": "Rendez-vous",
       "billing": "Facturation",
       "reports": "Rapports",
@@ -74,6 +78,8 @@
 
     "commands": {
       "goToPatients": "Aller aux patients",
+      "goToDoctors": "Aller aux médecins",
+      "goToDoctorTimeOffs": "Aller aux congés des médecins",
       "goToAppointments": "Aller aux rendez-vous",
       "goToReports": "Aller aux rapports",
       "goToBilling": "Aller à la facturation",

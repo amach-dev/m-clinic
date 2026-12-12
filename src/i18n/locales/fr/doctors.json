@@ -1,0 +1,147 @@
+{
+  "title": "Médecins",
+  "details": {
+    "title": "Informations du médecin"
+  },
+  "header": {
+    "totalRecords_one": "{{count}} médecin",
+    "totalRecords_other": "{{count}} médecins"
+  },
+  "actions": {
+    "add": "Ajouter un médecin",
+    "create": "Créer le médecin",
+    "edit": "Modifier",
+    "view": "Voir les détails",
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "more": "Plus d’actions",
+    "timeOff": "Absences",
+    "account": "Compte",
+    "activate": "Activer",
+    "deactivate": "Désactiver",
+    "delete": "Supprimer"
+  },
+  "fields": {
+    "fullName": "Nom complet",
+    "specialization": "Spécialité",
+    "licenseNumber": "Numéro de licence",
+    "phone": "Téléphone"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "filters": {
+    "search": "Rechercher des médecins...",
+    "specialization": "Filtrer par spécialité...",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser"
+  },
+  "table": {
+    "columns": {
+      "name": "Médecin",
+      "specialization": "Spécialité",
+      "licenseNumber": "Numéro de licence",
+      "phone": "Téléphone",
+      "leaveStatus": "Statut du congé",
+      "actions": "Actions"
+    },
+    "empty": {
+      "initial": "Aucun médecin n’a encore été ajouté.",
+      "filtered": "Aucun médecin ne correspond à ces filtres."
+    }
+  },
+  "create": {
+    "title": "Ajouter un médecin"
+  },
+  "edit": {
+    "title": "Modifier le médecin"
+  },
+  "userLink": {
+    "title": "Compte de {{name}}",
+    "account": "Compte utilisateur",
+    "search": "Rechercher des comptes utilisateurs...",
+    "clearAccount": "Supprimer le compte associé",
+    "linkedAccountFallback": "Compte associé nº {{id}}",
+    "noSearchResults": "Aucun compte utilisateur ne correspond à votre recherche."
+  },
+  "timeOff": {
+    "title": "Absences — {{name}}",
+    "pageTitle": "Absences des médecins",
+    "subtitle": "Rechercher et gérer les absences planifiées de tous les médecins.",
+    "totalRecords_one": "{{count}} période d’absence",
+    "totalRecords_other": "{{count}} périodes d’absence",
+    "doctorSubtitle": "Absences planifiées de {{name}}",
+    "doctor": "Médecin",
+    "searchDoctor": "Rechercher des médecins...",
+    "selectDoctor": "Sélectionnez un médecin pour consulter ses absences.",
+    "selectDoctorRequired": "Sélectionnez un médecin avant de créer une absence.",
+    "search": "Rechercher une absence",
+    "searchPlaceholder": "Rechercher un médecin, un motif ou un numéro...",
+    "noSearchResults": "Aucune absence ne correspond à la recherche.",
+    "id": "N° d’absence",
+    "createdAt": "Créée le",
+    "status": "Statut",
+    "current": "En cours",
+    "upcoming": "À venir",
+    "past": "Passée",
+    "detailsTitle": "Détails de l’absence",
+    "listTitle": "Absences planifiées",
+    "currentStatus": "Statut actuel",
+    "onLeave": "En congé actuellement",
+    "notOnLeave": "Présent",
+    "statusUnavailable": "Statut indisponible",
+    "loading": "Chargement des absences...",
+    "empty": "Aucune absence n’est planifiée.",
+    "createTitle": "Ajouter une absence",
+    "editTitle": "Modifier l’absence",
+    "add": "Ajouter une absence",
+    "startAt": "Début",
+    "endAt": "Fin",
+    "period": "Période",
+    "reason": "Motif",
+    "until": "Jusqu’au {{date}}",
+    "deleteTitle": "Supprimer cette absence ?",
+    "deleteDescription": "Cette période d’absence sera définitivement supprimée.",
+    "pagination": {
+      "label": "Pagination des absences des médecins",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Aller à la page {{page}}"
+    }
+  },
+  "statusDialog": {
+    "activateTitle": "Activer le médecin ?",
+    "activateDescription": "{{name}} sera disponible pour les rendez-vous.",
+    "deactivateTitle": "Désactiver le médecin ?",
+    "deactivateDescription": "{{name}} ne sera plus disponible pour les rendez-vous."
+  },
+  "pagination": {
+    "label": "Pagination des médecins",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Aller à la page {{page}}"
+  },
+  "validation": {
+    "fullName": "Saisissez un nom complet d’au moins 2 caractères.",
+    "fullNameMax": "Le nom complet ne peut pas dépasser 150 caractères.",
+    "specialization": "Saisissez une spécialité d’au moins 2 caractères.",
+    "specializationMax": "La spécialité ne peut pas dépasser 100 caractères.",
+    "licenseNumberMax": "Le numéro de licence ne peut pas dépasser 100 caractères.",
+    "phoneMax": "Le téléphone ne peut pas dépasser 20 caractères.",
+    "startAt": "La date de début est obligatoire.",
+    "endAt": "La date de fin est obligatoire.",
+    "endAfterStart": "La date de fin doit être postérieure à la date de début.",
+    "reasonMax": "Le motif ne peut pas dépasser 255 caractères."
+  },
+  "errors": {
+    "title": "Erreur",
+    "load": "Impossible de charger le médecin.",
+    "loadTimeOffs": "Impossible de charger les absences du médecin.",
+    "saveTimeOff": "Impossible d’enregistrer l’absence du médecin.",
+    "loadUsers": "Impossible de charger les comptes utilisateurs.",
+    "save": "Impossible d’enregistrer le médecin.",
+    "updateStatus": "Impossible de modifier le statut du médecin."
+  }
+}

@@ -18,6 +18,24 @@ const COMMANDS = [
     permission: PERMISSIONS.PATIENTS.VIEW,
   },
   {
+    id: "nav-doctors",
+    labelKey: "commandPalette.commands.goToDoctors",
+    icon: <DoctorsIcon />,
+    action: "navigate",
+    to: "/doctors",
+    groupKey: "commandPalette.groups.navigation",
+    permission: PERMISSIONS.DOCTORS.DOCTORS_VIEW,
+  },
+  {
+    id: "nav-doctor-time-offs",
+    labelKey: "commandPalette.commands.goToDoctorTimeOffs",
+    icon: <CalendarIcon />,
+    action: "navigate",
+    to: "/doctor-time-offs",
+    groupKey: "commandPalette.groups.navigation",
+    permission: PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_VIEW,
+  },
+  {
     id: "nav-appointments",
     labelKey: "commandPalette.commands.goToAppointments",
     icon: <CalendarIcon />,
@@ -89,6 +107,24 @@ function PatientsIcon() {
       <circle cx="9" cy="7" r="4" />
       <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+}
+
+function DoctorsIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
     </svg>
   );
 }

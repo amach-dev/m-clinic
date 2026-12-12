@@ -1,0 +1,33 @@
+.details {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.leaveStatus {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field > span {
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.field strong {
+  color: var(--gray-900);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+:global([data-theme="dark"]) .field > span {
+  color: var(--gray-400);
+}
+
+:global([data-theme="dark"]) .field strong {
+  color: var(--gray-50);
+}

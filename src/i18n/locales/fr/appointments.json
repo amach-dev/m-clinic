@@ -68,6 +68,14 @@
         "placeholder": "Rechercher ou sélectionner un patient..."
       },
 
+      "doctor": {
+        "label": "Médecin",
+        "placeholder": "Rechercher ou sélectionner un médecin...",
+        "loading": "Chargement des médecins...",
+        "specialization": "Spécialité : {{specialization}}",
+        "noSpecialization": "Spécialité non précisée"
+      },
+
       "time": {
         "label": "Heure"
       },
@@ -99,6 +107,8 @@
   },
 
   "validation": {
+    "doctorRequired": "Le médecin est obligatoire",
+
     "appointmentDate": {
       "required": "La date est obligatoire"
     },
@@ -117,6 +127,12 @@
     "title": "Informations du rendez-vous",
     "patient": "Patient",
     "viewPatientProfile": "Voir le profil du patient →",
+    "doctor": "Médecin",
+    "specialization": "Spécialité",
+    "phone": "Téléphone",
+    "licenseNumber": "Numéro de licence",
+    "loadingDoctor": "Chargement des informations du médecin...",
+    "doctorLoadError": "Impossible de charger les informations du médecin.",
     "date": "Date",
     "time": "Heure",
     "reason": "Motif",
@@ -155,7 +171,23 @@
         "title": "Imprimer les documents",
         "description": "Imprimez les documents nécessaires pour cette visite.",
         "prescription": "Imprimer l’ordonnance",
-        "labRequest": "Imprimer la demande d’analyse"
+        "labRequest": "Imprimer la demande d’analyse",
+        "layout": {
+          "title": "Mise en page de la demande d’analyse",
+          "description": "Choisissez la répartition des analyses sur les pages imprimées.",
+          "mode": "Mise en page",
+          "allOnOnePage": "Toutes les analyses sur une page",
+          "onePerPage": "Une analyse par page",
+          "choosePages": "Choisir une page pour chaque analyse",
+          "pageCount_one": "{{count}} page",
+          "pageCount_other": "{{count}} pages",
+          "page": "Page {{number}}",
+          "assignTest": "Choisir une page pour {{test}}",
+          "addPage": "Ajouter une page",
+          "removePage": "Supprimer la dernière page",
+          "cancel": "Annuler",
+          "print": "Continuer vers l’impression"
+        }
       },
       "summary": {
         "visitTitle": "Résumé de la visite",

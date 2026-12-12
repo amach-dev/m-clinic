@@ -396,6 +396,8 @@
       },
       "permissionGroups": {
         "patients": "Patients",
+        "doctors": "Médecins",
+        "doctorTimeOff": "Congés des médecins",
         "appointments": "Rendez-vous",
         "visits": "Consultations",
         "prescriptions": "Ordonnances",
@@ -440,6 +442,17 @@
             "create": "Créer des patients",
             "edit": "Modifier les patients",
             "delete": "Supprimer les patients"
+          },
+          "doctors": {
+            "view": "Voir les médecins",
+            "create": "Créer des médecins",
+            "edit": "Modifier les médecins"
+          },
+          "doctorTimeOff": {
+            "view": "Voir les congés des médecins",
+            "create": "Créer des congés de médecin",
+            "edit": "Modifier des congés de médecin",
+            "delete": "Supprimer des congés de médecin"
           },
           "appointments": {
             "view": "Voir les rendez-vous",

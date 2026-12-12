@@ -98,37 +98,8 @@ function getPatientAge(patient) {
   });
 }
 
-/* ================================================================== */
-/*  Document builder                                                  */
-/* ================================================================== */
-
-function buildLabRequestHtml({
-  patient,
-  completedAt,
-  labOrders = [],
-  clinicName = "Clinic",
-  clinicSlogan = "",
-  clinicPhone = "",
-  clinicPhone2 = "",
-  clinicAddress = "",
-  doctorName = "",
-  doctorSpecialty = "",
-  clinicLogo = "",
-}) {
-  const t = getTranslation();
-
-  const patientName = getPatientName(patient);
-  const patientAge = getPatientAge(patient);
-
-  // Keep completedAt exactly as provided.
-  const date = completedAt;
-
-  const phoneNumbers = [clinicPhone, clinicPhone2]
-    .map((phone) => phone?.trim())
-    .filter(Boolean);
-
-  const testRows = labOrders
-    .filter((lab) => lab?.testName?.trim())
+function buildTestRows(labOrders) {
+  return labOrders
     .map((lab, index) => {
       const testName = lab.testName.trim();
       const instructions = lab.instructions?.trim() || "";
@@ -166,6 +137,36 @@ function buildLabRequestHtml({
       `;
     })
     .join("");
+}
+
+/* ================================================================== */
+/*  Document builder                                                  */
+/* ================================================================== */
+
+function buildLabRequestHtml({
+  patient,
+  completedAt,
+  clinicName = "Clinic",
+  clinicSlogan = "",
+  clinicPhone = "",
+  clinicPhone2 = "",
+  clinicAddress = "",
+  doctorName = "",
+  doctorSpecialty = "",
+  clinicLogo = "",
+  labPages = [],
+}) {
+  const t = getTranslation();
+
+  const patientName = getPatientName(patient);
+  const patientAge = getPatientAge(patient);
+
+  // Keep completedAt exactly as provided.
+  const date = completedAt;
+
+  const phoneNumbers = [clinicPhone, clinicPhone2]
+    .map((phone) => phone?.trim())
+    .filter(Boolean);
 
   const currentLanguage =
     i18n.resolvedLanguage?.startsWith("fr")
@@ -174,7 +175,7 @@ function buildLabRequestHtml({
 
   const doctorPrefix = t("printLabRequest.doctorPrefix");
 
-  return `
+  const html = `
     <!DOCTYPE html>
 
     <html lang="${currentLanguage}">
@@ -206,10 +207,13 @@ function buildLabRequestHtml({
 
           :root {
             --primary: #3b78b5;
+            --primary-dark: #2f679d;
             --blue-soft: #eaf4fb;
+            --blue-softer: #f4f9fc;
             --text-primary: #26343f;
             --text-secondary: #687680;
             --border: #dce6ed;
+            --border-soft: #edf2f5;
             --paper: #fff;
           }
 
@@ -226,9 +230,17 @@ function buildLabRequestHtml({
               Arial,
               Helvetica,
               sans-serif;
+            letter-spacing: normal;
+            text-transform: none;
 
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
+          }
+
+          .request,
+          .request * {
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .request {
@@ -242,6 +254,9 @@ function buildLabRequestHtml({
             overflow: hidden;
 
             background: var(--paper);
+
+            page-break-after: always;
+            break-after: page;
           }
 
           .background {
@@ -301,9 +316,9 @@ function buildLabRequestHtml({
 
           .watermark img,
           .logo img {
+            display: block;
             width: 100%;
             height: 100%;
-
             object-fit: contain;
           }
 
@@ -369,10 +384,8 @@ function buildLabRequestHtml({
 
             font-size: 11px;
             line-height: 1.5;
-
-            letter-spacing: 1px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .clinic-header {
@@ -417,12 +430,10 @@ function buildLabRequestHtml({
             color: var(--primary);
 
             font-size: 10px;
-
+            line-height: 1;
             font-weight: 700;
-
-            letter-spacing: 1.5px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .patient-grid {
@@ -444,12 +455,10 @@ function buildLabRequestHtml({
             color: var(--text-secondary);
 
             font-size: 8.5px;
-
+            line-height: 1.2;
             font-weight: 600;
-
-            letter-spacing: 0.5px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .field-value {
@@ -469,7 +478,8 @@ function buildLabRequestHtml({
 
             gap: 4mm;
 
-            margin: 5mm 0;
+            margin-top: 5mm;
+            margin-bottom: 5mm;
           }
 
           .title-line {
@@ -484,12 +494,10 @@ function buildLabRequestHtml({
             color: var(--primary);
 
             font-size: 15px;
-
+            line-height: 1;
             font-weight: 700;
-
-            letter-spacing: 2.5px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
 
             white-space: nowrap;
           }
@@ -542,12 +550,13 @@ function buildLabRequestHtml({
           }
 
           .test-name {
+            color: var(--text-primary);
+
             font-size: 11px;
             line-height: 1.45;
 
             font-weight: 700;
-
-            text-transform: uppercase;
+            text-transform: none;
           }
 
           .test-instructions {
@@ -570,10 +579,9 @@ function buildLabRequestHtml({
 
           .signature {
             display: flex;
-
             justify-content: flex-end;
-
             margin-top: 6mm;
+            margin-bottom: 0;
           }
 
           .signature-box {
@@ -591,13 +599,13 @@ function buildLabRequestHtml({
           }
 
           .signature-label {
+            color: var(--text-primary);
+
             font-size: 9px;
-
+            line-height: 1.3;
             font-weight: 700;
-
-            letter-spacing: 0.8px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .signature-doctor {
@@ -606,6 +614,7 @@ function buildLabRequestHtml({
             color: var(--text-secondary);
 
             font-size: 9px;
+            line-height: 1.4;
           }
 
           .footer {
@@ -635,7 +644,7 @@ function buildLabRequestHtml({
             color: var(--primary);
 
             font-size: 15px;
-
+            line-height: 1.3;
             font-weight: 700;
 
             letter-spacing: 0.5px;
@@ -647,10 +656,9 @@ function buildLabRequestHtml({
             color: var(--text-secondary);
 
             font-size: 8px;
-
-            letter-spacing: 0.7px;
-
-            text-transform: uppercase;
+            line-height: 1.4;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .footer-divider {
@@ -692,12 +700,10 @@ function buildLabRequestHtml({
             color: var(--text-primary);
 
             font-size: 8px;
-
+            line-height: 1.45;
             font-weight: 700;
-
-            letter-spacing: 0.4px;
-
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
           }
 
           .footer-value {
@@ -729,6 +735,11 @@ function buildLabRequestHtml({
               margin: 0;
 
               box-shadow: none;
+            }
+
+            .request:last-of-type {
+              page-break-after: auto;
+              break-after: auto;
             }
           }
 
@@ -971,16 +982,7 @@ function buildLabRequestHtml({
             <section class="tests">
 
               ${
-                testRows ||
-                `
-                  <div class="empty-tests">
-
-                    ${escapeHtml(
-                      t("printLabRequest.noTests"),
-                    )}
-
-                  </div>
-                `
+                "__LAB_REQUEST_TESTS__"
               }
 
             </section>
@@ -1108,6 +1110,24 @@ function buildLabRequestHtml({
 
     </html>
   `;
+
+  const pageStart = html.indexOf('<main class="request">');
+  const pageEnd = html.indexOf("</main>", pageStart) + "</main>".length;
+  const pageTemplate = html.slice(pageStart, pageEnd);
+  const pageMarkup = labPages
+    .map((pageOrders) =>
+      pageTemplate.replace(
+        "__LAB_REQUEST_TESTS__",
+        buildTestRows(pageOrders),
+      ),
+    )
+    .join("");
+
+  return (
+    html.slice(0, pageStart) +
+    pageMarkup +
+    html.slice(pageEnd)
+  );
 }
 
 export function printLabRequest({
@@ -1122,6 +1142,7 @@ export function printLabRequest({
   doctorName = "",
   doctorSpecialty = "",
   clinicLogo = "",
+  labPages,
 }) {
   const t = getTranslation();
 
@@ -1135,10 +1156,24 @@ export function printLabRequest({
     );
   }
 
+  const validLabPages =
+    labPages === undefined
+      ? [validLabOrders]
+      : labPages
+          .map((page) =>
+            page.filter((lab) => lab?.testName?.trim()),
+          )
+          .filter((page) => page.length > 0);
+
+  if (!validLabPages.length) {
+    throw new Error(
+      t("printLabRequest.errors.noTests"),
+    );
+  }
+
   const html = buildLabRequestHtml({
     patient,
     completedAt,
-    labOrders: validLabOrders,
     clinicName,
     clinicSlogan,
     clinicPhone,
@@ -1147,6 +1182,7 @@ export function printLabRequest({
     doctorName,
     doctorSpecialty,
     clinicLogo,
+    labPages: validLabPages,
   });
 
   const printFrame = document.createElement("iframe");

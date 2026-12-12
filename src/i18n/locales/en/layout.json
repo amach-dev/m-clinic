@@ -25,6 +25,8 @@
     "items": {
       "dashboard": "Dashboard",
       "patients": "Patients",
+      "doctors": "Doctors",
+      "doctorTimeOffs": "Doctor time off",
       "appointments": "Appointments",
       "billing": "Billing",
       "reports": "Reports",
@@ -41,6 +43,8 @@
     "pageTitles": {
       "dashboard": "Dashboard",
       "patients": "Patients",
+      "doctors": "Doctors",
+      "doctorTimeOffs": "Doctor time off",
       "appointments": "Appointments",
       "billing": "Billing",
       "reports": "Reports",
@@ -74,6 +78,8 @@
 
     "commands": {
       "goToPatients": "Go to Patients",
+      "goToDoctors": "Go to Doctors",
+      "goToDoctorTimeOffs": "Go to Doctor Time Off",
       "goToAppointments": "Go to Appointments",
       "goToReports": "Go to Reports",
       "goToBilling": "Go to Billing",

@@ -72,6 +72,7 @@ function calculatePatientAge(birthDate) {
 export async function createAppointment(data) {
   const payload = {
     patient_id: Number(data.patientId),
+    doctor_id: Number(data.doctorId),
     appointment_date: data.appointmentDate,
     appointment_time: data.appointmentTime,
     reason: data.reason || null,
@@ -96,6 +97,7 @@ export async function createAppointment(data) {
     return {
       id: created.id,
       patientId: created.patient_id,
+      doctorId: created.doctor_id,
       appointmentDate: created.appointment_date,
       appointmentTime: created.appointment_time,
       status: created.status,
@@ -134,6 +136,11 @@ export async function updateAppointment(appointmentId, data) {
     payload.appointment_date = data.appointmentDate;
   }
 
+  if ("doctorId" in data) {
+    payload.doctor_id =
+      data.doctorId === null ? null : Number(data.doctorId);
+  }
+
   if ("appointmentTime" in data) {
     payload.appointment_time = data.appointmentTime;
   }
@@ -159,6 +166,7 @@ export async function updateAppointment(appointmentId, data) {
     return {
       id: updated.id,
       patientId: updated.patient_id,
+      doctorId: updated.doctor_id,
       appointmentDate: updated.appointment_date,
       appointmentTime: updated.appointment_time,
       status: updated.status,
@@ -204,6 +212,7 @@ export async function changeStatus(appointmentId, newStatus) {
     return {
       id: data.id,
       patientId: data.patient_id,
+      doctorId: data.doctor_id,
       appointmentDate: data.appointment_date,
       appointmentTime: data.appointment_time,
       status: data.status,
@@ -266,6 +275,7 @@ export async function getAppointmentDetails(appointmentId) {
       appointment: {
         id: a.id,
         patientId: a.patient_id,
+        doctorId: a.doctor_id,
         
         appointmentDate: a.appointment_date,
         appointmentTime: a.appointment_time,

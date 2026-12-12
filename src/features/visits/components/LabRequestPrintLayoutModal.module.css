@@ -1,0 +1,177 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.options p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.field select,
+.testRow select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-fast) var(--ease-default);
+}
+
+.field select:focus-visible,
+.testRow select:focus-visible {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+:global([data-theme="dark"]) .field select,
+:global([data-theme="dark"]) .testRow select {
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--gray-100);
+  color-scheme: dark;
+}
+
+:global([data-theme="dark"]) .field select:focus-visible,
+:global([data-theme="dark"]) .testRow select:focus-visible {
+  border-color: var(--border-focus);
+}
+
+.manualLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pageControls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.pageControls > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.testList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 42vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px var(--space-1) 2px 2px;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+.testRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sunken);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
+}
+
+.testRow:hover {
+  border-color: var(--border-strong);
+}
+
+:global([data-theme="dark"]) .testRow {
+  background-color: var(--surface-base);
+  border-color: var(--border-strong);
+  color: var(--gray-100);
+}
+
+:global([data-theme="dark"]) .testRow:hover {
+  background-color: var(--surface-sunken);
+}
+
+.testNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+}
+
+:global([data-theme="dark"]) .testNumber {
+  background-color: rgba(12, 127, 212, 0.2);
+  color: var(--primary-300);
+}
+
+.testName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.testRow select {
+  flex: 0 0 120px;
+  width: 120px;
+}
+
+@media (max-width: 520px) {
+  .pageControls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageControls > div {
+    justify-content: flex-start;
+  }
+
+  .testRow {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .testRow select {
+    flex-basis: 104px;
+    width: 104px;
+  }
+}

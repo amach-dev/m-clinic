@@ -67,7 +67,12 @@ export async function processNewVisit(payload) {
       frequency: med.frequency.trim(),
       duration: med.duration?.trim() || "",
       instructions: med.instructions?.trim() || "",
-      quantity: Number(med.quantity || 1),
+      quantity:
+        med.quantity === null ||
+        med.quantity === undefined ||
+        med.quantity === ""
+          ? null
+          : Number(med.quantity),
     })),
 
     lab_orders: labOrders.map((lab) => ({

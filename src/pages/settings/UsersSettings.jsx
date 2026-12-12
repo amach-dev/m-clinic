@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import Alert from "../../components/ui/Alert";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
+import ActionMenu from "../../components/ui/ActionMenu";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Input from "../../components/ui/Input";
 import Modal from "../../components/ui/Modal";
@@ -240,8 +240,9 @@ export default function UsersSettings() {
       align: "right",
       width: "72px",
       render: (_, user) => (
-        <UserActionMenu
+        <ActionMenu
           trigger={<MoreIcon />}
+          ariaLabel={t("users.management.table.actions")}
           items={[
             {
               label: t("users.management.actions.view"),
@@ -989,145 +990,6 @@ function ChangePasswordModal({
   );
 }
 
-
-function UserActionMenu({ trigger, items }) {
-  const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState(null);
-  const wrapperRef = useRef(null);
-  const triggerRef = useRef(null);
-  const menuRef = useRef(null);
-
-  function updatePosition() {
-    if (!triggerRef.current) return;
-
-    const triggerRect = triggerRef.current.getBoundingClientRect();
-    const menuWidth = menuRef.current?.offsetWidth ?? 224;
-    const menuHeight = menuRef.current?.offsetHeight ?? 280;
-    const padding = 8;
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-
-    let left = triggerRect.right - menuWidth;
-    left = Math.max(
-      padding,
-      Math.min(left, viewportWidth - menuWidth - padding),
-    );
-
-    let top = triggerRect.bottom + 4;
-    if (
-      top + menuHeight > viewportHeight - padding &&
-      triggerRect.top - menuHeight - 4 >= padding
-    ) {
-      top = triggerRect.top - menuHeight - 4;
-    }
-
-    top = Math.max(
-      padding,
-      Math.min(top, viewportHeight - menuHeight - padding),
-    );
-
-    setPosition({ left, top });
-  }
-
-  useEffect(() => {
-    if (!open) return;
-
-    updatePosition();
-    const measureFrame = window.requestAnimationFrame(updatePosition);
-
-    function handleOutsideClick(event) {
-      if (
-        !wrapperRef.current?.contains(event.target) &&
-        !menuRef.current?.contains(event.target)
-      ) {
-        setOpen(false);
-      }
-    }
-
-    function handleEscape(event) {
-      if (event.key === "Escape") setOpen(false);
-    }
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
-    window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition, true);
-
-    return () => {
-      window.cancelAnimationFrame(measureFrame);
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("keydown", handleEscape);
-      window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition, true);
-    };
-  }, [open]);
-
-  function toggleMenu() {
-    if (!open) {
-      setPosition(null);
-    }
-    setOpen((current) => !current);
-  }
-
-  function handleItemClick(item) {
-    item.onClick?.();
-    setOpen(false);
-  }
-
-  return (
-    <div ref={wrapperRef} className={styles.actionMenuWrapper}>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={styles.actionMenuTrigger}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={toggleMenu}
-      >
-        {trigger}
-      </button>
-
-      {open &&
-        position &&
-        createPortal(
-          <div
-            ref={menuRef}
-            role="menu"
-            className={styles.actionMenu}
-            style={{ left: position.left, top: position.top }}
-          >
-            {items.map((item, index) =>
-              item.divider ? (
-                <div
-                  key={`divider-${index}`}
-                  className={styles.actionMenuDivider}
-                  role="separator"
-                />
-              ) : (
-                <button
-                  key={`item-${index}`}
-                  type="button"
-                  role="menuitem"
-                  className={`${styles.actionMenuItem} ${
-                    item.danger ? styles.actionMenuItemDanger : ""
-                  }`}
-                  onClick={() => handleItemClick(item)}
-                >
-                  {item.icon && (
-                    <span className={styles.actionMenuIcon}>
-                      {item.icon}
-                    </span>
-                  )}
-                  <span>{item.label}</span>
-                </button>
-              ),
-            )}
-          </div>,
-          document.body,
-        )}
-    </div>
-  );
-}
 
 function Stat({ label, value, icon, tone }) {
   return (

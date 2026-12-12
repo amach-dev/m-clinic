@@ -1,0 +1,146 @@
+{
+  "title": "Doctors",
+  "details": {
+    "title": "Doctor information"
+  },
+  "header": {
+    "totalRecords_one": "{{count}} doctor",
+    "totalRecords_other": "{{count}} doctors"
+  },
+  "actions": {
+    "add": "Add doctor",
+    "create": "Create doctor",
+    "edit": "Edit",
+    "view": "View details",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close",
+    "more": "More",
+    "timeOff": "Time off",
+    "account": "Account",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "delete": "Delete"
+  },
+  "fields": {
+    "fullName": "Full name",
+    "specialization": "Specialization",
+    "licenseNumber": "License number",
+    "phone": "Phone"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "filters": {
+    "search": "Search doctors...",
+    "specialization": "Filter by specialization...",
+    "apply": "Apply",
+    "reset": "Reset"
+  },
+  "table": {
+    "columns": {
+      "name": "Doctor",
+      "specialization": "Specialization",
+      "licenseNumber": "License number",
+      "phone": "Phone",
+      "leaveStatus": "Leave status",
+      "actions": "Actions"
+    },
+    "empty": {
+      "initial": "No doctors have been added yet.",
+      "filtered": "No doctors match these filters."
+    }
+  },
+  "create": {
+    "title": "Add doctor"
+  },
+  "edit": {
+    "title": "Edit doctor"
+  },
+  "userLink": {
+    "title": "Account for {{name}}",
+    "account": "User account",
+    "search": "Search user accounts...",
+    "clearAccount": "Remove linked account",
+    "linkedAccountFallback": "Linked account #{{id}}",
+    "noSearchResults": "No user accounts match your search."
+  },
+  "timeOff": {
+    "title": "Time off — {{name}}",
+    "pageTitle": "Doctor time off",
+    "subtitle": "Search and manage scheduled time off for all doctors.",
+
+    "doctorSubtitle": "Scheduled time off for {{name}}",
+    "doctor": "Doctor",
+    "searchDoctor": "Search doctors...",
+    "selectDoctor": "Select a doctor to view scheduled time off.",
+    "selectDoctorRequired": "Select a doctor before creating time off.",
+    "search": "Search time off",
+    "searchPlaceholder": "Search doctor, reason, or number...",
+    "noSearchResults": "No time off matches your search.",
+    "id": "Time-off ID",
+    "createdAt": "Created",
+    "status": "Status",
+    "current": "Current",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "detailsTitle": "Time-off details",
+    "listTitle": "Scheduled time off",
+    "currentStatus": "Current leave status",
+    "onLeave": "On leave now",
+    "notOnLeave": "Available",
+    "statusUnavailable": "Status unavailable",
+    "loading": "Loading time off...",
+    "empty": "No time off has been scheduled.",
+    "createTitle": "Add time off",
+    "editTitle": "Edit time off",
+    "add": "Add time off",
+    "startAt": "Starts",
+    "endAt": "Ends",
+    "period": "Period",
+    "reason": "Reason",
+    "until": "Until {{date}}",
+    "deleteTitle": "Delete time off?",
+    "deleteDescription": "This time-off period will be permanently deleted.",
+    "pagination": {
+      "label": "Doctor time-off pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Go to page {{page}}"
+    }
+  },
+  "statusDialog": {
+    "activateTitle": "Activate doctor?",
+    "activateDescription": "{{name}} will be available for appointments.",
+    "deactivateTitle": "Deactivate doctor?",
+    "deactivateDescription": "{{name}} will no longer be available for appointments."
+  },
+  "pagination": {
+    "label": "Doctors pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Go to page {{page}}"
+  },
+  "validation": {
+    "fullName": "Enter a full name of at least 2 characters.",
+    "fullNameMax": "Full name must be 150 characters or fewer.",
+    "specialization": "Enter a specialization of at least 2 characters.",
+    "specializationMax": "Specialization must be 100 characters or fewer.",
+    "licenseNumberMax": "License number must be 100 characters or fewer.",
+    "phoneMax": "Phone must be 20 characters or fewer.",
+    "startAt": "Start date is required.",
+    "endAt": "End date is required.",
+    "endAfterStart": "End date must be after the start date.",
+    "reasonMax": "Reason must be 255 characters or fewer."
+  },
+  "errors": {
+    "title": "Error",
+    "load": "Unable to load doctor.",
+    "loadTimeOffs": "Unable to load doctor time off.",
+    "saveTimeOff": "Unable to save doctor time off.",
+    "loadUsers": "Unable to load user accounts.",
+    "save": "Unable to save doctor.",
+    "updateStatus": "Unable to update doctor status."
+  }
+}

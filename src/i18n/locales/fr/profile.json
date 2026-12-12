@@ -49,6 +49,7 @@
     "loading": "Chargement des autorisations...",
     "groups": {
       "patients": "Patients",
+      "doctors": "Médecins",
       "appointments": "Rendez-vous",
       "visits": "Visites",
       "prescriptions": "Ordonnances",

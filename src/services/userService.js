@@ -67,6 +67,24 @@ export async function fetchUserList({ page = 1, limit = 100 } = {}) {
   };
 }
 
+export async function fetchUserOptions({ search, limit = 50 } = {}) {
+  const params = {
+    limit: Math.min(100, Math.max(1, Number(limit) || 50)),
+  };
+
+  if (search?.trim()) {
+    params.search = search.trim();
+  }
+
+  const { data } = await api.get("/users/option", { params });
+
+  return data.map((user) => ({
+    id: user.id,
+    username: user.user_name,
+    displayName: user.display_name,
+  }));
+}
+
 export async function getUserById(userId) {
   const { data } = await api.get(`/users/${userId}`);
   return mapUser(data);

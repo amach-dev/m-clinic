@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import Modal from "../../../components/ui/Modal";
 import Button from "../../../components/ui/Button";
 import Alert from "../../../components/ui/Alert";
+import SearchableSelect from "../../../components/ui/SearchableSelect";
 import Form, {
   FormInput,
   FormRow,
@@ -13,6 +14,7 @@ import Form, {
 } from "../../../components/ui/Form";
 
 import { createAppointmentSchema } from "../../../schemas/appointmentSchema";
+import useDoctorOptions from "../../../hooks/useDoctorOptions";
 import styles from "./EditAppointmentModal.module.css";
 
 function getLocalDateKey(date) {
@@ -40,6 +42,11 @@ export default function EditAppointmentModal({
   const { t } = useTranslation("appointments");
 
   const [apiError, setApiError] = useState(null);
+  const {
+    doctorOptions,
+    loadingDoctors,
+    doctorOptionsError,
+  } = useDoctorOptions(open);
 
   const today = new Date();
   const todayDateKey = getLocalDateKey(today);
@@ -53,6 +60,8 @@ export default function EditAppointmentModal({
   const methods = useForm({
     resolver: zodResolver(appointmentSchema),
     defaultValues: {
+      doctorId: "",
+      doctorSearch: "",
       appointmentDate: "",
       appointmentTime: "",
       reason: "",
@@ -60,16 +69,23 @@ export default function EditAppointmentModal({
     },
   });
 
-  const { reset, watch, handleSubmit } = methods;
+  const { reset, watch, handleSubmit, setValue } = methods;
 
   const selectedDate = watch("appointmentDate");
-
+  const doctorSearch = watch("doctorSearch");
+  const selectedDoctorId = watch("doctorId");
   useEffect(() => {
     if (!open || !appointment) return;
 
     setApiError(null);
 
     reset({
+      doctorId:
+        appointment.doctorId === null ||
+        appointment.doctorId === undefined
+          ? ""
+          : String(appointment.doctorId),
+      doctorSearch: "",
       appointmentDate: appointment.appointmentDate || "",
       appointmentTime: appointment.appointmentTime || "",
       reason: appointment.reason || "",
@@ -82,6 +98,7 @@ export default function EditAppointmentModal({
 
     try {
       const payload = {
+        doctorId: data.doctorId,
         appointmentDate: data.appointmentDate,
         appointmentTime: data.appointmentTime,
         reason: data.reason,
@@ -133,16 +150,55 @@ export default function EditAppointmentModal({
         </>
       }
     >
-      {apiError && (
+      {(apiError || doctorOptionsError) && (
         <div className={styles.alertWrap}>
           <Alert variant="danger" title={t("modal.errors.title")}>
-            {apiError}
+            {apiError || doctorOptionsError}
           </Alert>
         </div>
       )}
 
       <FormProvider {...methods}>
         <Form onSubmit={handleFormSubmit}>
+          <div>
+            <SearchableSelect
+              label={t("modal.form.doctor.label")}
+              placeholder={
+                loadingDoctors
+                  ? t("modal.form.doctor.loading")
+                  : t("modal.form.doctor.placeholder")
+              }
+              options={doctorOptions}
+              searchValue={doctorSearch || ""}
+              selectedValue={selectedDoctorId}
+              onSearchChange={(value) => {
+                setValue("doctorSearch", value);
+                setValue("doctorId", "", {
+                  shouldValidate: false,
+                });
+                methods.clearErrors("doctorId");
+              }}
+              onSelect={(option) => {
+                setValue("doctorSearch", option.label);
+                setValue("doctorId", option.value, {
+                  shouldValidate: true,
+                });
+                methods.clearErrors("doctorId");
+              }}
+              getOptionDescription={(option) =>
+                option.specialization
+                  ? t("modal.form.doctor.specialization", {
+                      specialization: option.specialization,
+                    })
+                  : t("modal.form.doctor.noSpecialization")
+              }
+              disabled={loadingDoctors || !!doctorOptionsError}
+              error={methods.formState.errors.doctorId?.message}
+              required
+            />
+            <FormInput name="doctorId" type="hidden" />
+          </div>
+
           <FormInput
             name="appointmentTime"
             label={t("modal.form.time.label")}

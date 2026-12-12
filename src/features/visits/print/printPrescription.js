@@ -929,6 +929,14 @@ function buildPrescriptionHtml({
               margin: 0;
 
               box-shadow: none;
+
+              page-break-after: always;
+              break-after: page;
+            }
+
+            .prescription:last-of-type {
+              page-break-after: auto;
+              break-after: auto;
             }
 
             .content-wrapper {
@@ -1312,6 +1320,100 @@ function buildPrescriptionHtml({
   `;
 }
 
+function paginatePrescription(printDocument) {
+  const firstPage = printDocument.querySelector(".prescription");
+  const medications = firstPage?.querySelector(".medications");
+
+  if (!firstPage || !medications) {
+    throw new Error("Unable to paginate the prescription for printing.");
+  }
+
+  const medicationItems = Array.from(medications.children).filter(
+    (item) => item.classList.contains("med-item"),
+  );
+
+  if (medicationItems.length < 2) {
+    return;
+  }
+
+  const measurementMarker = printDocument.createElement("div");
+  medications.appendChild(measurementMarker);
+
+  const itemHeights = medicationItems.map((item) => {
+    const itemStyle =
+      printDocument.defaultView.getComputedStyle(item);
+    const marginBottom = Number.parseFloat(itemStyle.marginBottom) || 0;
+
+    return item.getBoundingClientRect().height + marginBottom;
+  });
+
+  measurementMarker.remove();
+  medicationItems.forEach((item) => item.remove());
+  medications.style.minHeight = "0";
+
+  const signature = firstPage.querySelector(".signature-section");
+  const footer = firstPage.querySelector(".footer");
+
+  if (!signature || !footer) {
+    throw new Error("Unable to paginate the prescription for printing.");
+  }
+
+  const signatureStyle =
+    printDocument.defaultView.getComputedStyle(signature);
+  const signatureMarginTop =
+    Number.parseFloat(signatureStyle.marginTop) || 0;
+  const footerTop = footer.getBoundingClientRect().top;
+  const medicationsTop = medications.getBoundingClientRect().top;
+  const signatureHeight = signature.getBoundingClientRect().height;
+  const reservedGap = (4 * 96) / 25.4;
+  const availableHeight =
+    footerTop -
+    medicationsTop -
+    signatureMarginTop -
+    signatureHeight -
+    reservedGap;
+
+  if (!Number.isFinite(availableHeight) || availableHeight <= 0) {
+    throw new Error("Unable to calculate prescription page space.");
+  }
+
+  const medicationPages = [[]];
+  let pageHeight = 0;
+
+  medicationItems.forEach((item, index) => {
+    const itemHeight = itemHeights[index];
+    let currentPage = medicationPages[medicationPages.length - 1];
+
+    if (
+      currentPage.length > 0 &&
+      pageHeight + itemHeight > availableHeight
+    ) {
+      medicationPages.push([]);
+      pageHeight = 0;
+      currentPage = medicationPages[medicationPages.length - 1];
+    }
+
+    currentPage.push(item);
+    pageHeight += itemHeight;
+  });
+
+  const pageTemplate = firstPage.cloneNode(true);
+  const parent = firstPage.parentNode;
+
+  medicationPages.forEach((pageItems) => {
+    const page = pageTemplate.cloneNode(true);
+    const pageMedications = page.querySelector(".medications");
+
+    pageItems.forEach((item) => {
+      pageMedications.appendChild(item.cloneNode(true));
+    });
+
+    parent.insertBefore(page, firstPage);
+  });
+
+  firstPage.remove();
+}
+
 export function printPrescription(data) {
   const html = buildPrescriptionHtml(data);
   const t = getTranslation();
@@ -1348,6 +1450,13 @@ export function printPrescription(data) {
   printDocument.close();
 
   printFrame.onload = () => {
+    try {
+      paginatePrescription(printDocument);
+    } catch (error) {
+      cleanup();
+      throw error;
+    }
+
     printWindow.focus();
     printWindow.print();
   };

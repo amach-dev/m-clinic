@@ -1,0 +1,76 @@
+.alert {
+  margin-bottom: var(--space-4);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.searchWrapper {
+  flex: 1;
+  max-width: 400px; /* Don't let search bar stretch too far on wide screens */
+}
+
+.compactTable :global(th),
+.compactTable :global(td) {
+  padding: var(--space-2) var(--space-3);
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.detailField {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.detailField span,
+.detailStatus > span {
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.detailField strong {
+  color: var(--gray-900);
+  overflow-wrap: anywhere;
+}
+
+.detailStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+:global([data-theme="dark"]) .detailField strong {
+  color: var(--gray-100);
+}
+
+:global([data-theme="dark"]) .detailField span,
+:global([data-theme="dark"]) .detailStatus > span {
+  color: var(--gray-400);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+@media (max-width: 560px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

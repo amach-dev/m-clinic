@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -9,6 +10,7 @@ import {
 } from "../constants/appointment-status";
 
 import useAppointmentDetails from "../hooks/useAppointmentDetails";
+import * as doctorService from "../services/doctorService";
 import { useSettingsContext } from "../context/SettingsContext";
 
 import Button from "../components/ui/Button";
@@ -22,6 +24,7 @@ import ConfirmDialog from "../components/ui/ConfirmDialog";
 import { PERMISSIONS } from "../constants/permissions";
 
 import CreateVisitModal from "../features/visits/components/CreateVisitModal";
+import LabRequestPrintLayoutModal from "../features/visits/components/LabRequestPrintLayoutModal";
 import EditAppointmentModal from "../features/appointments/components/EditAppointmentModal";
 
 import { printLabRequest } from "../features/visits/print/printLabRequest";
@@ -29,11 +32,24 @@ import { printPrescription } from "../features/visits/print/printPrescription";
 
 import styles from "./AppointmentDetails.module.css";
 
+function hasValue(value) {
+  return (
+    value !== null &&
+    value !== undefined &&
+    (typeof value !== "string" || value.trim() !== "")
+  );
+}
+
 export default function AppointmentDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const { t } = useTranslation("appointments");
+  const [printLayoutOpen, setPrintLayoutOpen] = useState(false);
+  const [assignedDoctor, setAssignedDoctor] = useState(null);
+  const [doctorLoading, setDoctorLoading] = useState(false);
+  const [doctorError, setDoctorError] = useState("");
+  const doctorRequestId = useRef(0);
 
   const {
     data,
@@ -69,6 +85,56 @@ export default function AppointmentDetailsPage() {
     labOrders = [],
     billing,
   } = data || {};
+
+  useEffect(() => {
+    const requestId = ++doctorRequestId.current;
+
+    if (!appointment?.doctorId) {
+      setAssignedDoctor(null);
+      setDoctorLoading(false);
+      setDoctorError("");
+      return undefined;
+    }
+
+    setAssignedDoctor(null);
+    setDoctorLoading(true);
+    setDoctorError("");
+
+    doctorService
+      .getDoctorById(appointment.doctorId)
+      .then((doctor) => {
+        if (requestId === doctorRequestId.current) {
+          setAssignedDoctor(doctor);
+        }
+      })
+      .catch((loadError) => {
+        if (requestId !== doctorRequestId.current) return;
+        const detail = loadError.response?.data?.detail;
+        setDoctorError(
+          (typeof detail === "string" && detail) ||
+            loadError.message ||
+            t("information.doctorLoadError"),
+        );
+      })
+      .finally(() => {
+        if (requestId === doctorRequestId.current) {
+          setDoctorLoading(false);
+        }
+      });
+
+    return () => {
+      if (requestId === doctorRequestId.current) {
+        doctorRequestId.current += 1;
+      }
+    };
+  }, [appointment?.doctorId, t]);
+
+  const validLabOrders = labOrders.filter((lab) =>
+    hasValue(lab?.testName),
+  );
+  const validPrescriptions = prescriptions.filter((rx) =>
+    hasValue(rx?.medicineName),
+  );
 
   const { settings } = useSettingsContext();
 
@@ -181,7 +247,7 @@ export default function AppointmentDetailsPage() {
         patient,
         completedAt:
           appointment?.completedAt,
-        prescriptions,
+        prescriptions: validPrescriptions,
         clinicName:
           resolvedClinicName,
         clinicLogo:
@@ -206,16 +272,20 @@ export default function AppointmentDetailsPage() {
   };
 
   const handlePrintLabRequest = () => {
-    if (!labOrders || labOrders.length === 0) {
+    if (!validLabOrders.length) {
       return;
     }
 
+    setPrintLayoutOpen(true);
+  };
+
+  const confirmPrintLabRequest = (labPages) => {
     try {
       printLabRequest({
         patient,
         completedAt:
           appointment?.completedAt,
-        labOrders,
+        labOrders: validLabOrders,
         clinicName:
           resolvedClinicName,
         clinicLogo:
@@ -230,7 +300,9 @@ export default function AppointmentDetailsPage() {
           resolvedClinicSlogan,
         doctorName,
         doctorSpecialty,
+        labPages,
       });
+      setPrintLayoutOpen(false);
     } catch (printError) {
       console.error(
         "Error printing lab request:",
@@ -241,59 +313,58 @@ export default function AppointmentDetailsPage() {
 
   const visitContent = visit ? (
     <div className={styles.visitContent}>
-      <section className={styles.visitSection}>
-        <span className={styles.label}>
-          {t("visit.diagnosis")}
-        </span>
-
-        <p className={styles.visitValue}>
-          {visit.diagnosis ||
-            t("visit.noDiagnosis")}
-        </p>
-      </section>
-
-      <section className={styles.visitSection}>
-        <span className={styles.label}>
-          {t("visit.notes")}
-        </span>
-
-        <p className={styles.visitValue}>
-          {visit.notes ||
-            t("visit.noNotes")}
-        </p>
-      </section>
-
-      <div className={styles.visitMeta}>
-        <div className={styles.metaItem}>
-          <span
-            className={styles.metaLabel}
-          >
-            {t("visit.createdOn")}
+      {hasValue(visit.diagnosis) && (
+        <section className={styles.visitSection}>
+          <span className={styles.label}>
+            {t("visit.diagnosis")}
           </span>
 
-          <span
-            className={styles.metaValue}
-          >
-            {visit.createdAt}
+          <p className={styles.visitValue}>
+            {visit.diagnosis.trim()}
+          </p>
+        </section>
+      )}
+
+      {hasValue(visit.notes) && (
+        <section className={styles.visitSection}>
+          <span className={styles.label}>
+            {t("visit.notes")}
           </span>
+
+          <p className={styles.visitValue}>
+            {visit.notes.trim()}
+          </p>
+        </section>
+      )}
+
+      {(hasValue(visit.createdAt) ||
+        hasValue(visit.updatedAt)) && (
+        <div className={styles.visitMeta}>
+          {hasValue(visit.createdAt) && (
+            <div className={styles.metaItem}>
+              <span className={styles.metaLabel}>
+                {t("visit.createdOn")}
+              </span>
+
+              <span className={styles.metaValue}>
+                {visit.createdAt}
+              </span>
+            </div>
+          )}
+
+          {hasValue(visit.updatedAt) && (
+            <div className={styles.metaItem}>
+              <span className={styles.metaLabel}>
+                {t("visit.lastUpdated")}
+              </span>
+
+              <span className={styles.metaValue}>
+                {visit.updatedAt}
+              </span>
+            </div>
+          )}
         </div>
-
-        {visit.updatedAt && (
-          <div className={styles.metaItem}>
-            <span
-              className={styles.metaLabel}
-            >
-              {t("visit.lastUpdated")}
-            </span>
-
-            <span
-              className={styles.metaValue}
-            >
-              {visit.updatedAt}
-            </span>
-          </div>
-        )}
-      </div>
+      )}
     </div>
   ) : (
     <EmptyState
@@ -305,8 +376,7 @@ export default function AppointmentDetailsPage() {
   );
 
   const prescriptionsContent =
-    prescriptions &&
-    prescriptions.length > 0 ? (
+    validPrescriptions.length > 0 ? (
       <div
         className={styles.tabContentWrapper}
       >
@@ -319,7 +389,7 @@ export default function AppointmentDetailsPage() {
             }
           >
             {t("prescriptions.count", {
-              count: prescriptions.length,
+              count: validPrescriptions.length,
             })}
           </span>
           <Can permission={PERMISSIONS.PRESCRIPTIONS.PRINT}>
@@ -337,7 +407,7 @@ export default function AppointmentDetailsPage() {
         </div>
 
         <div className={styles.itemGrid}>
-          {prescriptions.map(
+          {validPrescriptions.map(
             (rx, index) => (
               <Card
                 key={rx.id}
@@ -362,106 +432,90 @@ export default function AppointmentDetailsPage() {
                       #{index + 1}
                     </span>
 
-                    <h3
-                      className={
-                        styles.itemName
-                      }
-                    >
-                      {rx.medicineName}
-                    </h3>
+                    {hasValue(rx.medicineName) && (
+                      <h3 className={styles.itemName}>
+                        {rx.medicineName.trim()}
+                      </h3>
+                    )}
                   </div>
 
-                  {rx.duration &&
-                    rx.duration !== "-" && (
+                  {hasValue(rx.duration) &&
+                    rx.duration.trim() !== "-" && (
                       <span
                         className={
                           styles.itemDurationBadge
                         }
                       >
-                        {rx.duration}
+                        {rx.duration.trim()}
                       </span>
                     )}
                 </div>
 
-                <div
-                  className={
-                    styles.itemBody
-                  }
-                >
-                  <div
-                    className={
-                      styles.itemMetaList
-                    }
-                  >
-                    <p>
-                      <span
-                        className={
-                          styles.itemMetaLabel
-                        }
-                      >
-                        {t(
-                          "prescriptions.fields.dosage",
+                {(hasValue(rx.dosage) ||
+                  hasValue(rx.frequency) ||
+                  hasValue(rx.quantity) ||
+                  hasValue(rx.instructions)) && (
+                  <div className={styles.itemBody}>
+                    {(hasValue(rx.dosage) ||
+                      hasValue(rx.frequency) ||
+                      hasValue(rx.quantity)) && (
+                      <div className={styles.itemMetaList}>
+                        {hasValue(rx.dosage) && (
+                          <p>
+                            <span className={styles.itemMetaLabel}>
+                              {t("prescriptions.fields.dosage")}:
+                            </span>{" "}
+                            {rx.dosage.trim()}
+                          </p>
                         )}
-                        :
-                      </span>{" "}
-                      {rx.dosage}
-                    </p>
 
-                    <p>
-                      <span
-                        className={
-                          styles.itemMetaLabel
-                        }
-                      >
-                        {t(
-                          "prescriptions.fields.frequency",
+                        {hasValue(rx.frequency) && (
+                          <p>
+                            <span className={styles.itemMetaLabel}>
+                              {t("prescriptions.fields.frequency")}:
+                            </span>{" "}
+                            {rx.frequency.trim()}
+                          </p>
                         )}
-                        :
-                      </span>{" "}
-                      {rx.frequency}
-                    </p>
 
-                    <p>
-                      <span
+                        {hasValue(rx.quantity) && (
+                          <p>
+                            <span className={styles.itemMetaLabel}>
+                              {t("prescriptions.fields.quantity")}:
+                            </span>{" "}
+                            {rx.quantity}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {hasValue(rx.instructions) && (
+                      <div
                         className={
-                          styles.itemMetaLabel
+                          styles.itemInstructionsWrapper
                         }
                       >
-                        {t(
-                          "prescriptions.fields.quantity",
-                        )}
-                        :
-                      </span>{" "}
-                      {rx.quantity}
-                    </p>
+                        <span
+                          className={
+                            styles.itemSectionLabel
+                          }
+                        >
+                          {t(
+                            "prescriptions.instructions.title",
+                          )}
+                        </span>
+
+                        <p
+                          className={
+                            styles.itemInstructions
+                          }
+                        >
+                          {rx.instructions.trim()}
+                        </p>
+                      </div>
+                    )}
                   </div>
-
-                  {rx.instructions && (
-                    <div
-                      className={
-                        styles.itemInstructionsWrapper
-                      }
-                    >
-                      <span
-                        className={
-                          styles.itemSectionLabel
-                        }
-                      >
-                        {t(
-                          "prescriptions.instructions.title",
-                        )}
-                      </span>
-
-                      <p
-                        className={
-                          styles.itemInstructions
-                        }
-                      >
-                        {rx.instructions}
-                      </p>
-                    </div>
-                  )}
-                </div>
+                )}
               </Card>
             ),
           )}
@@ -477,8 +531,7 @@ export default function AppointmentDetailsPage() {
     );
 
   const labOrdersContent =
-    labOrders &&
-    labOrders.length > 0 ? (
+    validLabOrders.length > 0 ? (
       <div
         className={styles.tabContentWrapper}
       >
@@ -491,7 +544,7 @@ export default function AppointmentDetailsPage() {
             }
           >
             {t("labOrders.count", {
-              count: labOrders.length,
+              count: validLabOrders.length,
             })}
           </span>
           <Can permission={PERMISSIONS.LAB_ORDERS.PRINT}>
@@ -507,7 +560,7 @@ export default function AppointmentDetailsPage() {
         </div>
 
         <div className={styles.itemGrid}>
-          {labOrders.map(
+          {validLabOrders.map(
             (lab, index) => (
               <Card
                 key={
@@ -515,7 +568,11 @@ export default function AppointmentDetailsPage() {
                   `${lab.testName}-${index}`
                 }
                 padding={4}
-                className={styles.itemCard}
+                className={`${styles.itemCard} ${
+                  hasValue(lab.instructions)
+                    ? ""
+                    : styles.labOrderWithoutInstructions
+                }`}
               >
                 <div
                   className={
@@ -540,17 +597,13 @@ export default function AppointmentDetailsPage() {
                         styles.itemName
                       }
                     >
-                      {lab.testName}
+                      {lab.testName.trim()}
                     </h3>
                   </div>
                 </div>
 
-                <div
-                  className={
-                    styles.itemBody
-                  }
-                >
-                  {lab.instructions && (
+                {hasValue(lab.instructions) && (
+                  <div className={styles.itemBody}>
                     <div
                       className={
                         styles.itemInstructionsWrapper
@@ -571,11 +624,11 @@ export default function AppointmentDetailsPage() {
                           styles.itemInstructions
                         }
                       >
-                        {lab.instructions}
+                        {lab.instructions.trim()}
                       </p>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </Card>
             ),
           )}
@@ -592,70 +645,50 @@ export default function AppointmentDetailsPage() {
 
   const billingContent = billing ? (
     <div className={styles.billingContent}>
-      <section
-        className={
-          styles.billingAmountBlock
-        }
-      >
-        <span className={styles.label}>
-          {t("billing.consultationFee")}
-        </span>
-
-        <div
-          className={styles.billingAmount}
-        >
-          <span>{billing.amount}</span>
-
-          <span
-            className={
-              styles.billingCurrency
-            }
-          >
-            D.A
+      {hasValue(billing.amount) && (
+        <section className={styles.billingAmountBlock}>
+          <span className={styles.label}>
+            {t("billing.consultationFee")}
           </span>
+
+          <div className={styles.billingAmount}>
+            <span>{billing.amount}</span>
+
+            <span className={styles.billingCurrency}>
+              D.A
+            </span>
+          </div>
+        </section>
+      )}
+
+      {(hasValue(billing.status) ||
+        hasValue(billing.paidAt)) && (
+        <div className={styles.billingInfo}>
+          {hasValue(billing.status) && (
+            <div className={styles.billingInfoItem}>
+              <span className={styles.metaLabel}>
+                {t("billing.paymentStatus")}
+              </span>
+
+              <span className={styles.metaValue}>
+                {translateBillingStatus(billing.status)}
+              </span>
+            </div>
+          )}
+
+          {hasValue(billing.paidAt) && (
+            <div className={styles.billingInfoItem}>
+              <span className={styles.metaLabel}>
+                {t("billing.paidAt")}
+              </span>
+
+              <span className={styles.metaValue}>
+                {billing.paidAt}
+              </span>
+            </div>
+          )}
         </div>
-      </section>
-
-      <div className={styles.billingInfo}>
-        <div
-          className={
-            styles.billingInfoItem
-          }
-        >
-          <span
-            className={styles.metaLabel}
-          >
-            {t("billing.paymentStatus")}
-          </span>
-
-          <span
-            className={styles.metaValue}
-          >
-            {translateBillingStatus(
-              billing.status,
-            )}
-          </span>
-        </div>
-
-        <div
-          className={
-            styles.billingInfoItem
-          }
-        >
-          <span
-            className={styles.metaLabel}
-          >
-            {t("billing.paidAt")}
-          </span>
-
-          <span
-            className={styles.metaValue}
-          >
-            {billing.paidAt ||
-              t("billing.notPaidYet")}
-          </span>
-        </div>
-      </div>
+      )}
 
       {billing.status === "Unpaid" && (
         <div
@@ -698,14 +731,14 @@ export default function AppointmentDetailsPage() {
     {
       id: "prescriptions",
       label: t("tabs.prescriptions"),
-      count: prescriptions?.length,
+      count: validPrescriptions.length,
       content: prescriptionsContent,
     },
 
     {
       id: "lab-orders",
       label: t("tabs.labOrders"),
-      count: labOrders?.length,
+      count: validLabOrders.length,
       content: labOrdersContent,
     },
 
@@ -874,15 +907,13 @@ export default function AppointmentDetailsPage() {
               </Can>
             </div>
 
-            <p
-              className={
-                styles.subtitle
-              }
-            >
-              {t("header.createdOn", {
-                date: appointment.createdAt,
-              })}
-            </p>
+            {hasValue(appointment.createdAt) && (
+              <p className={styles.subtitle}>
+                {t("header.createdOn", {
+                  date: appointment.createdAt,
+                })}
+              </p>
+            )}
           </div>
         </div>
 
@@ -902,113 +933,81 @@ export default function AppointmentDetailsPage() {
           )}
 
           <Can permission={PERMISSIONS.APPOINTMENTS.EDIT}>
-            <div
-              className={
-                styles.moreWrapper
-              }
-              ref={moreRef}
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => {
-                  setShowMoreMenu(
-                    (prev) => !prev,
-                  );
-
-                  setShowStatusMenu(
-                    false,
-                  );
-                }}
-                aria-label={t(
-                  "actions.moreAppointmentActions",
-                )}
-                aria-haspopup="menu"
-                aria-expanded={
-                  showMoreMenu
-                }
+            {appointment.status !==
+              AppointmentStatus.COMPLETED && (
+              <div
+                className={styles.moreWrapper}
+                ref={moreRef}
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="12"
-                    cy="5"
-                    r="2"
-                  />
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="2"
-                  />
-                  <circle
-                    cx="12"
-                    cy="19"
-                    r="2"
-                  />
-                </svg>
-              </Button>
-
-              {showMoreMenu && (
-                <div
-                  className={
-                    styles.dropdownMenu
-                  }
-                  role="menu"
-                >
-                  {appointment.status ===
-                    AppointmentStatus.SCHEDULED && (
-                    <button
-                      type="button"
-                      className={
-                        styles.dropdownItem
-                      }
-                      role="menuitem"
-                      onClick={() => {
-                        setShowMoreMenu(
-                          false,
-                        );
-
-                        setShowEditModal(
-                          true,
-                        );
-                      }}
-                    >
-                      {t(
-                        "actions.editAppointment",
-                      )}
-                    </button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    setShowMoreMenu((prev) => !prev);
+                    setShowStatusMenu(false);
+                  }}
+                  aria-label={t(
+                    "actions.moreAppointmentActions",
                   )}
+                  aria-haspopup="menu"
+                  aria-expanded={showMoreMenu}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="5" r="2" />
+                    <circle cx="12" cy="12" r="2" />
+                    <circle cx="12" cy="19" r="2" />
+                  </svg>
+                </Button>
 
-                  <Can permission={PERMISSIONS.APPOINTMENTS.DELETE}>
-                    <button
-                      type="button"
-                      className={
-                        styles.dropdownItemDestructive
+                {showMoreMenu && (
+                  <div
+                    className={styles.dropdownMenu}
+                    role="menu"
+                  >
+                    {appointment.status ===
+                      AppointmentStatus.SCHEDULED && (
+                      <button
+                        type="button"
+                        className={styles.dropdownItem}
+                        role="menuitem"
+                        onClick={() => {
+                          setShowMoreMenu(false);
+                          setShowEditModal(true);
+                        }}
+                      >
+                        {t("actions.editAppointment")}
+                      </button>
+                    )}
+
+                    <Can
+                      permission={
+                        PERMISSIONS.APPOINTMENTS.DELETE
                       }
-                      onClick={() => {
-                        setShowMoreMenu(
-                          false,
-                        );
-
-                        setShowDeleteDialog(
-                          true,
-                        );
-                      }}
-                      role="menuitem"
                     >
-                      {t(
-                        "actions.deleteAppointment",
-                      )}
-                    </button>
-                  </Can>
-                </div>
-              )}
-            </div>
+                      <button
+                        type="button"
+                        className={
+                          styles.dropdownItemDestructive
+                        }
+                        onClick={() => {
+                          setShowMoreMenu(false);
+                          setShowDeleteDialog(true);
+                        }}
+                        role="menuitem"
+                      >
+                        {t("actions.deleteAppointment")}
+                      </button>
+                    </Can>
+                  </div>
+                )}
+              </div>
+            )}
           </Can>
         </div>
       </header>
@@ -1025,140 +1024,166 @@ export default function AppointmentDetailsPage() {
         <div
           className={styles.cardGrid}
         >
-          <div
-            className={
-              styles.patientHighlight
-            }
-          >
-            <div
-              className={
-                styles.patientHeader
-              }
-            >
-              <div
-                className={
-                  styles.patientAvatar
-                }
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle
-                    cx="12"
-                    cy="7"
-                    r="4"
-                  />
-                </svg>
+          {(hasValue(patient?.fullName) ||
+            hasValue(patient?.id)) && (
+            <div className={styles.patientHighlight}>
+              <div className={styles.patientHeader}>
+                <div className={styles.patientAvatar}>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+
+                {hasValue(patient?.fullName) && (
+                  <div>
+                    <span className={styles.label}>
+                      {t("information.patient")}
+                    </span>
+
+                    <p className={styles.patientName}>
+                      {patient.fullName.trim()}
+                    </p>
+                  </div>
+                )}
               </div>
 
-              <div>
-                <span
-                  className={styles.label}
-                >
-                  {t("information.patient")}
-                </span>
-
-                <p
-                  className={
-                    styles.patientName
+              {hasValue(patient?.id) && (
+                <button
+                  type="button"
+                  className={styles.viewLink}
+                  onClick={() =>
+                    navigate(`/patients/${patient.id}`)
                   }
                 >
-                  {patient?.fullName}
-                </p>
-              </div>
+                  {t("information.viewPatientProfile")}
+                </button>
+              )}
             </div>
+          )}
 
-            {patient?.id && (
-              <button
-                type="button"
-                className={styles.viewLink}
-                onClick={() =>
-                  navigate(
-                    `/patients/${patient.id}`,
-                  )
-                }
-              >
-                {t(
-                  "information.viewPatientProfile",
-                )}
-              </button>
-            )}
-          </div>
+          {(assignedDoctor || doctorLoading || doctorError) && (
+            <div className={styles.doctorHighlight}>
+              <div className={styles.doctorHeader}>
+                <div className={styles.doctorAvatar}>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+                <div>
+                  <span className={styles.label}>
+                    {t("information.doctor")}
+                  </span>
+                  <p className={styles.doctorName}>
+                    {assignedDoctor?.fullName ||
+                      (doctorLoading
+                        ? t("information.loadingDoctor")
+                        : "")}
+                  </p>
+                </div>
+              </div>
 
-          <div
-            className={styles.infoBlock}
-          >
-            <span
-              className={styles.label}
-            >
-              {t("information.date")}
-            </span>
+              {doctorError && (
+                <p className={styles.doctorError} role="alert">
+                  {doctorError}
+                </p>
+              )}
 
-            <p className={styles.value}>
-              {appointment.formattedDate}
-            </p>
-          </div>
+              {assignedDoctor && (
+                <div className={styles.doctorDetails}>
+                  {[
+                    [
+                      t("information.specialization"),
+                      assignedDoctor.specialization,
+                    ],
+                    [t("information.phone"), assignedDoctor.phone],
+                    [
+                      t("information.licenseNumber"),
+                      assignedDoctor.licenseNumber,
+                    ],
+                  ]
+                    .filter(([, value]) => hasValue(value))
+                    .map(([label, value]) => (
+                      <div className={styles.doctorDetail} key={label}>
+                        <span className={styles.label}>{label}</span>
+                        <p className={styles.value}>{value}</p>
+                      </div>
+                    ))}
+                </div>
+              )}
+            </div>
+          )}
 
-          <div
-            className={styles.infoBlock}
-          >
-            <span
-              className={styles.label}
-            >
-              {t("information.time")}
-            </span>
+          {hasValue(appointment.formattedDate) && (
+            <div className={styles.infoBlock}>
+              <span className={styles.label}>
+                {t("information.date")}
+              </span>
 
-            <p className={styles.value}>
-              {appointment.formattedTime}
-            </p>
-          </div>
+              <p className={styles.value}>
+                {appointment.formattedDate}
+              </p>
+            </div>
+          )}
 
-          <div
-            className={styles.infoBlock}
-          >
-            <span
-              className={styles.label}
-            >
-              {t("information.reason")}
-            </span>
+          {hasValue(appointment.formattedTime) && (
+            <div className={styles.infoBlock}>
+              <span className={styles.label}>
+                {t("information.time")}
+              </span>
 
-            <p className={styles.value}>
-              {appointment.reason ||
-                t(
-                  "information.defaultReason",
-                )}
-            </p>
-          </div>
+              <p className={styles.value}>
+                {appointment.formattedTime}
+              </p>
+            </div>
+          )}
 
-          <div
-            className={styles.infoBlock}
-          >
-            <span
-              className={styles.label}
-            >
-              {t("information.notes")}
-            </span>
+          {hasValue(appointment.reason) && (
+            <div className={styles.infoBlock}>
+              <span className={styles.label}>
+                {t("information.reason")}
+              </span>
 
-            <p
-              className={`${styles.value} ${styles.notes}`}
-            >
-              {appointment.notes ||
-                t(
-                  "information.noNotes",
-                )}
-            </p>
-          </div>
+              <p className={styles.value}>
+                {appointment.reason.trim()}
+              </p>
+            </div>
+          )}
+
+          {hasValue(appointment.notes) && (
+            <div className={styles.infoBlock}>
+              <span className={styles.label}>
+                {t("information.notes")}
+              </span>
+
+              <p className={`${styles.value} ${styles.notes}`}>
+                {appointment.notes.trim()}
+              </p>
+            </div>
+          )}
         </div>
 
-        {appointment.updatedAt && (
+        {hasValue(appointment.updatedAt) && (
           <div
             className={
               styles.cardFooter
@@ -1199,6 +1224,15 @@ export default function AppointmentDetailsPage() {
           defaultTab="visit"
         />
       </Card>
+
+      {printLayoutOpen && (
+        <LabRequestPrintLayoutModal
+          open={printLayoutOpen}
+          onClose={() => setPrintLayoutOpen(false)}
+          labOrders={validLabOrders}
+          onPrint={confirmPrintLabRequest}
+        />
+      )}
 
       <CreateVisitModal
         open={showVisitModal}

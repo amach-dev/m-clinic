@@ -21,6 +21,13 @@ const Input = forwardRef(function Input(
   const id = externalId || generatedId;
   const hasError = !!error;
   const hasWrapper = leftIcon || rightAction;
+  const inputWrapperClass = [
+    styles.inputWrapper,
+    leftIcon && styles.hasLeftIcon,
+    rightAction && styles.hasRightAction,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const fieldClass = [
     styles.field,
@@ -61,7 +68,7 @@ const Input = forwardRef(function Input(
       )}
 
       {hasWrapper ? (
-        <div className={styles.inputWrapper}>
+        <div className={inputWrapperClass}>
           {leftIcon && (
             <span className={styles.leftIcon} aria-hidden="true">
               {leftIcon}

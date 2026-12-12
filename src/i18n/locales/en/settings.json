@@ -400,6 +400,8 @@
       },
       "permissionGroups": {
         "patients": "Patients",
+        "doctors": "Doctors",
+        "doctorTimeOff": "Doctor time off",
         "appointments": "Appointments",
         "visits": "Visits",
         "prescriptions": "Prescriptions",
@@ -444,6 +446,17 @@
             "create": "Create patients",
             "edit": "Edit patients",
             "delete": "Delete patients"
+          },
+          "doctors": {
+            "view": "View doctors",
+            "create": "Create doctors",
+            "edit": "Edit doctors"
+          },
+          "doctorTimeOff": {
+            "view": "View doctor time off",
+            "create": "Create doctor time off",
+            "edit": "Edit doctor time off",
+            "delete": "Delete doctor time off"
           },
           "appointments": {
             "view": "View appointments",

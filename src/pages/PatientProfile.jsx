@@ -322,48 +322,50 @@ export default function PatientProfilePage() {
             </Button>
           </Can>
 
-          <Can permission={PERMISSIONS.PATIENTS.DELETE}>
-            <div className={styles.moreWrapper} ref={moreRef}>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => {
-                  setShowMoreMenu((prev) => !prev);
-                }}
-                aria-label={t("actions.morePatientActions")}
-                aria-expanded={showMoreMenu}
-                aria-haspopup="menu"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
+          {stats?.totalAppointments === 0 && (
+            <Can permission={PERMISSIONS.PATIENTS.DELETE}>
+              <div className={styles.moreWrapper} ref={moreRef}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => {
+                    setShowMoreMenu((prev) => !prev);
+                  }}
+                  aria-label={t("actions.morePatientActions")}
+                  aria-expanded={showMoreMenu}
+                  aria-haspopup="menu"
                 >
-                  <circle cx="12" cy="5" r="2" />
-                  <circle cx="12" cy="12" r="2" />
-                  <circle cx="12" cy="19" r="2" />
-                </svg>
-              </Button>
-
-              {showMoreMenu && (
-                <div className={styles.dropdownMenu} role="menu">
-                  <button
-                    type="button"
-                    className={styles.dropdownItemDestructive}
-                    role="menuitem"
-                    onClick={() => {
-                      setShowMoreMenu(false);
-                      setShowDeleteDialog(true);
-                    }}
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
                   >
-                    {t("actions.deletePatient")}
-                  </button>
-                </div>
-              )}
-            </div>
-          </Can>
+                    <circle cx="12" cy="5" r="2" />
+                    <circle cx="12" cy="12" r="2" />
+                    <circle cx="12" cy="19" r="2" />
+                  </svg>
+                </Button>
+
+                {showMoreMenu && (
+                  <div className={styles.dropdownMenu} role="menu">
+                    <button
+                      type="button"
+                      className={styles.dropdownItemDestructive}
+                      role="menuitem"
+                      onClick={() => {
+                        setShowMoreMenu(false);
+                        setShowDeleteDialog(true);
+                      }}
+                    >
+                      {t("actions.deletePatient")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </Can>
+          )}
         </div>
       </header>
 

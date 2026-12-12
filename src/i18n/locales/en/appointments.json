@@ -68,6 +68,14 @@
         "placeholder": "Search or select patient..."
       },
 
+      "doctor": {
+        "label": "Doctor",
+        "placeholder": "Search or select a doctor...",
+        "loading": "Loading doctors...",
+        "specialization": "Specialty: {{specialization}}",
+        "noSpecialization": "Specialty not specified"
+      },
+
       "time": {
         "label": "Time"
       },
@@ -98,6 +106,8 @@
   },
 
   "validation": {
+    "doctorRequired": "Doctor is required",
+
     "appointmentDate": {
       "required": "Date is required"
     },
@@ -116,6 +126,12 @@
     "title": "Appointment Information",
     "patient": "Patient",
     "viewPatientProfile": "View Patient Profile →",
+    "doctor": "Doctor",
+    "specialization": "Specialization",
+    "phone": "Phone",
+    "licenseNumber": "License number",
+    "loadingDoctor": "Loading doctor information...",
+    "doctorLoadError": "Could not load doctor information.",
     "date": "Date",
     "time": "Time",
     "reason": "Reason",
@@ -154,7 +170,23 @@
         "title": "Print Documents",
         "description": "Print the documents you need for this visit.",
         "prescription": "Print Prescription",
-        "labRequest": "Print Lab Request"
+        "labRequest": "Print Lab Request",
+        "layout": {
+          "title": "Lab Request Print Layout",
+          "description": "Choose how laboratory tests are arranged across printed pages.",
+          "mode": "Page layout",
+          "allOnOnePage": "All tests on one page",
+          "onePerPage": "One test per page",
+          "choosePages": "Choose a page for each test",
+          "pageCount_one": "{{count}} page",
+          "pageCount_other": "{{count}} pages",
+          "page": "Page {{number}}",
+          "assignTest": "Choose a page for {{test}}",
+          "addPage": "Add page",
+          "removePage": "Remove last page",
+          "cancel": "Cancel",
+          "print": "Continue to Print"
+        }
       },
       "summary": {
         "visitTitle": "Visit Summary",

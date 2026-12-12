@@ -40,6 +40,17 @@ export const PERMISSIONS = {
   SETTINGS: {
     MANAGE: "settings.manage",
   },
+  DOCTORS: {
+    DOCTORS_VIEW : "doctors.view",
+    DOCTORS_CREATE : "doctors.create",
+    DOCTORS_EDIT : "doctors.edit",
+  },
+  DOCTOR_TIME_OFF: {
+    DOCTOR_TIME_OFF_VIEW: "doctor_time_off.view",
+    DOCTOR_TIME_OFF_CREATE: "doctor_time_off.create",
+    DOCTOR_TIME_OFF_EDIT: "doctor_time_off.edit",
+    DOCTOR_TIME_OFF_DELETE: "doctor_time_off.delete",
+  },
   PERMISSIONS: {
     MANAGE: "permissions.manage",
   },
@@ -49,6 +60,14 @@ export const PERMISSION_GROUPS = [
   {
     key: "patients",
     permissions: Object.values(PERMISSIONS.PATIENTS),
+  },
+  {
+    key: "doctors",
+    permissions: Object.values(PERMISSIONS.DOCTORS),
+  },
+  {
+    key: "doctorTimeOff",
+    permissions: Object.values(PERMISSIONS.DOCTOR_TIME_OFF),
   },
   {
     key: "appointments",

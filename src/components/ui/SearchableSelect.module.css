@@ -1,0 +1,110 @@
+.wrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  margin-top: var(--space-1);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.emptyMessage {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  margin-top: var(--space-1);
+  padding: var(--space-2-5) var(--space-3);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2-5) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--gray-700);
+  cursor: pointer;
+  font-size: var(--text-base);
+  text-align: left;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.option:hover,
+.option[aria-selected="true"] {
+  background-color: var(--gray-100);
+}
+
+.option:disabled {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+
+.option:disabled:hover {
+  background-color: transparent;
+}
+
+.description,
+.selectedDescription {
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+}
+
+.selectedDescription {
+  margin: var(--space-1) 0 0;
+}
+
+:global([data-theme="dark"]) .option {
+  color: var(--gray-300);
+}
+
+:global([data-theme="dark"]) .option:hover,
+:global([data-theme="dark"]) .option[aria-selected="true"] {
+  background-color: var(--gray-800);
+}
+
+:global([data-theme="dark"]) .description,
+:global([data-theme="dark"]) .selectedDescription {
+  color: var(--gray-400);
+}
+
+:global([data-theme="dark"]) .clearButton:hover {
+  background: var(--gray-800);
+  color: var(--gray-300);
+}
