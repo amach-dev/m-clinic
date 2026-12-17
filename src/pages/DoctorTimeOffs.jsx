@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import { PERMISSIONS } from "../constants/permissions";
@@ -17,7 +18,12 @@ import Pagination from "../components/ui/Pagination";
 import SearchableSelect from "../components/ui/SearchableSelect";
 import Table from "../components/ui/Table";
 import { createDoctorTimeOffSchema } from "../schemas/doctorSchema";
-import { formatDateOnly } from "../utils/dateUtils";
+import {
+  formatDateOnly,
+  formatDate,
+  formatDateString,
+  formatDateTimeForClinic,
+} from "../utils/dateUtils";
 import styles from "./DoctorTimeOffs.module.css";
 
 const EMPTY_VALUES = {
@@ -35,16 +41,6 @@ function getErrorMessage(error, fallback) {
   return error.message || fallback;
 }
 
-function formatDateTime(value) {
-  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value || "");
-  const date = new Date(isDateOnly ? `${value}T12:00:00` : value);
-  if (Number.isNaN(date.getTime())) return value || "";
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    ...(isDateOnly ? {} : { timeStyle: "short" }),
-  }).format(date);
-}
-
 function getTimeOffStatus(timeOff, now) {
   const localToday = formatDateOnly(new Date(now));
   if (timeOff.startAt <= localToday && timeOff.endAt >= localToday) {
@@ -55,7 +51,9 @@ function getTimeOffStatus(timeOff, now) {
 
 export default function DoctorTimeOffsPage() {
   const { t } = useTranslation("doctors");
+  const navigate = useNavigate();
   const { can } = useAuth();
+  const canViewDoctors = can(PERMISSIONS.DOCTORS.DOCTORS_VIEW);
   const canCreate = can(PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_CREATE);
   const canEdit = can(PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_EDIT);
   const canDelete = can(PERMISSIONS.DOCTOR_TIME_OFF.DOCTOR_TIME_OFF_DELETE);
@@ -256,7 +254,7 @@ export default function DoctorTimeOffsPage() {
       label: t("timeOff.period"),
       sortable: true,
       render: (_, timeOff) =>
-        `${formatDateTime(timeOff.startAt)} - ${formatDateTime(timeOff.endAt)}`,
+        `${formatDate(timeOff.startAt)} - ${formatDate(timeOff.endAt)}`,
     },
     {
       key: "reason",
@@ -318,10 +316,10 @@ export default function DoctorTimeOffsPage() {
   const detailFields = detailsTimeOff
     ? [
         [t("timeOff.doctor"), detailsTimeOff.doctor?.fullName],
-        [t("timeOff.startAt"), formatDateTime(detailsTimeOff.startAt)],
-        [t("timeOff.endAt"), formatDateTime(detailsTimeOff.endAt)],
+        [t("timeOff.startAt"), formatDateString(detailsTimeOff.startAt)],
+        [t("timeOff.endAt"), formatDateString(detailsTimeOff.endAt)],
         [t("timeOff.reason"), detailsTimeOff.reason],
-        [t("timeOff.createdAt"), formatDateTime(detailsTimeOff.createdAt)],
+        [t("timeOff.createdAt"), formatDateTimeForClinic(detailsTimeOff.createdAt)],
       ]
     : [];
   const detailsStatus = detailsTimeOff
@@ -348,7 +346,7 @@ export default function DoctorTimeOffsPage() {
       </div>
 
       {error && (
-        <div className={styles.alert}>
+        <div className="mb-4">
           <Alert variant="danger" title={t("errors.title")}>
             {error}
           </Alert>
@@ -378,7 +376,6 @@ export default function DoctorTimeOffsPage() {
       <Table
         columns={columns}
         data={timeOffs}
-        className={styles.compactTable}
         loading={loading}
         loadingRows={6}
         emptyMessage={
@@ -477,6 +474,7 @@ export default function DoctorTimeOffsPage() {
                   showOptionsOnFocus
                   maxResults={10}
                   getOptionDescription={(option) => option.specialization}
+                  portal
                 />
               </FormRow>
             )}
@@ -516,12 +514,26 @@ export default function DoctorTimeOffsPage() {
         title={t("timeOff.detailsTitle")}
         size="md"
         footer={
-          <Button
-            variant="secondary"
-            onClick={() => setDetailsTimeOff(null)}
-          >
-            {t("actions.close")}
-          </Button>
+          <>
+            {canViewDoctors && detailsTimeOff?.doctorId && (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  const doctorId = detailsTimeOff.doctorId;
+                  setDetailsTimeOff(null);
+                  navigate(`/doctors/${doctorId}`);
+                }}
+              >
+                {t("timeOff.viewDoctorProfile")}
+              </Button>
+            )}
+            <Button
+              variant="secondary"
+              onClick={() => setDetailsTimeOff(null)}
+            >
+              {t("actions.close")}
+            </Button>
+          </>
         }
       >
         {detailsTimeOff && (

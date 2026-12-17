@@ -4,10 +4,6 @@
   font-size: var(--text-sm);
 }
 
-.alert {
-  margin-bottom: var(--space-4);
-}
-
 .toolbar {
   display: flex;
   align-items: center;
@@ -17,11 +13,6 @@
 .searchWrapper {
   flex: 1;
   max-width: 400px; /* Don't let search bar stretch too far on wide screens */
-}
-
-.compactTable :global(th),
-.compactTable :global(td) {
-  padding: var(--space-2) var(--space-3);
 }
 
 .pagination {
@@ -78,5 +69,12 @@
 @media (max-width: 560px) {
   .details {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .searchWrapper {
+    max-width: none;
+    width: 100%;
   }
 }

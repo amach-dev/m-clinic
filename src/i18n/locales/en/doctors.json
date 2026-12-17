@@ -136,6 +136,7 @@
     "endDateInclusive": "The end date is included in the time-off period.",
     "period": "Period",
     "reason": "Reason",
+    "viewDoctorProfile": "View doctor profile",
     "until": "Until {{date}}",
     "deleteTitle": "Delete time off?",
     "deleteDescription": "This time-off period will be permanently deleted.",

@@ -137,6 +137,7 @@
     "endDateInclusive": "La date de fin est incluse dans la période d’absence.",
     "period": "Période",
     "reason": "Motif",
+    "viewDoctorProfile": "Voir le profil du médecin",
     "until": "Jusqu’au {{date}}",
     "deleteTitle": "Supprimer cette absence ?",
     "deleteDescription": "Cette période d’absence sera définitivement supprimée.",
