@@ -1,34 +1,22 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import useDoctors from "../hooks/useDoctors";
 import { useAuth } from "../context/AuthContext";
 import { PERMISSIONS } from "../constants/permissions";
-import * as doctorService from "../services/doctorService";
 import Alert from "../components/ui/Alert";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
-import ConfirmDialog from "../components/ui/ConfirmDialog";
-import ActionMenu from "../components/ui/ActionMenu";
 import Input from "../components/ui/Input";
 import Pagination from "../components/ui/Pagination";
 import Table from "../components/ui/Table";
-import DoctorDetailsModal from "../features/doctors/components/DoctorDetailsModal";
 import DoctorModal from "../features/doctors/components/DoctorModal";
-import DoctorUserLinkModal from "../features/doctors/components/DoctorUserLinkModal";
 import styles from "./Doctors.module.css";
-
-function getErrorMessage(error, fallback) {
-  const detail = error.response?.data?.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) {
-    return detail.map((item) => item.msg).join(", ");
-  }
-  return error.message || fallback;
-}
 
 export default function DoctorsPage() {
   const { t } = useTranslation("doctors");
+  const navigate = useNavigate();
   const { can } = useAuth();
   const {
     doctors,
@@ -41,55 +29,18 @@ export default function DoctorsPage() {
     updateFilters,
     setPage,
     createDoctor,
-    updateDoctor,
-    updateDoctorStatus,
-    setDoctorUser,
   } = useDoctors();
 
   const [doctorModalOpen, setDoctorModalOpen] = useState(false);
-  const [editingDoctor, setEditingDoctor] = useState(null);
-  const [detailsDoctor, setDetailsDoctor] = useState(null);
-  const [userLinkDoctor, setUserLinkDoctor] = useState(null);
-  const [statusTarget, setStatusTarget] = useState(null);
-  const [actionError, setActionError] = useState(null);
   const [filtersInput, setFiltersInput] = useState({
     search: filters.search,
     specialization: filters.specialization,
   });
 
-  async function handleEdit(doctor) {
-    setActionError(null);
-
-    try {
-      const details = await doctorService.getDoctorById(doctor.id);
-      setEditingDoctor(details);
-      setDoctorModalOpen(true);
-    } catch (loadError) {
-      setActionError(getErrorMessage(loadError, t("errors.load")));
-    }
-  }
-
   async function handleDoctorSubmit(values) {
-    if (editingDoctor) {
-      await updateDoctor(editingDoctor.id, values);
-    } else {
-      await createDoctor(values);
-    }
+    await createDoctor(values);
   }
 
-  async function handleStatusChange() {
-    if (!statusTarget) return;
-    setActionError(null);
-
-    try {
-      await updateDoctorStatus(statusTarget.id, !statusTarget.isActive);
-      setStatusTarget(null);
-    } catch (statusError) {
-      setActionError(getErrorMessage(statusError, t("errors.updateStatus")));
-    }
-  }
-
-  const canEditDoctors = can(PERMISSIONS.DOCTORS.DOCTORS_EDIT);
   const columns = [
     {
       key: "fullName",
@@ -135,54 +86,6 @@ export default function DoctorsPage() {
         </Badge>
       ),
     },
-    ...(canEditDoctors
-      ? [
-          {
-            key: "actions",
-            label: t("table.columns.actions"),
-            align: "right",
-            width: "72px",
-            render: (_, doctor) => (
-              <ActionMenu
-                trigger={<MoreIcon />}
-                ariaLabel={t("table.columns.actions")}
-                items={[
-                  {
-                    label: t("actions.view"),
-                    icon: <EyeIcon />,
-                    onClick: () => setDetailsDoctor(doctor),
-                  },
-                  {
-                    label: t("actions.edit"),
-                    icon: <EditIcon />,
-                    onClick: () => handleEdit(doctor),
-                  },
-                  ...(can(PERMISSIONS.USERS.VIEW)
-                    ? [
-                        {
-                          label: t("actions.account"),
-                          icon: <AccountIcon />,
-                          onClick: () => setUserLinkDoctor(doctor),
-                        },
-                      ]
-                    : []),
-                  { divider: true },
-                  {
-                    label: t(
-                      doctor.isActive
-                        ? "actions.deactivate"
-                        : "actions.activate",
-                    ),
-                    icon: doctor.isActive ? <PauseIcon /> : <CheckIcon />,
-                    danger: doctor.isActive,
-                    onClick: () => setStatusTarget(doctor),
-                  },
-                ]}
-              />
-            ),
-          },
-        ]
-      : []),
   ];
 
   return (
@@ -199,7 +102,6 @@ export default function DoctorsPage() {
             variant="primary"
             leftIcon={<PlusIcon />}
             onClick={() => {
-              setEditingDoctor(null);
               setDoctorModalOpen(true);
             }}
           >
@@ -208,10 +110,10 @@ export default function DoctorsPage() {
         )}
       </div>
 
-      {(error || actionError) && (
+      {error && (
         <div className={styles.alert}>
           <Alert variant="danger" title={t("errors.title")}>
-            {actionError || error}
+            {error}
           </Alert>
         </div>
       )}
@@ -274,7 +176,7 @@ export default function DoctorsPage() {
             ? t("table.empty.filtered")
             : t("table.empty.initial")
         }
-        onRowClick={setDetailsDoctor}
+        onRowClick={(doctor) => navigate(`/doctors/${doctor.id}`)}
       />
 
       {!loading && totalPages > 1 && (
@@ -293,50 +195,10 @@ export default function DoctorsPage() {
 
       <DoctorModal
         open={doctorModalOpen}
-        doctor={editingDoctor}
-        onClose={() => {
-          setDoctorModalOpen(false);
-          setEditingDoctor(null);
-        }}
+        doctor={null}
+        onClose={() => setDoctorModalOpen(false)}
         onSubmit={handleDoctorSubmit}
         isSubmitting={saving}
-      />
-
-      <DoctorUserLinkModal
-        open={!!userLinkDoctor}
-        doctor={userLinkDoctor}
-        onClose={() => setUserLinkDoctor(null)}
-        onSubmit={(userId) =>
-          setDoctorUser(userLinkDoctor.id, userId)
-        }
-        isSubmitting={saving}
-      />
-
-      <DoctorDetailsModal
-        doctor={detailsDoctor}
-        onClose={() => setDetailsDoctor(null)}
-      />
-
-      <ConfirmDialog
-        open={!!statusTarget}
-        onClose={() => setStatusTarget(null)}
-        onConfirm={handleStatusChange}
-        title={t(
-          statusTarget?.isActive
-            ? "statusDialog.deactivateTitle"
-            : "statusDialog.activateTitle",
-        )}
-        description={t(
-          statusTarget?.isActive
-            ? "statusDialog.deactivateDescription"
-            : "statusDialog.activateDescription",
-          { name: statusTarget?.fullName ?? "" },
-        )}
-        confirmText={t(
-          statusTarget?.isActive ? "actions.deactivate" : "actions.activate",
-        )}
-        cancelText={t("actions.cancel")}
-        loading={saving}
       />
     </div>
   );
@@ -361,112 +223,3 @@ function PlusIcon() {
   );
 }
 
-function MoreIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <circle cx="5" cy="12" r="1.75" />
-      <circle cx="12" cy="12" r="1.75" />
-      <circle cx="19" cy="12" r="1.75" />
-    </svg>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 20h9" />
-      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
-    </svg>
-  );
-}
-
-function EyeIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
-function AccountIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M5 21a7 7 0 0 1 14 0" />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="4" y="4" width="16" height="16" rx="3" />
-      <path d="M10 9v6M14 9v6" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m5 12 4 4L19 6" />
-    </svg>
-  );
-}

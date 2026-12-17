@@ -19,9 +19,18 @@ function getErrorMessage(error, fallback) {
 }
 
 function toUserOption(user) {
+  const username = String(user.username ?? "").trim();
+  const displayName = String(user.displayName ?? "").trim();
+  const label =
+    !username
+      ? displayName
+      : displayName && displayName.toLowerCase() !== username.toLowerCase()
+        ? `${displayName} (${username})`
+        : username;
+
   return {
     value: String(user.id),
-    label: `${user.displayName || user.username} (${user.username})`,
+    label,
   };
 }
 
@@ -107,6 +116,7 @@ export default function DoctorUserLinkModal({
     if (!open || !search) return undefined;
 
     let active = true;
+    setSearchResults([]);
     const timer = window.setTimeout(async () => {
       setSearchError(null);
       try {
@@ -204,6 +214,8 @@ export default function DoctorUserLinkModal({
                   selectedValue={field.value}
                   onSearchChange={(value) => {
                     setAccountSearch(value);
+                    setSearchResults([]);
+                    setSearchError(null);
                   }}
                   onSelect={(option) => {
                     field.onChange(option.value);
@@ -221,6 +233,7 @@ export default function DoctorUserLinkModal({
                   maxLength={100}
                   disabled={loading || isSubmitting || !!error}
                   error={fieldError?.message}
+                  portal
                 />
               )}
             />

@@ -15,6 +15,52 @@ function mapDoctor(doctor) {
   };
 }
 
+function mapDoctorProfile(profile) {
+  const statistics = profile.statistics ?? {};
+  const nextAppointment = statistics.next_appointment;
+
+  return {
+    doctor: mapDoctor(profile.doctor),
+    statistics: {
+      appointmentsCount: statistics.appointments_count ?? 0,
+      visitsCount: statistics.visits_count ?? 0,
+      lastVisitAt: statistics.last_visit_at ?? null,
+      nextAppointment: nextAppointment
+        ? {
+            id: nextAppointment.id,
+            appointmentDate: nextAppointment.appointment_date,
+            appointmentTime: nextAppointment.appointment_time,
+            status: nextAppointment.status,
+          }
+        : null,
+      balance: Number(statistics.balance ?? 0),
+    },
+    visits: (profile.visits ?? []).map((visit) => ({
+      id: visit.id,
+      appointmentId: visit.appointment_id,
+      appointmentDate: visit.appointment_date,
+      reason: visit.reason,
+      patientId: visit.patient_id,
+      patientName: visit.patient_name,
+      diagnosis: visit.diagnosis,
+      notes: visit.notes,
+      createdAt: visit.created_at,
+    })),
+    billings: (profile.billings ?? []).map((billing) => ({
+      id: billing.id,
+      visitId: billing.visit_id,
+      appointmentDate: billing.appointment_date,
+      reason: billing.reason,
+      patientId: billing.patient_id,
+      patientName: billing.patient_name,
+      amount: Number(billing.amount ?? 0),
+      status: billing.status,
+      createdAt: billing.created_at,
+      paidAt: billing.paid_at,
+    })),
+  };
+}
+
 function mapDoctorTimeOff(timeOff) {
   return {
     id: timeOff.id,
@@ -128,6 +174,13 @@ export async function getDoctorById(doctorId) {
   const { data } = await api.get(`/doctors/${id}`);
 
   return mapDoctor(data);
+}
+
+export async function getDoctorProfile(doctorId) {
+  const id = requireId(doctorId, "Doctor ID");
+  const { data } = await api.get(`/doctors/${id}/profile`);
+
+  return mapDoctorProfile(data);
 }
 
 export async function createDoctor(formData) {

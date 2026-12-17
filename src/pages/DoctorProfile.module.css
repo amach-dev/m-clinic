@@ -1,0 +1,289 @@
+/* ============================================
+   DOCTOR PROFILE PAGE
+   Follows the existing PatientProfile layout and
+   the shared application design tokens.
+   ============================================ */
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-8);
+}
+
+.stateContainer {
+  max-width: 720px;
+  padding-top: var(--space-8);
+}
+
+/* ── Header ── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--gray-100);
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.backBtn:hover {
+  background-color: var(--gray-200);
+}
+
+.backBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.doctorName {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.doctorMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.metaItem {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.metaItem + .metaItem::before {
+  content: "•";
+  margin-inline-end: var(--space-2);
+  color: var(--gray-400);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.statusGroup,
+.actionButtons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actionAlert {
+  margin: 0 0 var(--space-4);
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* ── Statistics ── */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.statsGrid > * {
+  min-width: 0;
+}
+
+.statValueText,
+.nextAppointmentValue {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.nextAppointmentValue {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* ── Visits and billing ── */
+
+.tabsCard {
+  overflow: hidden;
+}
+
+.tabsCard :global(.card__body) {
+  padding: 0;
+}
+
+.dataTable {
+  width: 100%;
+}
+
+.visitsTable table {
+  min-width: 680px;
+}
+
+.billingsTable table {
+  min-width: 740px;
+}
+
+.dataTable td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.cellText {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.money {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* ── Dark theme ── */
+
+:global([data-theme="dark"]) .backBtn {
+  background-color: var(--gray-800);
+  color: var(--gray-400);
+}
+
+:global([data-theme="dark"]) .backBtn:hover {
+  background-color: var(--gray-700);
+}
+
+:global([data-theme="dark"]) .doctorName {
+  color: var(--gray-50);
+}
+
+:global([data-theme="dark"]) .doctorMeta {
+  color: var(--gray-400);
+}
+
+:global([data-theme="dark"]) .metaItem + .metaItem::before {
+  color: var(--gray-600);
+}
+
+/* ── Responsive spacing ── */
+
+@media (max-width: 960px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-4);
+  }
+
+  .doctorName {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .headerLeft {
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-inline-start: calc(40px + var(--space-4));
+  }
+
+  .stateContainer {
+    padding-top: var(--space-6);
+  }
+}
+
+@media (max-width: 420px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerActions {
+    padding-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backBtn {
+    transition: none;
+  }
+}

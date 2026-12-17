@@ -63,6 +63,8 @@
   cursor: pointer;
   font-size: var(--text-base);
   text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   transition: background-color var(--duration-fast) var(--ease-default);
 }
 

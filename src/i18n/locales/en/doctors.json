@@ -12,6 +12,8 @@
     "create": "Create doctor",
     "edit": "Edit",
     "view": "View details",
+    "profile": "Open profile",
+    "retry": "Try again",
     "save": "Save changes",
     "cancel": "Cancel",
     "close": "Close",
@@ -21,6 +23,39 @@
     "activate": "Activate",
     "deactivate": "Deactivate",
     "delete": "Delete"
+  },
+  "profile": {
+    "title": "Doctor profile",
+    "subtitle": "Professional overview and clinic activity.",
+    "back": "Back to doctors",
+    "createdAt": "Created on: {{date}}",
+    "patient": "Patient",
+    "stats": {
+      "appointments": "Appointments",
+      "visits": "Completed visits",
+      "balance": "Outstanding balance",
+      "nextAppointment": "Next appointment",
+      "noNextAppointment": "No upcoming appointment"
+    },
+    "tabs": {
+      "visits": "Visit history",
+      "billings": "Billing history"
+    },
+    "visits": {
+      "date": "Visit date",
+      "diagnosis": "Diagnosis",
+      "empty": "No visits have been recorded for this doctor yet."
+    },
+    "billings": {
+      "date": "Appointment date",
+      "amount": "Amount",
+      "paidAt": "Paid at",
+      "empty": "No billing records are available for this doctor."
+    },
+    "errors": {
+      "load": "Unable to load the doctor profile.",
+      "notFound": "The requested doctor could not be found."
+    }
   },
   "fields": {
     "fullName": "Full name",

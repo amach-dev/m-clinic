@@ -8,6 +8,7 @@ import AppLayout from "./components/layout/AppLayout";
 
 import Patients from "./pages/Patients";
 import Doctors from "./pages/Doctors";
+import DoctorProfile from "./pages/DoctorProfile";
 import DoctorTimeOffs from "./pages/DoctorTimeOffs";
 import PatientProfile from "./pages/PatientProfile";
 import Appointments from "./pages/Appointments";
@@ -74,6 +75,7 @@ export default function App({ serverConnected }) {
                 }
               >
                 <Route path="doctors" element={<Doctors />} />
+                <Route path="doctors/:id" element={<DoctorProfile />} />
               </Route>
 
               <Route

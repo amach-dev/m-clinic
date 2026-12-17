@@ -12,6 +12,8 @@
     "create": "Créer le médecin",
     "edit": "Modifier",
     "view": "Voir les détails",
+    "profile": "Voir le profil",
+    "retry": "Réessayer",
     "save": "Enregistrer les modifications",
     "cancel": "Annuler",
     "close": "Fermer",
@@ -21,6 +23,39 @@
     "activate": "Activer",
     "deactivate": "Désactiver",
     "delete": "Supprimer"
+  },
+  "profile": {
+    "title": "Profil du médecin",
+    "subtitle": "Vue d’ensemble professionnelle et activité du cabinet.",
+    "back": "Retour aux médecins",
+    "createdAt": "Créé le : {{date}}",
+    "patient": "Patient",
+    "stats": {
+      "appointments": "Rendez-vous",
+      "visits": "Consultations effectuées",
+      "balance": "Solde impayé",
+      "nextAppointment": "Prochain rendez-vous",
+      "noNextAppointment": "Aucun rendez-vous à venir"
+    },
+    "tabs": {
+      "visits": "Historique des consultations",
+      "billings": "Historique de facturation"
+    },
+    "visits": {
+      "date": "Date de consultation",
+      "diagnosis": "Diagnostic",
+      "empty": "Aucune consultation n’a encore été enregistrée pour ce médecin."
+    },
+    "billings": {
+      "date": "Date du rendez-vous",
+      "amount": "Montant",
+      "paidAt": "Payé le",
+      "empty": "Aucune facture n’est disponible pour ce médecin."
+    },
+    "errors": {
+      "load": "Impossible de charger le profil du médecin.",
+      "notFound": "Le médecin demandé est introuvable."
+    }
   },
   "fields": {
     "fullName": "Nom complet",
