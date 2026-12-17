@@ -1,4 +1,4 @@
-import { useState,useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -59,11 +59,6 @@ export default function AddAppointmentModal({
   );
 
   const [apiError, setApiError] = useState(null);
-  const {
-    doctorOptions,
-    loadingDoctors,
-    doctorOptionsError,
-  } = useDoctorOptions(open);
 
   const today = new Date();
 
@@ -98,6 +93,48 @@ export default function AddAppointmentModal({
   );
   const doctorSearch = methods.watch("doctorSearch");
   const selectedDoctorId = methods.watch("doctorId");
+
+  const {
+    doctorOptions,
+    loadedAppointmentDate,
+    loadingDoctors,
+    doctorOptionsError,
+  } = useDoctorOptions(open, selectedDate);
+
+  const doctorOptionsReady =
+    Boolean(selectedDate) &&
+    loadedAppointmentDate === selectedDate &&
+    !loadingDoctors &&
+    !doctorOptionsError;
+
+  useEffect(() => {
+    if (
+      !open ||
+      !doctorOptionsReady ||
+      !selectedDoctorId
+    ) {
+      return;
+    }
+
+    const doctorIsAvailable = doctorOptions.some(
+      (option) =>
+        String(option.value) === String(selectedDoctorId),
+    );
+
+    if (!doctorIsAvailable) {
+      methods.setValue("doctorId", "", {
+        shouldValidate: true,
+      });
+      methods.setValue("doctorSearch", "");
+    }
+  }, [
+    open,
+    doctorOptionsReady,
+    doctorOptions,
+    selectedDoctorId,
+    methods.setValue,
+  ]);
+
   const patientId = methods.watch("patientId");
 
   async function handleFormSubmit(data) {
@@ -143,6 +180,8 @@ export default function AddAppointmentModal({
         return;
       }
 
+      if (!doctorOptionsReady) return;
+
       await onSubmit(payload);
 
       methods.reset();
@@ -176,6 +215,7 @@ export default function AddAppointmentModal({
             onClick={methods.handleSubmit(
               handleFormSubmit,
             )}
+            disabled={!doctorOptionsReady || doctorOptions.length === 0}
             loading={isSubmitting}
           >
             {t("modal.actions.schedule")}
@@ -239,6 +279,10 @@ export default function AddAppointmentModal({
                   options={doctorOptions}
                   searchValue={doctorSearch || ""}
                   selectedValue={selectedDoctorId}
+                  showOptionsOnFocus
+                  emptyMessage={t(doctorOptions.length === 0
+                    ? "modal.form.doctor.noneAvailable"
+                    : "modal.form.doctor.noMatch")}
                   onSearchChange={(value) => {
                     methods.setValue("doctorSearch", value);
                     methods.setValue("doctorId", "", {

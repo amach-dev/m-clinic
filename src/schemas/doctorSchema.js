@@ -38,7 +38,7 @@ export function createDoctorTimeOffSchema(t) {
     })
     .refine(
       ({ startAt, endAt }) =>
-        !startAt || !endAt || new Date(startAt) < new Date(endAt),
+        !startAt || !endAt || startAt <= endAt,
       {
         path: ["endAt"],
         message: t("validation.endAfterStart"),

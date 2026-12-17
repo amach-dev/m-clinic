@@ -98,6 +98,7 @@
     "add": "Add time off",
     "startAt": "Starts",
     "endAt": "Ends",
+    "endDateInclusive": "The end date is included in the time-off period.",
     "period": "Period",
     "reason": "Reason",
     "until": "Until {{date}}",
@@ -131,7 +132,8 @@
     "phoneMax": "Phone must be 20 characters or fewer.",
     "startAt": "Start date is required.",
     "endAt": "End date is required.",
-    "endAfterStart": "End date must be after the start date.",
+    "endAfterStart": "End date must be on or after the start date.",
+    "endDateInclusive": "The end date is included in the time-off period.",
     "reasonMax": "Reason must be 255 characters or fewer."
   },
   "errors": {

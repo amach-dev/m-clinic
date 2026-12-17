@@ -1,22 +1,32 @@
 import { useEffect, useState } from "react";
 import { fetchDoctorOptions } from "../services/doctorService";
 
-export default function useDoctorOptions(active) {
+export default function useDoctorOptions(active, appointmentDate) {
   const [doctorOptions, setDoctorOptions] = useState([]);
   const [loadingDoctors, setLoadingDoctors] = useState(false);
   const [doctorOptionsError, setDoctorOptionsError] = useState(null);
+  const [loadedAppointmentDate, setLoadedAppointmentDate] = useState(null);
 
   useEffect(() => {
-    if (!active) return undefined;
+    if (!active || !appointmentDate) {
+      setDoctorOptions([]);
+      setLoadingDoctors(false);
+      setDoctorOptionsError(null);
+      setLoadedAppointmentDate(null);
+      return undefined;
+    }
 
     let isCurrent = true;
     setLoadingDoctors(true);
+    setDoctorOptions([]);
     setDoctorOptionsError(null);
+    setLoadedAppointmentDate(null);
 
-    fetchDoctorOptions()
+    fetchDoctorOptions({ appointmentDate, limit: 100 })
       .then((options) => {
         if (isCurrent) {
           setDoctorOptions(options);
+          setLoadedAppointmentDate(appointmentDate);
         }
       })
       .catch((error) => {
@@ -40,10 +50,11 @@ export default function useDoctorOptions(active) {
     return () => {
       isCurrent = false;
     };
-  }, [active]);
+  }, [active, appointmentDate]);
 
   return {
     doctorOptions,
+    loadedAppointmentDate,
     loadingDoctors,
     doctorOptionsError,
   };

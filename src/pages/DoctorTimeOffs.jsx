@@ -494,6 +494,9 @@ export default function DoctorTimeOffsPage() {
               disabled={saving}
               required
             />
+            <p className={styles.dateHelp}>
+              {t("timeOff.endDateInclusive")}
+            </p>
             <FormRow>
               <FormTextarea
                 name="reason"

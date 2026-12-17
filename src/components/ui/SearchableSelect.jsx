@@ -108,7 +108,7 @@ export default function SearchableSelect({
         )}
 
       {isOpen &&
-        normalizedSearch &&
+        (normalizedSearch || showOptionsOnFocus) &&
         filteredOptions.length === 0 &&
         emptyMessage && (
           <div className={styles.emptyMessage} role="status">

@@ -99,6 +99,7 @@
     "add": "Ajouter une absence",
     "startAt": "Début",
     "endAt": "Fin",
+    "endDateInclusive": "La date de fin est incluse dans la période d’absence.",
     "period": "Période",
     "reason": "Motif",
     "until": "Jusqu’au {{date}}",
@@ -132,7 +133,8 @@
     "phoneMax": "Le téléphone ne peut pas dépasser 20 caractères.",
     "startAt": "La date de début est obligatoire.",
     "endAt": "La date de fin est obligatoire.",
-    "endAfterStart": "La date de fin doit être postérieure à la date de début.",
+    "endAfterStart": "La date de fin doit être égale ou postérieure à la date de début.",
+    "endDateInclusive": "La date de fin est incluse dans la période d’absence.",
     "reasonMax": "Le motif ne peut pas dépasser 255 caractères."
   },
   "errors": {

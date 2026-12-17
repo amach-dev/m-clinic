@@ -93,6 +93,7 @@ export async function fetchDoctorOptions({
   search,
   specialization,
   limit = 50,
+  appointmentDate,
 } = {}) {
   const params = {
     limit: Math.min(100, Math.max(1, Number(limit) || 50)),
@@ -104,6 +105,10 @@ export async function fetchDoctorOptions({
 
   if (specialization?.trim()) {
     params.specialization = specialization.trim();
+  }
+
+  if (appointmentDate) {
+    params.appointment_date = appointmentDate;
   }
 
   const { data } = await api.get("/doctors/options", {

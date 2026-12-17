@@ -42,11 +42,6 @@ export default function EditAppointmentModal({
   const { t } = useTranslation("appointments");
 
   const [apiError, setApiError] = useState(null);
-  const {
-    doctorOptions,
-    loadingDoctors,
-    doctorOptionsError,
-  } = useDoctorOptions(open);
 
   const today = new Date();
   const todayDateKey = getLocalDateKey(today);
@@ -74,6 +69,44 @@ export default function EditAppointmentModal({
   const selectedDate = watch("appointmentDate");
   const doctorSearch = watch("doctorSearch");
   const selectedDoctorId = watch("doctorId");
+
+  const {
+    doctorOptions,
+    loadedAppointmentDate,
+    loadingDoctors,
+    doctorOptionsError,
+  } = useDoctorOptions(open, selectedDate);
+  const doctorOptionsReady =
+    Boolean(selectedDate) &&
+    loadedAppointmentDate === selectedDate &&
+    !loadingDoctors &&
+    !doctorOptionsError;
+
+  useEffect(() => {
+    if (
+      !open ||
+      !doctorOptionsReady ||
+      !selectedDoctorId
+    ) {
+      return;
+    }
+
+    const doctorIsAvailable = doctorOptions.some(
+      (option) => String(option.value) === String(selectedDoctorId),
+    );
+
+    if (!doctorIsAvailable) {
+      setValue("doctorId", "", { shouldValidate: true });
+      setValue("doctorSearch", "");
+    }
+  }, [
+    open,
+    doctorOptionsReady,
+    doctorOptions,
+    selectedDoctorId,
+    setValue,
+  ]);
+
   useEffect(() => {
     if (!open || !appointment) return;
 
@@ -95,6 +128,13 @@ export default function EditAppointmentModal({
 
   async function handleFormSubmit(data) {
     setApiError(null);
+
+    if (doctorOptionsError) {
+      setApiError(doctorOptionsError);
+      return;
+    }
+
+    if (!doctorOptionsReady) return;
 
     try {
       const payload = {
@@ -143,6 +183,7 @@ export default function EditAppointmentModal({
           <Button
             variant="primary"
             onClick={handleSubmit(handleFormSubmit)}
+            disabled={!doctorOptionsReady || doctorOptions.length === 0}
             loading={isSubmitting}
           >
             {t("editModal.actions.update")}
@@ -171,6 +212,10 @@ export default function EditAppointmentModal({
               options={doctorOptions}
               searchValue={doctorSearch || ""}
               selectedValue={selectedDoctorId}
+              showOptionsOnFocus
+              emptyMessage={t(doctorOptions.length === 0
+                ? "modal.form.doctor.noneAvailable"
+                : "modal.form.doctor.noMatch")}
               onSearchChange={(value) => {
                 setValue("doctorSearch", value);
                 setValue("doctorId", "", {

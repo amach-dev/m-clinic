@@ -73,7 +73,9 @@
         "placeholder": "Search or select a doctor...",
         "loading": "Loading doctors...",
         "specialization": "Specialty: {{specialization}}",
-        "noSpecialization": "Specialty not specified"
+        "noSpecialization": "Specialty not specified",
+        "noneAvailable": "No doctors are available on this date.",
+        "noMatch": "No doctors match your search."
       },
 
       "time": {

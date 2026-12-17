@@ -73,7 +73,9 @@
         "placeholder": "Rechercher ou sélectionner un médecin...",
         "loading": "Chargement des médecins...",
         "specialization": "Spécialité : {{specialization}}",
-        "noSpecialization": "Spécialité non précisée"
+        "noSpecialization": "Spécialité non précisée",
+        "noneAvailable": "Aucun médecin n’est disponible à cette date.",
+        "noMatch": "Aucun médecin ne correspond à votre recherche."
       },
 
       "time": {
