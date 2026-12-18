@@ -276,7 +276,14 @@ export async function getAppointmentDetails(appointmentId) {
         id: a.id,
         patientId: a.patient_id,
         doctorId: a.doctor_id,
-        
+        doctor: a.doctor
+          ? {
+              id: a.doctor.id,
+              fullName: a.doctor.full_name,
+              specialization: a.doctor.specialization,
+            }
+          : null,
+
         appointmentDate: a.appointment_date,
         appointmentTime: a.appointment_time,
 

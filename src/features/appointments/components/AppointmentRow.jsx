@@ -69,9 +69,13 @@ export default function AppointmentRow({
           </Badge>
         </div>
 
-        {hasReason && (
-          <p className={styles.reason}>{appointment.reason}</p>
+        {appointment.doctorName && (
+          <p className={styles.reason}>
+            {t("information.doctor")}: {appointment.doctorName}
+          </p>
         )}
+
+
       </div>
     </div>
   );

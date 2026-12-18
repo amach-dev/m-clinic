@@ -84,6 +84,22 @@ export default function AddAppointmentModal({
     },
   });
 
+  useEffect(() => {
+    if (!open) return;
+
+    methods.reset({
+      patientId: "",
+      doctorId: "",
+      patientSearch: "",
+      doctorSearch: "",
+      appointmentDate: defaultDate || todayDateKey,
+      appointmentTime: "09:00",
+      reason: "",
+      notes: "",
+    });
+    setApiError(null);
+  }, [open, defaultDate, todayDateKey, methods.reset]);
+
   const selectedDate = methods.watch(
     "appointmentDate",
   );

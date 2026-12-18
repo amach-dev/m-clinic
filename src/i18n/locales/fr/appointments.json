@@ -130,6 +130,7 @@
     "patient": "Patient",
     "viewPatientProfile": "Voir le profil du patient →",
     "doctor": "Médecin",
+    "viewDoctorProfile": "Voir le profil du médecin →",
     "specialization": "Spécialité",
     "phone": "Téléphone",
     "licenseNumber": "Numéro de licence",

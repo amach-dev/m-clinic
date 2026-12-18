@@ -26,6 +26,7 @@ export default function useAppointments() {
       rows.map((row) => ({
         ...row,
         doctorId: row.doctor_id,
+        doctorName: row.doctor?.full_name ?? row.doctor_name ?? "",
         formattedTime: formatTimeString(row.appointment_time),
         patientName: getPatientDisplayName(row.patient),
       })),

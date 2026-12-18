@@ -129,6 +129,7 @@
     "patient": "Patient",
     "viewPatientProfile": "View Patient Profile →",
     "doctor": "Doctor",
+    "viewDoctorProfile": "View Doctor Profile →",
     "specialization": "Specialization",
     "phone": "Phone",
     "licenseNumber": "License number",

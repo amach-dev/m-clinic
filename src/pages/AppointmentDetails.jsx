@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -10,7 +10,7 @@ import {
 } from "../constants/appointment-status";
 
 import useAppointmentDetails from "../hooks/useAppointmentDetails";
-import * as doctorService from "../services/doctorService";
+import { useAuth } from "../context/AuthContext";
 import { useSettingsContext } from "../context/SettingsContext";
 
 import Button from "../components/ui/Button";
@@ -43,13 +43,10 @@ function hasValue(value) {
 export default function AppointmentDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { can } = useAuth();
 
   const { t } = useTranslation("appointments");
   const [printLayoutOpen, setPrintLayoutOpen] = useState(false);
-  const [assignedDoctor, setAssignedDoctor] = useState(null);
-  const [doctorLoading, setDoctorLoading] = useState(false);
-  const [doctorError, setDoctorError] = useState("");
-  const doctorRequestId = useRef(0);
 
   const {
     data,
@@ -85,49 +82,6 @@ export default function AppointmentDetailsPage() {
     labOrders = [],
     billing,
   } = data || {};
-
-  useEffect(() => {
-    const requestId = ++doctorRequestId.current;
-
-    if (!appointment?.doctorId) {
-      setAssignedDoctor(null);
-      setDoctorLoading(false);
-      setDoctorError("");
-      return undefined;
-    }
-
-    setAssignedDoctor(null);
-    setDoctorLoading(true);
-    setDoctorError("");
-
-    doctorService
-      .getDoctorById(appointment.doctorId)
-      .then((doctor) => {
-        if (requestId === doctorRequestId.current) {
-          setAssignedDoctor(doctor);
-        }
-      })
-      .catch((loadError) => {
-        if (requestId !== doctorRequestId.current) return;
-        const detail = loadError.response?.data?.detail;
-        setDoctorError(
-          (typeof detail === "string" && detail) ||
-            loadError.message ||
-            t("information.doctorLoadError"),
-        );
-      })
-      .finally(() => {
-        if (requestId === doctorRequestId.current) {
-          setDoctorLoading(false);
-        }
-      });
-
-    return () => {
-      if (requestId === doctorRequestId.current) {
-        doctorRequestId.current += 1;
-      }
-    };
-  }, [appointment?.doctorId, t]);
 
   const validLabOrders = labOrders.filter((lab) =>
     hasValue(lab?.testName),
@@ -1071,7 +1025,7 @@ export default function AppointmentDetailsPage() {
             </div>
           )}
 
-          {(assignedDoctor || doctorLoading || doctorError) && (
+          {appointment.doctor && (
             <div className={styles.doctorHighlight}>
               <div className={styles.doctorHeader}>
                 <div className={styles.doctorAvatar}>
@@ -1095,40 +1049,21 @@ export default function AppointmentDetailsPage() {
                     {t("information.doctor")}
                   </span>
                   <p className={styles.doctorName}>
-                    {assignedDoctor?.fullName ||
-                      (doctorLoading
-                        ? t("information.loadingDoctor")
-                        : "")}
+                    {appointment.doctor.fullName}
                   </p>
                 </div>
               </div>
 
-              {doctorError && (
-                <p className={styles.doctorError} role="alert">
-                  {doctorError}
-                </p>
-              )}
-
-              {assignedDoctor && (
+              {hasValue(appointment.doctor.specialization) && (
                 <div className={styles.doctorDetails}>
-                  {[
-                    [
-                      t("information.specialization"),
-                      assignedDoctor.specialization,
-                    ],
-                    [t("information.phone"), assignedDoctor.phone],
-                    [
-                      t("information.licenseNumber"),
-                      assignedDoctor.licenseNumber,
-                    ],
-                  ]
-                    .filter(([, value]) => hasValue(value))
-                    .map(([label, value]) => (
-                      <div className={styles.doctorDetail} key={label}>
-                        <span className={styles.label}>{label}</span>
-                        <p className={styles.value}>{value}</p>
-                      </div>
-                    ))}
+                  <div className={styles.doctorDetail}>
+                    <span className={styles.label}>
+                      {t("information.specialization")}
+                    </span>
+                    <p className={styles.value}>
+                      {appointment.doctor.specialization}
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
@@ -1143,6 +1078,16 @@ export default function AppointmentDetailsPage() {
               <p className={styles.value}>
                 {appointment.formattedDate}
               </p>
+              {can(PERMISSIONS.DOCTORS.DOCTORS_VIEW) &&
+                hasValue(appointment.doctor?.id) && (
+                  <button
+                    type="button"
+                    className={styles.viewLink}
+                    onClick={() => navigate(`/doctors/${appointment.doctor.id}`)}
+                  >
+                    {t("information.viewDoctorProfile")}
+                  </button>
+                )}
             </div>
           )}
 

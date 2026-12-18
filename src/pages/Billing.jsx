@@ -246,16 +246,7 @@ export default function BillingPage() {
       width: "250px",
       render: (_, row) => (
         <div className={styles.actions}>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={(event) => {
-              event.stopPropagation();
-              setDetailsBill(row);
-            }}
-          >
-            {t("actions.details")}
-          </Button>
+
 
           {row.status === "Unpaid" && (
             <>
