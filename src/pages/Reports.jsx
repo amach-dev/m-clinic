@@ -9,7 +9,7 @@ import Skeleton from "../components/ui/Skeleton";
 import RevenueChart from "../features/reports/components/RevenueChart";
 import AppointmentBreakdown from "../features/reports/components/AppointmentBreakdown";
 import FinancialSummary from "../features/reports/components/FinancialSummary";
-import ClinicalActivity from "../features/reports/components/ClinicalActivity";
+import DoctorPerformance from "../features/reports/components/DoctorPerformance";
 
 import { generateReportPdf } from "../features/reports/utils/generateReportPdf";
 import { saveReportPdf } from "../features/reports/utils/saveReportPdf";
@@ -95,6 +95,24 @@ function addDays(dateString, days) {
 
 
 
+function RevenueIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 2v20" />
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </svg>
+  );
+}
+
 function VisitsIcon() {
   return (
     <svg
@@ -155,8 +173,16 @@ function PatientsIcon() {
   );
 }
 
+function formatCurrency(value, language) {
+  const locale = language?.startsWith("fr")
+    ? "fr-DZ"
+    : "en-DZ";
+
+  return `${Number(value ?? 0).toLocaleString(locale)} D.A`;
+}
+
 export default function Reports() {
-  const { t } = useTranslation("reports");
+  const { t, i18n } = useTranslation("reports");
 
   const [periodType, setPeriodType] = useState(PERIODS.MONTH);
 
@@ -241,7 +267,9 @@ export default function Reports() {
       const startDate =
         report.period?.startDate || "report";
 
-      const endDate = report.period?.endDate || "";
+      const endDate = report.period?.endDate
+        ? addDays(report.period.endDate, -1)
+        : "";
 
       const fileName = `clinic-report-${startDate}-${endDate}.pdf`;
 
@@ -414,7 +442,7 @@ export default function Reports() {
           aria-label={t("loading")}
         >
           <section className={`${styles.kpiGrid} ${styles.loadingGrid}`}>
-            {Array.from({ length: 3 }, (_, index) => (
+            {Array.from({ length: 4 }, (_, index) => (
               <Skeleton key={index} variant="card" height={116} />
             ))}
           </section>
@@ -436,6 +464,18 @@ export default function Reports() {
           {/* ── KPI Cards ─────────────────── */}
 
           <section className={styles.kpiGrid}>
+            <Card.Stat
+              label={t("kpis.revenue")}
+              value={formatCurrency(
+                report.revenue.total,
+                i18n.resolvedLanguage,
+              )}
+              changeDirection={report.revenue.change.state}
+              changeValue={report.revenue.change.percentage}
+              changeFormat="percent"
+              icon={<RevenueIcon />}
+            />
+
             <Card.Stat
               label={t("kpis.visits")}
               value={report.visits.total}
@@ -516,18 +556,13 @@ export default function Reports() {
             <Card>
               <Card.Header>
                 <Card.Title>
-                  {t("sections.clinicalActivity")}
+                  {t("sections.doctorPerformance")}
                 </Card.Title>
               </Card.Header>
 
               <Card.Body>
-                <ClinicalActivity
-                  data={{
-                    visits: report.visits.total,
-                    prescriptions:
-                      report.prescriptions,
-                    labOrders: report.labOrders,
-                  }}
+                <DoctorPerformance
+                  data={report.doctorPerformance}
                 />
               </Card.Body>
             </Card>

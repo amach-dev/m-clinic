@@ -60,6 +60,24 @@ function formatDate(date) {
   ).format(parsed);
 }
 
+function formatExclusiveEndDate(exclusiveEndDate) {
+  if (!exclusiveEndDate) {
+    return "";
+  }
+
+  const parsed = new Date(`${exclusiveEndDate}T00:00:00`);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return exclusiveEndDate;
+  }
+
+  parsed.setDate(parsed.getDate() - 1);
+
+  return new Intl.DateTimeFormat(
+    getCurrentLocale(),
+  ).format(parsed);
+}
+
 function formatChange(change, t) {
   if (!change) {
     return "";
@@ -667,6 +685,134 @@ function addAppointmentBreakdown(
 }
 
 /* ─────────────────────────────────────────────
+   Doctor Performance Table
+   ───────────────────────────────────────────── */
+
+function addDoctorPerformanceTable(
+  doc,
+  doctors,
+  x,
+  y,
+  width,
+  pageHeight,
+) {
+  const t = getTranslation();
+  const title = t("sections.doctorPerformance");
+  const headerHeight = 9;
+  const rowHeight = 9;
+  const columns = [
+    { key: "doctor", label: t("doctorPerformance.doctor"), width: 0.30 },
+    { key: "total", label: t("doctorPerformance.totalAppointments"), width: 0.16 },
+    { key: "completed", label: t("doctorPerformance.completed"), width: 0.13 },
+    { key: "cancelled", label: t("doctorPerformance.cancelled"), width: 0.13 },
+    { key: "noShow", label: t("doctorPerformance.noShow"), width: 0.12 },
+    { key: "rate", label: t("doctorPerformance.completionRate"), width: 0.16 },
+  ];
+
+  const drawHeader = () => {
+    doc.setFillColor(239, 243, 247);
+    doc.setDrawColor(229, 231, 236);
+    doc.rect(x, y, width, headerHeight, "FD");
+
+    let columnX = x;
+
+    columns.forEach((column) => {
+      const columnWidth = width * column.width;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(6.5);
+      doc.setTextColor(75, 85, 99);
+      doc.text(
+        escapePdfText(column.label),
+        columnX + (column.key === "doctor" ? 3 : columnWidth / 2),
+        y + 5.8,
+        {
+          align: column.key === "doctor" ? "left" : "center",
+          maxWidth: columnWidth - 4,
+        },
+      );
+      columnX += columnWidth;
+    });
+  };
+
+  const startTablePage = () => {
+    y = addSectionTitle(doc, title, x, y);
+    drawHeader();
+    y += headerHeight;
+  };
+
+  if (y + headerHeight + rowHeight > pageHeight - 24) {
+    addFooter(doc);
+    doc.addPage();
+    y = 20;
+  }
+
+  startTablePage();
+
+  if (!doctors.length) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(156, 163, 175);
+    doc.text(
+      escapePdfText(t("doctorPerformance.noData")),
+      x + width / 2,
+      y + 8,
+      { align: "center" },
+    );
+    return y + 16;
+  }
+
+  doctors.forEach((doctor, index) => {
+    if (y + rowHeight > pageHeight - 24) {
+      addFooter(doc);
+      doc.addPage();
+      y = 20;
+      startTablePage();
+    }
+
+    if (index % 2 === 1) {
+      doc.setFillColor(248, 249, 251);
+      doc.rect(x, y, width, rowHeight, "F");
+    }
+
+    const values = {
+      doctor: String(doctor.name ?? ""),
+      total: String(Number(doctor.totalAppointments) || 0),
+      completed: String(Number(doctor.completed) || 0),
+      cancelled: String(Number(doctor.cancelled) || 0),
+      noShow: String(Number(doctor.noShow) || 0),
+      rate: doctor.completionRate === null || doctor.completionRate === undefined
+        ? t("doctorPerformance.notAvailable")
+        : `${Number(doctor.completionRate).toFixed(1)}%`,
+    };
+
+    let columnX = x;
+
+    columns.forEach((column) => {
+      const columnWidth = width * column.width;
+      doc.setFont("helvetica", column.key === "doctor" ? "normal" : "bold");
+      doc.setFontSize(7);
+      doc.setTextColor(55, 65, 81);
+      doc.text(
+        escapePdfText(values[column.key]),
+        columnX + (column.key === "doctor" ? 3 : columnWidth / 2),
+        y + 5.8,
+        {
+          align: column.key === "doctor" ? "left" : "center",
+          maxWidth: columnWidth - 4,
+        },
+      );
+      columnX += columnWidth;
+    });
+
+    doc.setDrawColor(229, 231, 236);
+    doc.line(x, y + rowHeight, x + width, y + rowHeight);
+    y += rowHeight;
+  });
+
+  return y;
+}
+
+/* ─────────────────────────────────────────────
    Footer
    ───────────────────────────────────────────── */
 
@@ -859,7 +1005,7 @@ export function generateReportPdf(
   doc.text(
     `${formatDate(
       report.period?.startDate,
-    )} — ${formatDate(
+    )} — ${formatExclusiveEndDate(
       report.period?.endDate,
     )}`,
     margin,
@@ -940,11 +1086,11 @@ export function generateReportPdf(
 
   y += 40;
 
-  /* ── Financial + Clinical ─────────────── */
+  /* ── Financial + Doctor Performance ────── */
 
   y = addSectionTitle(
     doc,
-    t("pdf.financialClinicalSummary"),
+    t("pdf.financialDoctorSummary"),
     margin,
     y,
   );
@@ -984,7 +1130,7 @@ export function generateReportPdf(
     doc,
     t("financialSummary.totalBilled"),
     formatCurrency(
-      report.financial?.totalBilled,
+      report.financial?.invoicesCreatedAmount,
     ),
     margin + 6,
     financialY,
@@ -995,7 +1141,7 @@ export function generateReportPdf(
     doc,
     t("financialSummary.paid"),
     formatCurrency(
-      report.financial?.paid,
+      report.financial?.collectedAmount,
     ),
     margin + 6,
     financialY,
@@ -1006,16 +1152,16 @@ export function generateReportPdf(
     doc,
     t("financialSummary.outstanding"),
     formatCurrency(
-      report.financial?.outstanding,
+      report.financial?.outstandingAmount,
     ),
     margin + 6,
     financialY,
     summaryWidth - 12,
   );
 
-  /* Clinical */
+  /* Doctor performance overview */
 
-  const clinicalX =
+  const doctorX =
     margin + summaryWidth + 6;
 
   doc.setFillColor(
@@ -1031,7 +1177,7 @@ export function generateReportPdf(
   );
 
   doc.roundedRect(
-    clinicalX,
+    doctorX,
     y,
     summaryWidth,
     summaryHeight,
@@ -1040,36 +1186,50 @@ export function generateReportPdf(
     "FD",
   );
 
-  let clinicalY = y + 10;
+  const doctorRows = report.doctorPerformance ?? [];
+  const doctorTotals = doctorRows.reduce(
+    (totals, doctor) => ({
+      assigned: totals.assigned + (Number(doctor.totalAppointments) || 0),
+      completed: totals.completed + (Number(doctor.completed) || 0),
+      cancelled: totals.cancelled + (Number(doctor.cancelled) || 0),
+      noShow: totals.noShow + (Number(doctor.noShow) || 0),
+    }),
+    { assigned: 0, completed: 0, cancelled: 0, noShow: 0 },
+  );
+  const finalizedDoctors =
+    doctorTotals.completed +
+    doctorTotals.cancelled +
+    doctorTotals.noShow;
+  const overallCompletionRate = finalizedDoctors
+    ? `${((doctorTotals.completed / finalizedDoctors) * 100).toFixed(1)}%`
+    : t("doctorPerformance.notAvailable");
 
-  clinicalY = addSummaryRow(
+  let doctorY = y + 10;
+
+  doctorY = addSummaryRow(
     doc,
-    t("clinicalActivity.activities.visits"),
-    report.visits?.total ?? 0,
-    clinicalX + 6,
-    clinicalY,
+    t("doctorPerformance.totalDoctors"),
+    doctorRows.length,
+    doctorX + 6,
+    doctorY,
     summaryWidth - 12,
   );
 
-  clinicalY = addSummaryRow(
+  doctorY = addSummaryRow(
     doc,
-    t(
-      "clinicalActivity.activities.prescriptions",
-    ),
-    report.prescriptions ?? 0,
-    clinicalX + 6,
-    clinicalY,
+    t("doctorPerformance.totalAppointments"),
+    doctorTotals.assigned,
+    doctorX + 6,
+    doctorY,
     summaryWidth - 12,
   );
 
   addSummaryRow(
     doc,
-    t(
-      "clinicalActivity.activities.labOrders",
-    ),
-    report.labOrders ?? 0,
-    clinicalX + 6,
-    clinicalY,
+    t("doctorPerformance.completionRate"),
+    overallCompletionRate,
+    doctorX + 6,
+    doctorY,
     summaryWidth - 12,
   );
 
@@ -1135,12 +1295,21 @@ export function generateReportPdf(
     y,
   );
 
-  addAppointmentBreakdown(
+  y = addAppointmentBreakdown(
     doc,
     appointmentRows,
     margin,
     y,
     contentWidth,
+  );
+
+  y = addDoctorPerformanceTable(
+    doc,
+    report.doctorPerformance ?? [],
+    margin,
+    y + 8,
+    contentWidth,
+    pageHeight,
   );
 
   /* ── Footer ───────────────────────────── */

@@ -1,86 +1,79 @@
 {
   "title": "Reports",
-
   "subtitle": "Analytics and financial overview",
-
   "actions": {
     "refresh": "Refresh",
     "exportPdf": "Export PDF"
   },
-
   "periods": {
     "today": "Today",
     "thisWeek": "This Week",
     "thisMonth": "This Month",
     "custom": "Custom"
   },
-
   "filters": {
     "from": "From",
     "to": "To",
     "applyRange": "Apply Range",
     "invalidRange": "The start date must be before or equal to the end date."
   },
-
   "loading": "Loading reports...",
-
   "errors": {
     "title": "Unable to load reports"
   },
-
   "kpis": {
     "revenue": "Revenue",
     "visits": "Visits",
     "appointments": "Appointments",
     "newPatients": "New Patients"
   },
-
   "sections": {
     "revenueOverview": "Revenue Overview",
     "appointmentBreakdown": "Appointment Breakdown",
     "financialSummary": "Financial Summary",
-    "clinicalActivity": "Clinical Activity"
+    "doctorPerformance": "Doctor Performance"
   },
-
   "charts": {
     "revenue": {
-        "noData": "No revenue data for this period.",
-        "ariaLabel": "Revenue overview chart"
+      "noData": "No revenue data for this period.",
+      "ariaLabel": "Revenue overview chart"
     },
     "appointments": {
-        "noData": "No appointments for this period."
+      "noData": "No appointments for this period."
     }
   },
-
   "financialSummary": {
-    "totalBilled": "Total Billed",
-    "paid": "Paid",
-    "outstanding": "Outstanding"
+    "totalBilled": "Invoices Issued",
+    "paid": "Collected",
+    "outstanding": "Outstanding Balance",
+    "invoiceCount": "invoices"
   },
-
-  "clinicalActivity": {
-    "total": "Total Activity",
-    "activities": {
-        "visits": "Visits",
-        "prescriptions": "Prescriptions",
-        "labOrders": "Lab Requests"
-    }
+  "doctorPerformance": {
+    "doctor": "Doctor",
+    "doctors": "Doctors",
+    "totalDoctors": "Doctors with appointments",
+    "totalAppointments": "Assigned appointments",
+    "overallCompleted": "Completed appointments",
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "noShow": "No Show",
+    "completionRate": "Completion rate",
+    "noData": "No doctor appointments were recorded for this period.",
+    "notAvailable": "N/A"
   },
-
-    "changes": {
-        "new": "New"
-    },
-
-    "pdf": {
-        "reportsAnalytics": "Reports & Analytics",
-        "reportPeriod": "Report Period",
-        "keyPerformanceIndicators": "Key Performance Indicators",
-        "financialClinicalSummary": "Financial & Clinical Summary",
-        "generatedOn": "Generated on {{date}}",
-        "unknown": "Unknown",
-        "errors": {
-        "reportDataRequired": "Report data is required"
-        }
+  "changes": {
+    "new": "New"
+  },
+  "pdf": {
+    "reportsAnalytics": "Reports & Analytics",
+    "reportPeriod": "Report Period",
+    "keyPerformanceIndicators": "Key Performance Indicators",
+    "financialDoctorSummary": "Financial & Doctor Performance Summary",
+    "generatedOn": "Generated on {{date}}",
+    "unknown": "Unknown",
+    "errors": {
+      "reportDataRequired": "Report data is required"
     }
-
+  }
 }

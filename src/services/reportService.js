@@ -69,8 +69,9 @@ export async function getReports(period) {
     },
   });
 
-  const clinical = data.clinical_activity ?? {};
+  const visits = data.visits ?? {};
   const appointmentCurrent = data.appointments?.current ?? {};
+  const financialSummary = data.financial_summary ?? {};
 
   return {
     period: {
@@ -121,21 +122,30 @@ export async function getReports(period) {
     },
 
     visits: {
-      total: Number(clinical.visits?.current ?? 0),
+      total: Number(visits.current ?? 0),
 
       change: normalizeChange(
-        clinical.visits?.change_percentage,
-        clinical.visits?.change_status,
+        visits.change_percentage,
+        visits.change_status,
       ),
     },
 
-    prescriptions: Number(
-      clinical.prescriptions_created ?? 0,
-    ),
-
-    labOrders: Number(
-      clinical.lab_orders_created ?? 0,
-    ),
+    doctorPerformance: (
+      data.doctor_performance ?? []
+    ).map((doctor) => ({
+      id: Number(doctor.doctor_id),
+      name: doctor.doctor_name ?? "",
+      totalAppointments: Number(doctor.total_appointments ?? 0),
+      scheduled: Number(doctor.scheduled ?? 0),
+      completed: Number(doctor.completed ?? 0),
+      cancelled: Number(doctor.cancelled ?? 0),
+      noShow: Number(doctor.no_show ?? 0),
+      completionRate:
+        doctor.completion_rate === null ||
+        doctor.completion_rate === undefined
+          ? null
+          : Number(doctor.completion_rate),
+    })),
 
     revenue: {
       total: Number(data.revenue?.current_amount ?? 0),
@@ -147,16 +157,23 @@ export async function getReports(period) {
     },
 
     financial: {
-      totalBilled: Number(
-        data.financial_summary?.total_amount ?? 0,
+      invoicesCreatedCount: Number(
+        financialSummary.invoices_created_count ?? 0,
       ),
-
-      paid: Number(
-        data.financial_summary?.paid_amount ?? 0,
+      invoicesCreatedAmount: Number(
+        financialSummary.invoices_created_amount ?? 0,
       ),
-
-      outstanding: Number(
-        data.financial_summary?.unpaid_amount ?? 0,
+      collectedCount: Number(
+        financialSummary.collected_count ?? 0,
+      ),
+      collectedAmount: Number(
+        financialSummary.collected_amount ?? 0,
+      ),
+      outstandingCount: Number(
+        financialSummary.outstanding_count ?? 0,
+      ),
+      outstandingAmount: Number(
+        financialSummary.outstanding_amount ?? 0,
       ),
     },
 

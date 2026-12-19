@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import styles from "./FinancialSummary.module.css";
@@ -11,126 +10,62 @@ function formatCurrency(value, language) {
   return `${Number(value ?? 0).toLocaleString(locale)} D.A`;
 }
 
+function formatCount(value, language) {
+  const locale = language?.startsWith("fr")
+    ? "fr-DZ"
+    : "en-DZ";
+
+  return Number(value ?? 0).toLocaleString(locale);
+}
+
 export default function FinancialSummary({ data = {} }) {
   const { t, i18n } = useTranslation("reports");
-
   const language = i18n.resolvedLanguage || "en";
 
-  const summary = useMemo(() => {
-    const totalBilled = Number(data.totalBilled) || 0;
-    const paid = Number(data.paid) || 0;
-    const outstanding = Number(data.outstanding) || 0;
-
-    const paidPercentage =
-      totalBilled > 0
-        ? Math.round((paid / totalBilled) * 100)
-        : 0;
-
-    const outstandingPercentage =
-      totalBilled > 0
-        ? Math.round(
-            (outstanding / totalBilled) * 100,
-          )
-        : 0;
-
-    return {
-      totalBilled,
-      paid,
-      outstanding,
-      paidPercentage,
-      outstandingPercentage,
-    };
-  }, [data]);
+  const metrics = [
+    {
+      key: "issued",
+      label: t("financialSummary.totalBilled"),
+      amount: data.invoicesCreatedAmount,
+      count: data.invoicesCreatedCount,
+    },
+    {
+      key: "collected",
+      label: t("financialSummary.paid"),
+      amount: data.collectedAmount,
+      count: data.collectedCount,
+    },
+    {
+      key: "outstanding",
+      label: t("financialSummary.outstanding"),
+      amount: data.outstandingAmount,
+      count: data.outstandingCount,
+    },
+  ];
 
   return (
     <div className={styles.container}>
-      <div className={styles.total}>
-        <span className={styles.totalLabel}>
-          {t("financialSummary.totalBilled")}
-        </span>
-
-        <strong className={styles.totalValue}>
-          {formatCurrency(
-            summary.totalBilled,
-            language,
-          )}
-        </strong>
-      </div>
-
-      <div className={styles.progress}>
-        <span
-          className={styles.progressPaid}
-          style={{
-            width: `${Math.min(
-              summary.paidPercentage,
-              100,
-            )}%`,
-          }}
-        />
-        <span
-          className={styles.progressOutstanding}
-          style={{
-            width: `${Math.min(
-              summary.outstandingPercentage,
-              100,
-            )}%`,
-          }}
-        />
-      </div>
-
-      <div className={styles.breakdown}>
-        <div className={styles.item}>
-          <div className={styles.itemLabel}>
-            <span
-              className={`${styles.dot} ${styles.paid}`}
-              aria-hidden="true"
-            />
-
-            <span>
-              {t("financialSummary.paid")}
+      {metrics.map((metric) => (
+        <div
+          className={styles.item}
+          key={metric.key}
+        >
+          <div className={styles.itemHeader}>
+            <span className={styles.label}>
+              {metric.label}
             </span>
-          </div>
 
-          <div className={styles.itemValue}>
-            <strong>
-              {formatCurrency(
-                summary.paid,
-                language,
-              )}
+            <strong className={styles.amount}>
+              {formatCurrency(metric.amount, language)}
             </strong>
-
-            <span>
-              {summary.paidPercentage}%
-            </span>
           </div>
+
+          <span className={styles.count}>
+            {formatCount(metric.count, language)}{" "}
+            {t("financialSummary.invoiceCount")}
+          </span>
         </div>
-
-        <div className={styles.item}>
-          <div className={styles.itemLabel}>
-            <span
-              className={`${styles.dot} ${styles.outstanding}`}
-              aria-hidden="true"
-            />
-
-            <span>
-              {t("financialSummary.outstanding")}
-            </span>
-          </div>
-
-          <div className={styles.itemValue}>
-            <strong>
-              {formatCurrency(
-                summary.outstanding,
-                language,
-              )}
-            </strong>
-
-            <span>
-              {summary.outstandingPercentage}%
-            </span>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
