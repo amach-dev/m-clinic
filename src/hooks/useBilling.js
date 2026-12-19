@@ -43,13 +43,15 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [refreshError, setRefreshError] = useState(null);
 
   const fetchData = useCallback(async ({ silent = false } = {}) => {
     if (!silent) {
       setLoading(true);
+      setError(null);
+    } else {
+      setRefreshError(null);
     }
-
-    setError(null);
 
     try {
       const filters = {
@@ -67,10 +69,15 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
       setBills(dashboard.bills ?? []);
       setTotal(Number(dashboard.total ?? 0));
       setTotalPages(Number(dashboard.totalPages ?? 0));
+      setError(null);
+      setRefreshError(null);
     } catch (err) {
-      setError(
-        err?.message || "Failed to load billing data.",
-      );
+      const message = err?.message || "Failed to load billing data.";
+      if (silent) {
+        setRefreshError(message);
+      } else {
+        setError(message);
+      }
     } finally {
       if (!silent) {
         setLoading(false);
@@ -149,7 +156,7 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
       try {
         await billingService.processPayment(billId);
 
-        await fetchData();
+        await fetchData({ silent: true });
       } catch (err) {
         setError(
           err?.message || "Failed to process payment.",
@@ -173,7 +180,7 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
           amount,
         );
 
-        await fetchData();
+        await fetchData({ silent: true });
       } catch (err) {
         setError(
           err?.message || "Failed to update billing amount.",
@@ -213,6 +220,7 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
     loading,
     actionLoading,
     error,
+    refreshError,
 
     // Actions
     handleMarkPaid,

@@ -21,6 +21,7 @@ import Select from "../components/ui/Select";
 import ConfirmDialog from "../components/ui/ConfirmDialog";
 import Modal from "../components/ui/Modal";
 import Can from "../components/auth/Can";
+import { useAuth } from "../context/AuthContext";
 import { PERMISSIONS } from "../constants/permissions";
 
 function formatCurrency(value, language) {
@@ -46,6 +47,12 @@ function StatusBadge({ status, t }) {
 export default function BillingPage() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation("billing");
+  const { can } = useAuth();
+
+  const canViewPatient = can(PERMISSIONS.PATIENTS.VIEW);
+  const canViewAppointment = can(PERMISSIONS.APPOINTMENTS.VIEW);
+  const canEditBilling = can(PERMISSIONS.BILLING.EDIT);
+  const canPayBilling = can(PERMISSIONS.BILLING.PAY);
 
   const {
     bills,
@@ -55,6 +62,7 @@ export default function BillingPage() {
     loading,
     actionLoading,
     error,
+    refreshError,
 
     changeFilter,
     setPage,
@@ -65,6 +73,10 @@ export default function BillingPage() {
     handleMarkPaid,
     handleUpdateAmount,
   } = useBilling("all");
+
+  const showActionsColumn =
+    (canEditBilling || canPayBilling) &&
+    bills.some((bill) => bill.status === "Unpaid");
 
   const [searchInput, setSearchInput] = useState("");
   const [statusSelect, setStatusSelect] = useState("All");
@@ -160,9 +172,9 @@ export default function BillingPage() {
   const columns = [
     {
       key: "date",
-      label: t("table.columns.date"),
+      label: t("table.columns.visitCreatedAt"),
       sortable: true,
-      width: "120px",
+      width: "160px",
       render: (value) => (
         <span className="text-secondary text-sm">
           {formatDateTime(value)}
@@ -174,42 +186,20 @@ export default function BillingPage() {
       key: "patient",
       label: t("table.columns.patient"),
       render: (_, row) => (
-        <button
-          type="button"
-          className={styles.patientButton}
-          onClick={(event) => {
-            event.stopPropagation();
-            navigate(`/patients/${row.patient.id}`);
-          }}
-        >
-          <span className={styles.patientName}>
-            {row.patient.name}
-          </span>
-        </button>
+        <span className={styles.patientName}>
+          {row.patient.name}
+        </span>
       ),
     },
 
     {
-      key: "appointment",
-      label: t("table.columns.reason"),
-      render: (_, row) => {
-        const diagnosis =
-          row.appointment.reason ||
-          t("reason.default");
-
-        const shortDiagnosis =
-          diagnosis.length > 32
-            ? `${diagnosis.slice(0, 32).trimEnd()}...`
-            : diagnosis;
-
-        return (
-          <div className={styles.serviceCell}>
-            <div className={styles.serviceName}>
-              {shortDiagnosis}
-            </div>
-          </div>
-        );
-      },
+      key: "doctorName",
+      label: t("table.columns.doctor"),
+      render: (value) => (
+        <span className={styles.serviceName}>
+          {value || "—"}
+        </span>
+      ),
     },
 
     {
@@ -239,51 +229,50 @@ export default function BillingPage() {
       ),
     },
 
-    {
-      key: "actions",
-      label: t("table.columns.actions"),
-      align: "right",
-      width: "250px",
-      render: (_, row) => (
-        <div className={styles.actions}>
+    ...(showActionsColumn
+      ? [
+          {
+            key: "actions",
+            label: t("table.columns.actions"),
+            align: "right",
+            width: "250px",
+            render: (_, row) =>
+              row.status === "Unpaid" ? (
+                <div className={styles.actions}>
+                  <Can permission={PERMISSIONS.BILLING.EDIT}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        openEditAmount(row);
+                      }}
+                    >
+                      {t("actions.edit")}
+                    </Button>
+                  </Can>
 
-
-          {row.status === "Unpaid" && (
-            <>
-              <Can permission={PERMISSIONS.BILLING.EDIT}>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openEditAmount(row);
-                  }}
-                >
-                  {t("actions.edit")}
-                </Button>
-              </Can>
-
-              <Can permission={PERMISSIONS.BILLING.PAY}>
-                <Button
-                  size="sm"
-                  variant="primary"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openPaymentConfirmation(row);
-                  }}
-                  loading={
-                    actionLoading &&
-                    confirmTarget?.id === row.id
-                  }
-                >
-                  {t("actions.markPaid")}
-                </Button>
-              </Can>
-            </>
-          )}
-        </div>
-      ),
-    },
+                  <Can permission={PERMISSIONS.BILLING.PAY}>
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        openPaymentConfirmation(row);
+                      }}
+                      loading={
+                        actionLoading &&
+                        confirmTarget?.id === row.id
+                      }
+                    >
+                      {t("actions.markPaid")}
+                    </Button>
+                  </Can>
+                </div>
+              ) : null,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -307,6 +296,16 @@ export default function BillingPage() {
           className="mb-4"
         >
           {error}
+        </Alert>
+      )}
+
+      {refreshError && (
+        <Alert
+          variant="warning"
+          title={t("errors.refreshTitle")}
+          className="mb-4"
+        >
+          {refreshError}
         </Alert>
       )}
 
@@ -551,36 +550,16 @@ export default function BillingPage() {
               />
 
               <DetailItem
-                label={t("details.billingDate")}
+                label={t("details.visitCreatedAt")}
                 value={formatDateTimeForClinic(
-                  detailsBill.date,
+                  detailsBill.visitCreatedAt,
                 )}
               />
 
               <DetailItem
-                label={t("details.appointment")}
-                value={`#APT-${String(
-                  detailsBill.appointment.id,
-                ).padStart(4, "0")}`}
+                label={t("details.doctor")}
+                value={detailsBill.doctorName || "—"}
               />
-
-              <DetailItem
-                label={t("details.appointmentDate")}
-                value={
-                  detailsBill.appointment.date
-                }
-              />
-            </div>
-
-            <div>
-              <div className={styles.detailsLabel}>
-                {t("details.reason")}
-              </div>
-
-              <div className={styles.detailsValue}>
-                {detailsBill.appointment.reason ||
-                  t("reason.default")}
-              </div>
             </div>
 
             {detailsBill.paidAt && (
@@ -598,27 +577,27 @@ export default function BillingPage() {
             )}
 
             <div className={styles.detailsActions}>
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  navigate(
-                    `/patients/${detailsBill.patient.id}`,
-                  )
-                }
-              >
-                {t("details.viewPatient")}
-              </Button>
+              {canViewPatient && (
+                <Button
+                  variant="secondary"
+                  onClick={() =>
+                    navigate(`/patients/${detailsBill.patient.id}`)
+                  }
+                >
+                  {t("details.viewPatient")}
+                </Button>
+              )}
 
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  navigate(
-                    `/appointments/${detailsBill.appointment.id}`,
-                  )
-                }
-              >
-                {t("details.viewAppointment")}
-              </Button>
+              {canViewAppointment && (
+                <Button
+                  variant="secondary"
+                  onClick={() =>
+                    navigate(`/appointments/${detailsBill.appointment.id}`)
+                  }
+                >
+                  {t("details.viewAppointment")}
+                </Button>
+              )}
 
               {detailsBill.status === "Unpaid" && (
                 <Can permission={PERMISSIONS.BILLING.PAY}>

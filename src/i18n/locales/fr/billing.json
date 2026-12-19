@@ -4,7 +4,8 @@
   "subtitle": "Gérez les factures, les montants et le statut des paiements.",
 
   "errors": {
-    "title": "Erreur de facturation"
+    "title": "Erreur de facturation",
+    "refreshTitle": "Avertissement d’actualisation"
   },
 
   "status": {
@@ -30,9 +31,9 @@
 
   "table": {
     "columns": {
-      "date": "Date",
+      "visitCreatedAt": "Création de la visite",
       "patient": "Patient",
-      "reason": "Motif",
+      "doctor": "Médecin",
       "amount": "Montant",
       "status": "Statut",
       "actions": "Actions"
@@ -62,10 +63,8 @@
     "title": "Détails de la facture",
     "patient": "Patient",
     "amount": "Montant",
-    "billingDate": "Date de facturation",
-    "appointment": "Rendez-vous",
-    "appointmentDate": "Date du rendez-vous",
-    "reason": "Motif",
+    "visitCreatedAt": "Création de la visite",
+    "doctor": "Médecin",
     "paidAt": "Payé le",
     "viewPatient": "Voir le patient",
     "viewAppointment": "Voir le rendez-vous"

@@ -47,15 +47,15 @@ function formatBill(bill) {
       String(bill.status).toLowerCase() === "paid"
         ? "Paid"
         : "Unpaid",
-    date: bill.created_at,
+    date: bill.visit_created_at,
+    visitCreatedAt: bill.visit_created_at,
+    doctorName: bill.doctor_name ?? null,
     paidAt: bill.paid_at
       ? bill.paid_at
       : null,
 
     appointment: {
       id: bill.appointment_id,
-      reason: bill.reason,
-      date: bill.appointment_date,
     },
 
     patient: {

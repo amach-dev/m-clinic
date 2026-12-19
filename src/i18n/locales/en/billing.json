@@ -4,7 +4,8 @@
   "subtitle": "Manage billing records, amounts, and payment status.",
 
   "errors": {
-    "title": "Billing Error"
+    "title": "Billing Error",
+    "refreshTitle": "Refresh warning"
   },
 
   "status": {
@@ -30,9 +31,9 @@
 
   "table": {
     "columns": {
-      "date": "Date",
+      "visitCreatedAt": "Visit Created",
       "patient": "Patient",
-      "reason": "Reason",
+      "doctor": "Doctor",
       "amount": "Amount",
       "status": "Status",
       "actions": "Actions"
@@ -62,10 +63,8 @@
     "title": "Billing Details",
     "patient": "Patient",
     "amount": "Amount",
-    "billingDate": "Billing Date",
-    "appointment": "Appointment",
-    "appointmentDate": "Appointment Date",
-    "reason": "Reason",
+    "visitCreatedAt": "Visit Created",
+    "doctor": "Doctor",
     "paidAt": "Paid At",
     "viewPatient": "View Patient",
     "viewAppointment": "View Appointment"

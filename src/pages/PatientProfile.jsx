@@ -203,11 +203,6 @@ export default function PatientProfilePage() {
             },
 
             {
-              key: "reason",
-              label: t("tabs.history.columns.reason"),
-            },
-
-            {
               key: "diagnosis",
               label: t("tabs.history.columns.diagnosis"),
 
@@ -255,11 +250,6 @@ export default function PatientProfilePage() {
               key: "doctorName",
               label: t("tabs.billing.columns.doctor"),
               render: (val) => val || "—",
-            },
-
-            {
-              key: "reason",
-              label: t("tabs.billing.columns.reason"),
             },
 
             {
