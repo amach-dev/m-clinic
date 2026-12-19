@@ -17,7 +17,8 @@
   "errors": {
     "database": "Database Error",
     "loadPatient": "Could not load patient",
-    "patientNotFound": "Patient not found."
+    "patientNotFound": "Patient not found.",
+    "noticeTitle": "Profile update notice"
   },
 
   "search": {
@@ -143,6 +144,7 @@
 
       "columns": {
         "date": "Date",
+        "doctor": "Doctor",
         "reason": "Reason",
         "diagnosis": "Diagnosis"
       },
@@ -156,9 +158,11 @@
 
       "columns": {
         "date": "Date",
+        "doctor": "Doctor",
         "reason": "Reason",
         "amount": "Amount",
-        "status": "Status"
+        "status": "Status",
+        "paidAt": "Paid At"
       },
 
       "actions": {

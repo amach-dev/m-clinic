@@ -17,7 +17,8 @@
   "errors": {
     "database": "Erreur de base de données",
     "loadPatient": "Impossible de charger le patient",
-    "patientNotFound": "Patient introuvable."
+    "patientNotFound": "Patient introuvable.",
+    "noticeTitle": "Information sur la mise à jour du profil"
   },
 
   "search": {
@@ -147,6 +148,7 @@
 
       "columns": {
         "date": "Date",
+        "doctor": "Médecin",
         "reason": "Motif",
         "diagnosis": "Diagnostic"
       },
@@ -160,9 +162,11 @@
 
       "columns": {
         "date": "Date",
+        "doctor": "Médecin",
         "reason": "Motif",
         "amount": "Montant",
-        "status": "Statut"
+        "status": "Statut",
+        "paidAt": "Payé le"
       },
 
       "actions": {

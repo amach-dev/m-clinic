@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 import usePatientProfile from "../hooks/usePatientProfile";
 import ConfirmDialog from "../components/ui/ConfirmDialog";
@@ -19,6 +20,10 @@ import styles from "./PatientProfile.module.css";
 export default function PatientProfilePage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { can } = useAuth();
+
+  const canViewAppointments = can(PERMISSIONS.APPOINTMENTS.VIEW);
+  const canViewBilling = can(PERMISSIONS.BILLING.VIEW);
 
   const { t, i18n } = useTranslation("patients");
 
@@ -35,6 +40,7 @@ export default function PatientProfilePage() {
     billing,
     loading,
     error,
+    refreshError,
     moreRef,
     showMoreMenu,
     setShowMoreMenu,
@@ -107,6 +113,26 @@ export default function PatientProfilePage() {
     }).format(date);
   }
 
+  function formatDateTime(value) {
+    if (!value) {
+      return "";
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return value;
+    }
+
+    return new Intl.DateTimeFormat(i18n.language, {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date);
+  }
+
   // --- Loading State ---
   if (loading) {
     return (
@@ -171,6 +197,12 @@ export default function PatientProfilePage() {
             },
 
             {
+              key: "doctorName",
+              label: t("tabs.history.columns.doctor"),
+              render: (val) => val || "—",
+            },
+
+            {
               key: "reason",
               label: t("tabs.history.columns.reason"),
             },
@@ -189,7 +221,11 @@ export default function PatientProfilePage() {
                 ),
             },
           ]}
-          onRowClick={(row) => navigate(`/appointments/${row.appointmentId}`)}
+          onRowClick={
+            canViewAppointments
+              ? (row) => navigate(`/appointments/${row.appointmentId}`)
+              : undefined
+          }
           data={visits}
           emptyMessage={t("tabs.history.empty")}
         />
@@ -201,7 +237,7 @@ export default function PatientProfilePage() {
 
       label: t("tabs.billing.title"),
 
-      count: billing.filter((b) => b.status === "Unpaid").length,
+      count: billing.length,
 
       content: (
         <Table
@@ -213,6 +249,12 @@ export default function PatientProfilePage() {
               render: (val) => (
                 <span className="font-mono text-xs">{formatDate(val)}</span>
               ),
+            },
+
+            {
+              key: "doctorName",
+              label: t("tabs.billing.columns.doctor"),
+              render: (val) => val || "—",
             },
 
             {
@@ -229,6 +271,19 @@ export default function PatientProfilePage() {
               render: (val) => (
                 <span className="font-semibold tabular-nums">{val} D.A</span>
               ),
+            },
+
+            {
+              key: "paidAt",
+              label: t("tabs.billing.columns.paidAt"),
+              render: (val) =>
+                val ? (
+                  <span className="font-mono text-xs">
+                    {formatDateTime(val)}
+                  </span>
+                ) : (
+                  <span className="text-muted text-sm">—</span>
+                ),
             },
 
             {
@@ -260,6 +315,13 @@ export default function PatientProfilePage() {
       ),
     },
   ];
+
+  const visibleTabs = canViewBilling
+    ? tabs
+    : tabs.filter((tab) => tab.id !== "billing");
+
+  const visibleStatsCount =
+    1 + (canViewAppointments ? 2 : 0) + (canViewBilling ? 1 : 0);
 
   return (
     <div className={styles.container}>
@@ -369,13 +431,31 @@ export default function PatientProfilePage() {
         </div>
       </header>
 
+      {refreshError && (
+        <div className="mb-4">
+          <Alert
+            variant="warning"
+            title={t("errors.noticeTitle")}
+          >
+            {refreshError}
+          </Alert>
+        </div>
+      )}
+
       {/* Stats Grid */}
-      <div className={styles.statsGrid}>
-        <Card.Stat
-          label={t("stats.totalAppointments")}
-          value={stats?.totalAppointments ?? 0}
-          icon={<CalendarIcon />}
-        />
+      <div
+        className={styles.statsGrid}
+        style={{
+          gridTemplateColumns: `repeat(${visibleStatsCount}, minmax(0, 1fr))`,
+        }}
+      >
+        {canViewAppointments && (
+          <Card.Stat
+            label={t("stats.totalAppointments")}
+            value={stats?.totalAppointments ?? 0}
+            icon={<CalendarIcon />}
+          />
+        )}
 
         <Card.Stat
           label={t("stats.totalVisits")}
@@ -383,33 +463,37 @@ export default function PatientProfilePage() {
           icon={<StethoscopeIcon />}
         />
 
-        <Card.Stat
-          label={t("stats.outstandingBalance")}
-          value={`${Number(stats?.outstandingBalance ?? 0)} D.A`}
-          changeDirection={
-            Number(stats?.outstandingBalance ?? 0) > 0 ? "down" : undefined
-          }
-          changeValue={
-            Number(stats?.outstandingBalance ?? 0) > 0
-              ? t("billing.status.unpaid")
-              : undefined
-          }
-          icon={<BillIcon />}
-        />
+        {canViewBilling && (
+          <Card.Stat
+            label={t("stats.outstandingBalance")}
+            value={`${Number(stats?.outstandingBalance ?? 0)} D.A`}
+            changeDirection={
+              Number(stats?.outstandingBalance ?? 0) > 0 ? "down" : undefined
+            }
+            changeValue={
+              Number(stats?.outstandingBalance ?? 0) > 0
+                ? t("billing.status.unpaid")
+                : undefined
+            }
+            icon={<BillIcon />}
+          />
+        )}
 
-        <Card.Stat
-          label={t("stats.upcomingAppointment")}
-          value={
-            stats?.upcomingAppointment?.appointmentTime ??
-            t("stats.noUpcomingAppointment")
-          }
-          icon={<ClockIcon />}
-        />
+        {canViewAppointments && (
+          <Card.Stat
+            label={t("stats.upcomingAppointment")}
+            value={
+              stats?.upcomingAppointment?.appointmentTime ??
+              t("stats.noUpcomingAppointment")
+            }
+            icon={<ClockIcon />}
+          />
+        )}
       </div>
 
       {/* Tabs */}
       <Card className={styles.tabsCard}>
-        <Tabs tabs={tabs} defaultTab="history" />
+        <Tabs tabs={visibleTabs} defaultTab="history" />
       </Card>
 
       {/* Delete Confirmation */}

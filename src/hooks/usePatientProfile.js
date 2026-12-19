@@ -20,6 +20,8 @@ export default function usePatientProfile(patientId) {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [refreshError, setRefreshError] = useState(null);
+  const hasLoadedProfileRef = useRef(false);
 
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const moreRef = useRef(null);
@@ -66,15 +68,18 @@ export default function usePatientProfile(patientId) {
       setStats(null);
       setVisits([]);
       setBilling([]);
+      setError(null);
+      setRefreshError(null);
+      hasLoadedProfileRef.current = false;
       setLoading(false);
       return;
     }
 
     if (showLoading) {
       setLoading(true);
+      setError(null);
+      setRefreshError(null);
     }
-
-    setError(null);
 
     try {
       const result =
@@ -84,9 +89,19 @@ export default function usePatientProfile(patientId) {
       setStats(result.stats);
       setVisits(result.visits);
       setBilling(result.billing);
+      hasLoadedProfileRef.current = true;
+      setError(null);
+      setRefreshError(null);
     } catch (err) {
       console.error("Profile fetch error:", err);
-      setError(err.message || "Failed to load patient profile.");
+      const message =
+        err.message || "Failed to refresh patient profile.";
+
+      if (showLoading || !hasLoadedProfileRef.current) {
+        setError(message);
+      } else {
+        setRefreshError(message);
+      }
     } finally {
       if (showLoading) {
         setLoading(false);
@@ -95,6 +110,7 @@ export default function usePatientProfile(patientId) {
   }, [patientId]);
 
   useEffect(() => {
+    hasLoadedProfileRef.current = false;
     loadProfile();
   }, [loadProfile]);
 
@@ -111,6 +127,7 @@ export default function usePatientProfile(patientId) {
           REALTIME_EVENTS.BILLINGS_UPDATED,
           REALTIME_EVENTS.BILLINGS_PAY,
           REALTIME_EVENTS.VISITS_CREATED,
+          REALTIME_EVENTS.VISITS_UPDATED,
         ].includes(
           event.detail?.type,
         )
@@ -142,7 +159,7 @@ const handleDelete = async () => {
   } catch (err) {
     console.error("Delete Patient failed:", err);
 
-    setError(
+    setRefreshError(
       err.message || "Failed to delete patient."
     );
 
@@ -184,30 +201,37 @@ async function updatePatient(data) {
 
   const markBillAsPaid = useCallback(async (billId) => {
     try {
-      await billingService.processPayment(billId);
+      const paidBill = await billingService.processPayment(billId);
 
-      // Optimistic billing update
+      // Keep the paid state visible even if the follow-up refresh fails.
       setBilling((prevBills) =>
         prevBills.map((bill) =>
           bill.id === billId
-            ? { ...bill, status: "Paid" }
+            ? {
+                ...bill,
+                status: "Paid",
+                paidAt: paidBill.paid_at ?? bill.paidAt,
+              }
             : bill
         )
       );
 
-      // Refresh stats because outstanding balance changed
       const result =
         await patientService.fetchProfileData(patientId);
 
+      setPatient(result.patient);
       setStats(result.stats);
+      setVisits(result.visits);
+      setBilling(result.billing);
+      setRefreshError(null);
     } catch (err) {
       console.error(
-        "Failed to mark bill as paid:",
+        "Failed to mark bill as paid or refresh patient profile:",
         err
       );
 
-      setError(
-        err.message || "Failed to process payment."
+      setRefreshError(
+        err.message || "Failed to refresh patient profile."
       );
     }
   }, [patientId]);
@@ -220,6 +244,7 @@ return {
 
   loading,
   error,
+  refreshError,
 
   markBillAsPaid,
 

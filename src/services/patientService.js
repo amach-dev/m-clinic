@@ -206,22 +206,22 @@
       },
 
       stats: {
-        totalAppointments: Number(s.appointments_count ?? 0),
+        totalAppointments:
+          s.appointments_count == null
+            ? null
+            : Number(s.appointments_count),
         totalVisits: Number(s.visits_count ?? 0),
-        lastVisitDate: s.last_visit_at,
 
         upcomingAppointment: next
           ? {
-              id: next.id,
-              appointmentDate: next.appointment_date,
               appointmentTime: formatTimeString(
                 next.appointment_time
               ),
-              status: next.status,
             }
           : null,
 
-        outstandingBalance: Number(s.balance ?? 0),
+        outstandingBalance:
+          s.balance == null ? null : Number(s.balance),
       },
 
       visits: (data.visits ?? []).map((v) => ({
@@ -229,8 +229,8 @@
         appointmentId: v.appointment_id,
         appointmentDate: v.appointment_date,
         reason: v.reason,
+        doctorName: v.doctor_name,
         diagnosis: v.diagnosis,
-        visitNotes: v.notes,
         createdAt: v.created_at,
       })),
 
@@ -239,6 +239,7 @@
         visitId: b.visit_id,
         appointmentDate: b.appointment_date,
         reason: b.reason,
+        doctorName: b.doctor_name,
         amount: Number(b.amount ?? 0),
         status:
           String(b.status).toLowerCase() === "paid"
