@@ -1,11 +1,6 @@
 import jsPDF from "jspdf";
 import i18n from "../../../i18n/i18n";
 
-import {
-  AppointmentStatus,
-  APPOINTMENT_STATUS_KEYS,
-} from "../../../constants/appointment-status";
-
 /* ─────────────────────────────────────────────
    Translation
    ───────────────────────────────────────────── */
@@ -14,13 +9,6 @@ function getTranslation() {
   return i18n.getFixedT(
     i18n.resolvedLanguage,
     "reports",
-  );
-}
-
-function getAppointmentsTranslation() {
-  return i18n.getFixedT(
-    i18n.resolvedLanguage,
-    "appointments",
   );
 }
 
@@ -94,51 +82,6 @@ function formatChange(change, t) {
   }
 
   return `${percentage > 0 ? "+" : ""}${percentage}%`;
-}
-
-function normalizeAppointmentStatus(status) {
-  return (
-    Object.values(AppointmentStatus).find(
-      (value) =>
-        value.toLowerCase() ===
-        String(status ?? "")
-          .trim()
-          .toLowerCase(),
-    ) || null
-  );
-}
-
-function formatStatusLabel(status) {
-  const tAppointments =
-    getAppointmentsTranslation();
-
-  const normalizedStatus =
-    normalizeAppointmentStatus(status);
-
-  if (normalizedStatus) {
-    const key =
-      APPOINTMENT_STATUS_KEYS[
-        normalizedStatus
-      ];
-
-    if (key) {
-      return tAppointments(key);
-    }
-  }
-
-  const fallback =
-    status
-      ?.toLowerCase()
-      .replace(/_/g, " ")
-      .replace(/\b\w/g, (char) =>
-        char.toUpperCase(),
-      ) || null;
-
-  if (fallback) {
-    return fallback;
-  }
-
-  return getTranslation()("pdf.unknown");
 }
 
 function addSectionTitle(doc, title, x, y) {
@@ -501,187 +444,89 @@ function addRevenueChart(
 }
 
 /* ─────────────────────────────────────────────
-   Appointment Breakdown
+   Patient Analysis Table
    ───────────────────────────────────────────── */
 
-function addAppointmentBreakdown(
+function addPatientAnalysisTable(
   doc,
-  statuses,
+  analysis,
   x,
   y,
   width,
+  pageHeight,
 ) {
   const t = getTranslation();
+  const total = Number(analysis?.total) || 0;
+  const rows = [
+    {
+      label: t("patientAnalysis.male"),
+      count: Number(analysis?.maleCount) || 0,
+    },
+    {
+      label: t("patientAnalysis.female"),
+      count: Number(analysis?.femaleCount) || 0,
+    },
+    ...(analysis?.ageGroups ?? []).map((item) => ({
+      label: t(`patientAnalysis.ageGroups.${item.ageGroup}`),
+      count: Number(item.count) || 0,
+    })),
+  ];
+  const headerHeight = 9;
+  const rowHeight = 8;
+  const tableHeight = total > 0
+    ? headerHeight + rows.length * rowHeight + 4
+    : 24;
 
-  const rowHeight = 10;
-  const headerHeight = 8;
-  const rows = statuses ?? [];
+  if (y + 8 + tableHeight > pageHeight - 25) {
+    addFooter(doc);
+    doc.addPage();
+    y = 20;
+  }
 
-  const height =
-    Math.max(rows.length, 1) *
-      rowHeight +
-    headerHeight +
-    8;
+  y = addSectionTitle(doc, t("sections.patientAnalysis"), x, y);
 
   doc.setFillColor(248, 249, 251);
   doc.setDrawColor(229, 231, 236);
+  doc.roundedRect(x, y, width, tableHeight, 3, 3, "FD");
 
-  doc.roundedRect(
-    x,
-    y,
-    width,
-    height,
-    3,
-    3,
-    "FD",
-  );
-
-  if (!rows.length) {
-    doc.setFont(
-      "helvetica",
-      "normal",
-    );
-
+  if (!total) {
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
-    doc.setTextColor(
-      156,
-      163,
-      175,
-    );
-
+    doc.setTextColor(156, 163, 175);
     doc.text(
-      escapePdfText(
-        t("charts.appointments.noData"),
-      ),
+      escapePdfText(t("patientAnalysis.noData")),
       x + width / 2,
-      y + height / 2,
-      {
-        align: "center",
-      },
+      y + tableHeight / 2,
+      { align: "center" },
     );
-
-    return y + height;
+    return y + tableHeight;
   }
 
-  const total = rows.reduce(
-    (sum, item) =>
-      sum +
-      (Number(item.count) || 0),
-    0,
-  );
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(7);
+  doc.setTextColor(75, 85, 99);
+  doc.text(escapePdfText(t("patientAnalysis.category")), x + 6, y + 6);
+  doc.text(escapePdfText(t("patientAnalysis.count")), x + width - 34, y + 6, { align: "right" });
+  doc.text(escapePdfText(t("patientAnalysis.share")), x + width - 6, y + 6, { align: "right" });
 
-  let rowY =
-    y + headerHeight + 5;
-
-  rows.forEach((item) => {
-    const count =
-      Number(item.count) || 0;
-
-    const percentage =
-      total > 0
-        ? (count / total) * 100
-        : 0;
-
-    const label =
-      formatStatusLabel(
-        item.status,
-      );
-
-    const barX = x + 45;
-    const barWidth = width - 75;
-    const barHeight = 4;
-
-    /* Label */
-
-    doc.setFont(
-      "helvetica",
-      "normal",
-    );
-
-    doc.setFontSize(7.5);
-    doc.setTextColor(
-      75,
-      85,
-      99,
-    );
-
-    doc.text(
-      escapePdfText(label),
-      x + 6,
-      rowY + 2,
-    );
-
-    /* Background bar */
-
-    doc.setFillColor(
-      229,
-      231,
-      236,
-    );
-
-    doc.roundedRect(
-      barX,
-      rowY - 1,
-      barWidth,
-      barHeight,
-      1.5,
-      1.5,
-      "F",
-    );
-
-    /* Progress */
-
-    if (percentage > 0) {
-      doc.setFillColor(
-        12,
-        127,
-        212,
-      );
-
-      doc.roundedRect(
-        barX,
-        rowY - 1,
-        Math.max(
-          (barWidth * percentage) /
-            100,
-          1.5,
-        ),
-        barHeight,
-        1.5,
-        1.5,
-        "F",
-      );
+  let rowY = y + headerHeight;
+  rows.forEach((row, index) => {
+    if (index % 2 === 1) {
+      doc.setFillColor(252, 252, 253);
+      doc.rect(x + 1, rowY, width - 2, rowHeight, "F");
     }
 
-    /* Value */
-
-    doc.setFont(
-      "helvetica",
-      "bold",
-    );
-
-    doc.setFontSize(7);
-    doc.setTextColor(
-      31,
-      41,
-      55,
-    );
-
-    doc.text(
-      `${count} (${Math.round(
-        percentage,
-      )}%)`,
-      x + width - 6,
-      rowY + 2,
-      {
-        align: "right",
-      },
-    );
-
+    const share = `${((row.count / total) * 100).toFixed(1)}%`;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(55, 65, 81);
+    doc.text(escapePdfText(row.label), x + 6, rowY + 5.3, { maxWidth: width * 0.58 });
+    doc.text(String(row.count), x + width - 34, rowY + 5.3, { align: "right" });
+    doc.text(share, x + width - 6, rowY + 5.3, { align: "right" });
     rowY += rowHeight;
   });
 
-  return y + height;
+  return y + tableHeight;
 }
 
 /* ─────────────────────────────────────────────
@@ -1254,53 +1099,15 @@ export function generateReportPdf(
 
   y += 12;
 
-  /* ── Appointment Breakdown ────────────── */
+  /* ── Patient Analysis ─────────────────── */
 
-  const appointmentRows =
-    report.appointments?.status ?? [];
-
-  const appointmentHeight =
-    Math.max(
-      appointmentRows.length,
-      1,
-    ) *
-      10 +
-    16;
-
-  const appointmentSectionHeight =
-    8 + appointmentHeight;
-
-  /*
-   * Check available space BEFORE rendering
-   * the section title.
-   */
-
-  if (
-    y + appointmentSectionHeight >
-    pageHeight - 25
-  ) {
-    addFooter(doc);
-
-    doc.addPage();
-
-    y = 20;
-  }
-
-  /* Title and chart stay together */
-
-  y = addSectionTitle(
+  y = addPatientAnalysisTable(
     doc,
-    t("sections.appointmentBreakdown"),
-    margin,
-    y,
-  );
-
-  y = addAppointmentBreakdown(
-    doc,
-    appointmentRows,
+    report.patientAnalysis,
     margin,
     y,
     contentWidth,
+    pageHeight,
   );
 
   y = addDoctorPerformanceTable(

@@ -7,7 +7,7 @@ import Card from "../components/ui/Card";
 import Skeleton from "../components/ui/Skeleton";
 
 import RevenueChart from "../features/reports/components/RevenueChart";
-import AppointmentBreakdown from "../features/reports/components/AppointmentBreakdown";
+import PatientAnalysis from "../features/reports/components/PatientAnalysis";
 import FinancialSummary from "../features/reports/components/FinancialSummary";
 import DoctorPerformance from "../features/reports/components/DoctorPerformance";
 
@@ -238,9 +238,6 @@ export default function Reports() {
     !isInvalidCustomRange;
 
   const { report, loading, error, reload } = useReports(period);
-
-  const appointmentStatus =
-    report?.appointments?.status ?? [];
 
   const financial = report?.financial ?? {};
 
@@ -524,13 +521,13 @@ export default function Reports() {
             <Card>
               <Card.Header>
                 <Card.Title>
-                  {t("sections.appointmentBreakdown")}
+                  {t("sections.patientAnalysis")}
                 </Card.Title>
               </Card.Header>
 
               <Card.Body>
-                <AppointmentBreakdown
-                  data={appointmentStatus}
+                <PatientAnalysis
+                  data={report.patientAnalysis}
                 />
               </Card.Body>
             </Card>

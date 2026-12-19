@@ -22,50 +22,80 @@ export default function FinancialSummary({ data = {} }) {
   const { t, i18n } = useTranslation("reports");
   const language = i18n.resolvedLanguage || "en";
 
-  const metrics = [
+  const issued = Number(data.invoicesCreatedAmount) || 0;
+  const collected = Number(data.collectedAmount) || 0;
+  const outstanding = Number(data.outstandingAmount) || 0;
+  const scaleMaximum = Math.max(issued, collected, 1);
+
+  const activity = [
     {
       key: "issued",
       label: t("financialSummary.totalBilled"),
-      amount: data.invoicesCreatedAmount,
+      amount: issued,
       count: data.invoicesCreatedCount,
+      basis: t("financialSummary.issuedBasis"),
+      width: (issued / scaleMaximum) * 100,
+      tone: "issued",
     },
     {
       key: "collected",
       label: t("financialSummary.paid"),
-      amount: data.collectedAmount,
+      amount: collected,
       count: data.collectedCount,
-    },
-    {
-      key: "outstanding",
-      label: t("financialSummary.outstanding"),
-      amount: data.outstandingAmount,
-      count: data.outstandingCount,
+      basis: t("financialSummary.collectedBasis"),
+      width: (collected / scaleMaximum) * 100,
+      tone: "collected",
     },
   ];
 
   return (
     <div className={styles.container}>
-      {metrics.map((metric) => (
-        <div
-          className={styles.item}
-          key={metric.key}
-        >
-          <div className={styles.itemHeader}>
-            <span className={styles.label}>
-              {metric.label}
-            </span>
-
-            <strong className={styles.amount}>
-              {formatCurrency(metric.amount, language)}
-            </strong>
+      <div className={styles.activityList}>
+        {activity.map((item) => (
+          <div className={styles.activity} key={item.key}>
+            <div className={styles.activityHeader}>
+              <div className={styles.activityLabel}>
+                <strong>{item.label}</strong>
+                <span>{item.basis}</span>
+              </div>
+              <div className={styles.activityValue}>
+                <strong>{formatCurrency(item.amount, language)}</strong>
+                <span>
+                  {formatCount(item.count, language)}{" "}
+                  {t("financialSummary.invoiceCount")}
+                </span>
+              </div>
+            </div>
+            <div
+              className={styles.track}
+              role="img"
+              aria-label={`${item.label}: ${formatCurrency(item.amount, language)}`}
+            >
+              <span
+                className={`${styles.bar} ${styles[item.tone]}`}
+                style={{ width: `${item.width}%` }}
+              />
+            </div>
           </div>
+        ))}
+      </div>
 
-          <span className={styles.count}>
-            {formatCount(metric.count, language)}{" "}
-            {t("financialSummary.invoiceCount")}
+      <div className={styles.outstanding}>
+        <div>
+          <span className={styles.outstandingLabel}>
+            {t("financialSummary.outstanding")}
+          </span>
+          <span className={styles.outstandingBasis}>
+            {t("financialSummary.outstandingBasis")}
           </span>
         </div>
-      ))}
+        <strong>{formatCurrency(outstanding, language)}</strong>
+        <span className={styles.outstandingCount}>
+          {formatCount(data.outstandingCount, language)}{" "}
+          {t("financialSummary.invoiceCount")}
+        </span>
+      </div>
+
     </div>
   );
 }

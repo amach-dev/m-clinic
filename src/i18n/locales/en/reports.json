@@ -29,7 +29,7 @@
   },
   "sections": {
     "revenueOverview": "Revenue Overview",
-    "appointmentBreakdown": "Appointment Breakdown",
+    "patientAnalysis": "Patient Analysis",
     "financialSummary": "Financial Summary",
     "doctorPerformance": "Doctor Performance"
   },
@@ -37,16 +37,37 @@
     "revenue": {
       "noData": "No revenue data for this period.",
       "ariaLabel": "Revenue overview chart"
-    },
-    "appointments": {
-      "noData": "No appointments for this period."
     }
   },
   "financialSummary": {
     "totalBilled": "Invoices Issued",
     "paid": "Collected",
     "outstanding": "Outstanding Balance",
-    "invoiceCount": "invoices"
+    "invoiceCount": "invoices",
+    "issuedBasis": "Invoices created in this period",
+    "collectedBasis": "Payments received in this period",
+    "outstandingBasis": "Unpaid balance as of report cutoff",
+    "dateBasisNote": "Issued totals use invoice creation dates; collected totals use payment dates. Outstanding is a balance snapshot as of the report cutoff: the selected period end for completed periods, or today for an ongoing period."
+  },
+  "patientAnalysis": {
+    "newPatients": "Newly registered patients",
+    "scopeNote": "Registrations within the selected period",
+    "genderDistribution": "Gender distribution",
+    "male": "Male",
+    "female": "Female",
+    "ageDistribution": "Age distribution",
+    "ageAtPeriodEnd": "Age as of report date",
+    "category": "Category",
+    "count": "Patients",
+    "share": "Share",
+    "ageGroups": {
+      "0_17": "0–17 years",
+      "18_29": "18–29 years",
+      "30_44": "30–44 years",
+      "45_59": "45–59 years",
+      "60_plus": "60+ years"
+    },
+    "noData": "No new patient registrations were recorded for this period."
   },
   "doctorPerformance": {
     "doctor": "Doctor",

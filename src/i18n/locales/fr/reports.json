@@ -29,7 +29,7 @@
   },
   "sections": {
     "revenueOverview": "Aperçu des revenus",
-    "appointmentBreakdown": "Répartition des rendez-vous",
+    "patientAnalysis": "Analyse des patients",
     "financialSummary": "Résumé financier",
     "doctorPerformance": "Performance des médecins"
   },
@@ -37,16 +37,37 @@
     "revenue": {
       "noData": "Aucune donnée de revenus pour cette période.",
       "ariaLabel": "Graphique des revenus"
-    },
-    "appointments": {
-      "noData": "Aucun rendez-vous pour cette période."
     }
   },
   "financialSummary": {
     "totalBilled": "Factures émises",
     "paid": "Montant encaissé",
     "outstanding": "Solde impayé",
-    "invoiceCount": "factures"
+    "invoiceCount": "factures",
+    "issuedBasis": "Factures créées pendant la période",
+    "collectedBasis": "Paiements reçus pendant la période",
+    "outstandingBasis": "Solde impayé à la date de référence",
+    "dateBasisNote": "Les factures émises sont basées sur leur date de création et les encaissements sur leur date de paiement. Le solde impayé est calculé à la date de référence : fin de période pour une période achevée, ou aujourd’hui pour une période en cours."
+  },
+  "patientAnalysis": {
+    "newPatients": "Nouveaux patients inscrits",
+    "scopeNote": "Inscriptions pendant la période sélectionnée",
+    "genderDistribution": "Répartition par sexe",
+    "male": "Hommes",
+    "female": "Femmes",
+    "ageDistribution": "Répartition par âge",
+    "ageAtPeriodEnd": "Âge à la date de référence",
+    "category": "Catégorie",
+    "count": "Patients",
+    "share": "Part",
+    "ageGroups": {
+      "0_17": "0–17 ans",
+      "18_29": "18–29 ans",
+      "30_44": "30–44 ans",
+      "45_59": "45–59 ans",
+      "60_plus": "60 ans et plus"
+    },
+    "noData": "Aucune nouvelle inscription de patient pour cette période."
   },
   "doctorPerformance": {
     "doctor": "Médecin",

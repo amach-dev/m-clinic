@@ -93,6 +93,16 @@ export async function getReports(period) {
       ),
     },
 
+    patientAnalysis: {
+      total: Number(data.patient_analysis?.total ?? 0),
+      maleCount: Number(data.patient_analysis?.male_count ?? 0),
+      femaleCount: Number(data.patient_analysis?.female_count ?? 0),
+      ageGroups: (data.patient_analysis?.age_groups ?? []).map((item) => ({
+        ageGroup: item.age_group,
+        count: Number(item.count ?? 0),
+      })),
+    },
+
     appointments: {
       total: Number(appointmentCurrent.total ?? 0),
 

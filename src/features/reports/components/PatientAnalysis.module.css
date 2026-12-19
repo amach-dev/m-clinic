@@ -1,0 +1,206 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.totalRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.totalRow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eyebrow,
+.scope,
+.sectionHeader span {
+  color: var(--gray-500);
+  font-size: var(--text-xs);
+}
+
+.total {
+  color: var(--gray-900);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.scope {
+  max-width: 52%;
+  text-align: right;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.sectionHeader h3 {
+  margin: 0;
+  color: var(--gray-800);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.genderTrack,
+.ageTrack {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--gray-100);
+}
+
+.genderTrack {
+  height: 12px;
+  gap: 0;
+}
+
+.maleSegment,
+.femaleSegment {
+  min-width: 0;
+  height: 100%;
+  transition: width var(--duration-slow) var(--ease-default);
+}
+
+.maleSegment,
+.maleDot {
+  background: var(--primary-500);
+}
+
+.femaleSegment,
+.femaleDot {
+  background: #c47ca5;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.legendItem {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--gray-600);
+  font-size: var(--text-xs);
+}
+
+.legendItem strong {
+  color: var(--gray-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.legendItem small {
+  color: var(--gray-500);
+  font-size: var(--text-xs);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ageList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ageRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ageLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--gray-600);
+  font-size: var(--text-xs);
+}
+
+.ageLabel strong {
+  color: var(--gray-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.ageTrack {
+  height: 7px;
+}
+
+.ageTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-500);
+  transition: width var(--duration-slow) var(--ease-default);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: var(--space-5);
+  color: var(--gray-400);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+[data-theme="dark"] .total,
+[data-theme="dark"] .sectionHeader h3,
+[data-theme="dark"] .legendItem strong,
+[data-theme="dark"] .ageLabel strong {
+  color: var(--gray-100);
+}
+
+[data-theme="dark"] .eyebrow,
+[data-theme="dark"] .scope,
+[data-theme="dark"] .sectionHeader span,
+[data-theme="dark"] .legendItem,
+[data-theme="dark"] .legendItem small,
+[data-theme="dark"] .ageLabel {
+  color: var(--gray-400);
+}
+
+[data-theme="dark"] .genderTrack,
+[data-theme="dark"] .ageTrack {
+  background: var(--gray-800);
+}
+
+@media (max-width: 520px) {
+  .totalRow {
+    flex-direction: column;
+  }
+
+  .scope {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
