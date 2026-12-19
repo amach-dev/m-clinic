@@ -5,7 +5,7 @@
 
   "stats": {
     "totalPatients": "Total Patients",
-    "todayAppointments": "Today's Appointments",
+    "upcomingAppointments": "Upcoming Today",
     "newPatientsThisMonth": "New Patients This Month",
     "completedVisitsThisMonth": "Completed Visits This Month"
   },
@@ -13,14 +13,14 @@
   "appointments": {
     "title": "Upcoming Appointments",
     "viewAll": "View All",
-    "empty": "No appointments scheduled for today."
+    "empty": "No upcoming appointments for today."
   },
 
   "appointmentsTable": {
     "columns": {
       "time": "Time",
       "patient": "Patient",
-      "type": "Type",
+      "doctor": "Doctor",
       "status": "Status"
     }
   },

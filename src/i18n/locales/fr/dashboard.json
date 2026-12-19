@@ -5,7 +5,7 @@
 
   "stats": {
     "totalPatients": "Nombre total de patients",
-    "todayAppointments": "Rendez-vous d’aujourd’hui",
+    "upcomingAppointments": "Rendez-vous à venir aujourd’hui",
     "newPatientsThisMonth": "Nouveaux patients ce mois-ci",
     "completedVisitsThisMonth": "Visites completes ce mois-ci"
   },
@@ -13,14 +13,14 @@
   "appointments": {
     "title": "Prochains rendez-vous",
     "viewAll": "Voir tout",
-    "empty": "Aucun rendez-vous prévu pour aujourd’hui."
+    "empty": "Aucun rendez-vous à venir aujourd’hui."
   },
 
   "appointmentsTable": {
     "columns": {
       "time": "Heure",
       "patient": "Patient",
-      "type": "Type",
+      "doctor": "Médecin",
       "status": "Statut"
     }
   },

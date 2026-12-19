@@ -34,7 +34,7 @@ export default function useDashboard() {
       if (!silent) {
         setStats((prev) => prev || {
           totalPatients: 0,
-          todayAppointments: 0,
+          upcomingAppointments: 0,
           newPatientsThisMonth: 0,
           completedVisitsThisMonth: 0,
         });
@@ -56,6 +56,7 @@ export default function useDashboard() {
   useEffect(() => {
     const dashboardEventTypes = new Set([
       REALTIME_EVENTS.PATIENTS_CREATED,
+      REALTIME_EVENTS.PATIENTS_UPDATED,
       REALTIME_EVENTS.PATIENTS_DELETED,
       REALTIME_EVENTS.APPOINTMENTS_CREATED,
       REALTIME_EVENTS.APPOINTMENTS_UPDATED,
@@ -64,6 +65,7 @@ export default function useDashboard() {
       REALTIME_EVENTS.BILLINGS_UPDATED,
       REALTIME_EVENTS.BILLINGS_PAY,
       REALTIME_EVENTS.VISITS_CREATED,
+      REALTIME_EVENTS.VISITS_UPDATED,
     ]);
 
     const handleRealtimeEvent = (event) => {

@@ -41,7 +41,7 @@ export async function fetchDashboardData() {
   return {
     stats: {
       totalPatients: Number(stats.total_patients ?? 0),
-      todayAppointments: Number(stats.today_appointments ?? 0),
+      upcomingAppointments: Number(stats.upcoming_appointments ?? 0),
       newPatientsThisMonth: Number(
         stats.new_patients_this_month ?? 0
       ),
@@ -61,7 +61,7 @@ export async function fetchDashboardData() {
           apt.appointment_time
         ),
 
-        type: apt.reason || null,
+        doctorName: apt.doctor?.full_name || null,
         status: apt.status,
 
         patientName: [

@@ -53,10 +53,11 @@ export default function Dashboard() {
       ),
     },
     {
-      key: "type",
+      key: "doctorName",
       label: tDashboard(
-        "appointmentsTable.columns.type"
+        "appointmentsTable.columns.doctor"
       ),
+      render: (val) => val || "—",
     },
     {
       key: "status",
@@ -116,9 +117,9 @@ export default function Dashboard() {
             />
 
             <Card.Stat
-              label={tDashboard("stats.todayAppointments")}
+              label={tDashboard("stats.upcomingAppointments")}
               value={Number(
-                stats?.todayAppointments ?? 0
+                stats?.upcomingAppointments ?? 0
               ).toLocaleString()}
               icon={<CalendarIcon />}
             />
@@ -169,6 +170,7 @@ export default function Dashboard() {
               emptyMessage={tDashboard(
                 "appointments.empty"
               )}
+              onRowClick={(row) => navigate(`/appointments/${row.id}`)}
             />
           </Card.Body>
         </Card>

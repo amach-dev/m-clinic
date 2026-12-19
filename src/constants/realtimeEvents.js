@@ -23,5 +23,6 @@ export const REALTIME_EVENTS = Object.freeze({
     USERS_CREATED: "users.created",
     USERS_UPDATED: "users.updated",
     USERS_PERMISSIONS_UPDATED: "users.permissions_updated",
-    VISITS_CREATED: "visits.created"
+    VISITS_CREATED: "visits.created",
+    VISITS_UPDATED: "visits.updated"
 });
