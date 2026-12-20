@@ -177,8 +177,16 @@ export default function useSettings() {
 
         showSuccess();
       } catch (err) {
+        const detail = err?.response?.data?.detail;
+        const message =
+          typeof detail === "string"
+            ? detail
+            : Array.isArray(detail)
+              ? detail.map((item) => item.msg).join(", ")
+              : err?.message || "Failed to save clinic settings";
+
         console.error("Failed to save clinic settings:", err);
-        showError(err?.message || "Failed to save clinic settings");
+        showError(message);
 
         throw err;
       } finally {

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -20,6 +20,20 @@ import { useSettingsContext } from "../../context/SettingsContext";
 
 import styles from "./ClinicSettings.module.css";
 
+function timeToSeconds(value) {
+  const match = String(value ?? "")
+    .trim()
+    .match(/^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);
+
+  if (!match) return null;
+
+  return (
+    Number(match[1]) * 3600 +
+    Number(match[2]) * 60 +
+    Number(match[3] ?? 0)
+  );
+}
+
 export default function ClinicSettings() {
   const { t } = useTranslation("settings");
 
@@ -40,22 +54,124 @@ export default function ClinicSettings() {
     defaultValues: settings,
   });
 
+  const [remoteUpdateAvailable, setRemoteUpdateAvailable] = useState(false);
+  const previousSettingsRef = useRef(settings);
+  const ownSaveRef = useRef(false);
+
   const {
     reset,
+    setError,
+    clearErrors,
+    watch,
     formState: { isDirty },
   } = methods;
 
+  const clinicName = watch("clinicName") ?? "";
+  const workingStart = watch("workingStart") ?? "";
+  const workingEnd = watch("workingEnd") ?? "";
+
   useEffect(() => {
-    if (!loading) {
-      reset(settings);
+    if (clinicName.trim()) {
+      clearErrors("clinicName");
     }
-  }, [settings, loading, reset]);
+  }, [clinicName, clearErrors]);
+
+  useEffect(() => {
+    const startMinutes = timeToSeconds(workingStart);
+    const endMinutes = timeToSeconds(workingEnd);
+
+    if (startMinutes !== null) {
+      clearErrors("workingStart");
+    }
+
+    if (
+      endMinutes !== null &&
+      (startMinutes === null || startMinutes < endMinutes)
+    ) {
+      clearErrors("workingEnd");
+    }
+  }, [workingStart, workingEnd, clearErrors]);
+
+  useEffect(() => {
+    if (loading) return;
+
+    const settingsChanged = previousSettingsRef.current !== settings;
+
+    if (settingsChanged) {
+      previousSettingsRef.current = settings;
+
+      if (ownSaveRef.current) {
+        ownSaveRef.current = false;
+        reset(settings);
+        setRemoteUpdateAvailable(false);
+        return;
+      }
+
+      if (isDirty) {
+        setRemoteUpdateAvailable(true);
+        return;
+      }
+
+      reset(settings);
+      setRemoteUpdateAvailable(false);
+      return;
+    }
+
+    if (!isDirty && remoteUpdateAvailable) {
+      reset(settings);
+      setRemoteUpdateAvailable(false);
+    }
+  }, [settings, loading, reset, isDirty, remoteUpdateAvailable]);
 
   const handleSubmit = async (data) => {
+    if (remoteUpdateAvailable) return;
+
+    const normalizedData = {
+      ...data,
+      clinicName: data.clinicName?.trim() ?? "",
+    };
+
+    if (!normalizedData.clinicName) {
+      setError("clinicName", {
+        type: "manual",
+        message: t("clinic.information.name.required"),
+      });
+      return;
+    }
+
+    const startMinutes = timeToSeconds(normalizedData.workingStart);
+    const endMinutes = timeToSeconds(normalizedData.workingEnd);
+
+    if (startMinutes === null || endMinutes === null) {
+      const message = t("clinic.workingHours.validation.required");
+
+      if (startMinutes === null) {
+        setError("workingStart", { type: "manual", message });
+      }
+
+      if (endMinutes === null) {
+        setError("workingEnd", { type: "manual", message });
+      }
+
+      return;
+    }
+
+    if (startMinutes >= endMinutes) {
+      setError("workingEnd", {
+        type: "manual",
+        message: t("clinic.workingHours.validation.order"),
+      });
+      return;
+    }
+
+    ownSaveRef.current = true;
+
     try {
-      await updateSettings(data);
-      reset(data);
+      await updateSettings(normalizedData);
+      reset(normalizedData);
+      setRemoteUpdateAvailable(false);
     } catch {
+      ownSaveRef.current = false;
       // Error is already handled by useSettings.
     }
   };
@@ -85,6 +201,26 @@ export default function ClinicSettings() {
           {t("clinic.description")}
         </p>
       </header>
+
+      {remoteUpdateAvailable && (
+        <Alert
+          variant="warning"
+          title={t("clinic.messages.remoteUpdateTitle")}
+        >
+          <p>{t("clinic.messages.remoteUpdateDescription")}</p>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              reset(settings);
+              setRemoteUpdateAvailable(false);
+            }}
+          >
+            {t("clinic.messages.reloadSettings")}
+          </Button>
+        </Alert>
+      )}
 
       {error && (
         <Alert
@@ -261,6 +397,7 @@ export default function ClinicSettings() {
                 disabled={
                   saving ||
                   !isDirty ||
+                  remoteUpdateAvailable ||
                   !canManageSettings
                 }
               >

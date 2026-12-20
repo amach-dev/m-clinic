@@ -27,7 +27,10 @@
     "messages": {
       "saveErrorTitle": "Unable to save changes",
       "successTitle": "Changes saved",
-      "successDescription": "Clinic settings have been updated successfully."
+      "successDescription": "Clinic settings have been updated successfully.",
+      "remoteUpdateTitle": "Clinic settings changed elsewhere",
+      "remoteUpdateDescription": "Another administrator updated these settings. Reload the latest values before continuing to avoid overwriting their changes.",
+      "reloadSettings": "Reload settings"
     },
 
     "information": {
@@ -35,7 +38,8 @@
 
       "name": {
         "label": "Clinic Name",
-        "placeholder": "Enter clinic name"
+        "placeholder": "Enter clinic name",
+        "required": "Clinic name is required."
       },
 
       "phone": {
@@ -61,7 +65,11 @@
     "workingHours": {
       "title": "Working Hours",
       "openingTime": "Opening Time",
-      "closingTime": "Closing Time"
+      "closingTime": "Closing Time",
+      "validation": {
+        "required": "Opening and closing times are required.",
+        "order": "Opening time must be earlier than closing time."
+      }
     },
 
     "actions": {

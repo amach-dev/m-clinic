@@ -27,7 +27,10 @@
     "messages": {
       "saveErrorTitle": "Impossible d’enregistrer les modifications",
       "successTitle": "Modifications enregistrées",
-      "successDescription": "Les paramètres de la clinique ont été mis à jour avec succès."
+      "successDescription": "Les paramètres de la clinique ont été mis à jour avec succès.",
+      "remoteUpdateTitle": "Les paramètres ont été modifiés ailleurs",
+      "remoteUpdateDescription": "Un autre administrateur a modifié ces paramètres. Rechargez les dernières valeurs avant de continuer afin de ne pas écraser ses modifications.",
+      "reloadSettings": "Recharger les paramètres"
     },
 
     "information": {
@@ -35,7 +38,8 @@
 
       "name": {
         "label": "Nom de la clinique",
-        "placeholder": "Saisissez le nom de la clinique"
+        "placeholder": "Saisissez le nom de la clinique",
+        "required": "Le nom de la clinique est obligatoire."
       },
 
       "phone": {
@@ -61,7 +65,11 @@
     "workingHours": {
       "title": "Horaires de travail",
       "openingTime": "Heure d’ouverture",
-      "closingTime": "Heure de fermeture"
+      "closingTime": "Heure de fermeture",
+      "validation": {
+        "required": "Les heures d’ouverture et de fermeture sont obligatoires.",
+        "order": "L’heure d’ouverture doit être antérieure à l’heure de fermeture."
+      }
     },
 
     "actions": {
