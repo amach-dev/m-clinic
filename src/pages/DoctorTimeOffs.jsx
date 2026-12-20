@@ -19,11 +19,15 @@ import SearchableSelect from "../components/ui/SearchableSelect";
 import Table from "../components/ui/Table";
 import { createDoctorTimeOffSchema } from "../schemas/doctorSchema";
 import {
-  formatDateOnly,
   formatDate,
   formatDateString,
   formatDateTimeForClinic,
+  getClinicDateOnly,
 } from "../utils/dateUtils";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 import styles from "./DoctorTimeOffs.module.css";
 
 const EMPTY_VALUES = {
@@ -42,7 +46,7 @@ function getErrorMessage(error, fallback) {
 }
 
 function getTimeOffStatus(timeOff, now) {
-  const localToday = formatDateOnly(new Date(now));
+  const localToday = getClinicDateOnly(new Date(now));
   if (timeOff.startAt <= localToday && timeOff.endAt >= localToday) {
     return "current";
   }
@@ -121,6 +125,18 @@ export default function DoctorTimeOffsPage() {
 
   useEffect(() => {
     fetchTimeOffs();
+  }, [fetchTimeOffs]);
+
+  useEffect(() => {
+    const relevantEvents = new Set([
+      REALTIME_EVENTS.DOCTORS_UPDATED,
+      REALTIME_EVENTS.DOCTOR_TIME_OFFS_UPDATED,
+    ]);
+    const handleRealtimeEvent = (event) => {
+      if (relevantEvents.has(event.detail?.type)) fetchTimeOffs();
+    };
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+    return () => window.removeEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
   }, [fetchTimeOffs]);
 
   useEffect(() => {

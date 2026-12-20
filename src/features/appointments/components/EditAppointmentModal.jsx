@@ -15,22 +15,9 @@ import Form, {
 
 import { createAppointmentSchema } from "../../../schemas/appointmentSchema";
 import useDoctorOptions from "../../../hooks/useDoctorOptions";
+import { getClinicDateOnly, getClinicTimeOnly } from "../../../utils/dateUtils";
 import styles from "./EditAppointmentModal.module.css";
 
-function getLocalDateKey(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
-function getLocalTimeKey(date) {
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-
-  return `${hours}:${minutes}`;
-}
 
 export default function EditAppointmentModal({
   open,
@@ -43,9 +30,8 @@ export default function EditAppointmentModal({
 
   const [apiError, setApiError] = useState(null);
 
-  const today = new Date();
-  const todayDateKey = getLocalDateKey(today);
-  const todayTimeKey = getLocalTimeKey(today);
+  const todayDateKey = getClinicDateOnly();
+  const todayTimeKey = getClinicTimeOnly();
 
   const appointmentSchema = useMemo(
     () => createAppointmentSchema(t),

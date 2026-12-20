@@ -476,6 +476,36 @@ export function formatDateOnly(date) {
   return `${year}-${month}-${day}`;
 }
 
+function getClinicDateTimeParts(date) {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: DEFAULT_CLINIC_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+
+  return Object.fromEntries(parts.map((part) => [part.type, part.value]));
+}
+
+export function getClinicDateOnly(date = new Date()) {
+  const parts = getClinicDateTimeParts(date);
+  if (!parts) return "";
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+export function getClinicTimeOnly(date = new Date()) {
+  const parts = getClinicDateTimeParts(date);
+  if (!parts) return "";
+  return `${parts.hour}:${parts.minute}`;
+}
+
 /**
  * ------------------------------------------------------------
  * Exports

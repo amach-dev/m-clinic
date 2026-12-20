@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 import * as doctorService from "../services/doctorService";
 
@@ -71,6 +75,28 @@ export default function useDoctorProfile(doctorId) {
     return () => {
       requestSequence.current += 1;
     };
+  }, [loadProfile]);
+
+  useEffect(() => {
+    const relevantEvents = new Set([
+      REALTIME_EVENTS.DOCTORS_UPDATED,
+      REALTIME_EVENTS.DOCTOR_TIME_OFFS_UPDATED,
+      REALTIME_EVENTS.APPOINTMENTS_CREATED,
+      REALTIME_EVENTS.APPOINTMENTS_UPDATED,
+      REALTIME_EVENTS.APPOINTMENTS_DELETED,
+      REALTIME_EVENTS.VISITS_CREATED,
+      REALTIME_EVENTS.VISITS_UPDATED,
+      REALTIME_EVENTS.BILLINGS_CREATED,
+      REALTIME_EVENTS.BILLINGS_UPDATED,
+      REALTIME_EVENTS.BILLINGS_PAY,
+    ]);
+    const handleRealtimeEvent = (event) => {
+      if (relevantEvents.has(event.detail?.type)) {
+        loadProfile({ silent: true });
+      }
+    };
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+    return () => window.removeEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
   }, [loadProfile]);
 
   const handleDoctorSubmit = useCallback(

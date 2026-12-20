@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { getClinicDateOnly } from "../utils/dateUtils";
 
 import useAppointments from "../hooks/useAppointments";
 import Alert from "../components/ui/Alert";
@@ -21,6 +23,8 @@ export default function AppointmentsPage() {
   const location = useLocation();
 
   const { t } = useTranslation("appointments");
+  const { can } = useAuth();
+  const canCreateAppointments = can(PERMISSIONS.APPOINTMENTS.CREATE);
 
   // Modal States
   const [showAddModal, setShowAddModal] = useState(false);
@@ -33,7 +37,6 @@ export default function AppointmentsPage() {
   const {
     selectedDate,
     appointments,
-    patientOptions,
     loading,
     error,
     changeDate,
@@ -47,13 +50,13 @@ export default function AppointmentsPage() {
       location.search,
     );
 
-    if (
+    if (canCreateAppointments &&
       params.get("modal") ===
       "appointment"
     ) {
       setShowAddModal(true);
     }
-  }, [location.search]);
+  }, [location.search, canCreateAppointments]);
 
   // --- Date Navigation Helpers ---
   const toLocalDate = (dateString) => {
@@ -104,14 +107,11 @@ export default function AppointmentsPage() {
   };
 
   const goToToday = () => {
-    changeDate(
-      formatDateKey(new Date()),
-    );
+    changeDate(getClinicDateOnly());
   };
 
   const isToday =
-    selectedDate ===
-    formatDateKey(new Date());
+    selectedDate === getClinicDateOnly();
 
   // --- Action Handlers ---
   const handleAddAppointment = async (
@@ -313,7 +313,7 @@ export default function AppointmentsPage() {
 
       {/* Add Appointment Modal */}
       <AddAppointmentModal
-        open={showAddModal}
+        open={showAddModal && canCreateAppointments}
         onClose={() => {
           setShowAddModal(false);
           navigate("/appointments");
@@ -321,7 +321,6 @@ export default function AppointmentsPage() {
         onSubmit={handleAddAppointment}
         isSubmitting={isCreatingAppt}
         defaultDate={selectedDate}
-        patientOptions={patientOptions}
       />
 
       {/* Create Visit Modal */}

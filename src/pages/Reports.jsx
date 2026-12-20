@@ -16,7 +16,7 @@ import { saveReportPdf } from "../features/reports/utils/saveReportPdf";
 
 import { useSettingsContext } from "../context/SettingsContext";
 import useReports from "../hooks/useReports";
-import { formatDateOnly } from "../utils/dateUtils";
+import { formatDateOnly, getClinicDateOnly, parseDateOnly } from "../utils/dateUtils";
 
 import styles from "./Reports.module.css";
 
@@ -28,7 +28,7 @@ const PERIODS = {
 };
 
 function getPeriodRange(period) {
-  const now = new Date();
+  const now = parseDateOnly(getClinicDateOnly()) || new Date();
 
   if (period === PERIODS.TODAY) {
     const start = new Date(now);

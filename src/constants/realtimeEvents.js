@@ -6,6 +6,8 @@ export const REALTIME_EVENTS = Object.freeze({
     APPOINTMENTS_CREATED: "appointments.created",
     APPOINTMENTS_UPDATED: "appointments.updated",
     APPOINTMENTS_DELETED: "appointments.deleted",
+    DOCTORS_UPDATED: "doctors.updated",
+    DOCTOR_TIME_OFFS_UPDATED: "doctor_time_offs.updated",
     BACKUPS_CREATED: "backups.created",
     BACKUPS_DELETED: "backups.deleted",
     BILLINGS_CREATED: "billings.created",

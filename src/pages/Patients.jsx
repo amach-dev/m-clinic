@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { formatDateTimeForClinic } from "../utils/dateUtils";
 
 import usePatients from "../hooks/usePatients";
 import Button from "../components/ui/Button";
@@ -19,6 +21,8 @@ export default function PatientsPage() {
   const location = useLocation();
 
   const { t } = useTranslation("patients");
+  const { can } = useAuth();
+  const canViewBilling = can(PERMISSIONS.BILLING.VIEW);
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
@@ -67,21 +71,8 @@ export default function PatientsPage() {
   }
 
   function formatPatientDate(value) {
-    if (!value) {
-      return "";
-    }
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-      return "";
-    }
-
-    return new Intl.DateTimeFormat(undefined, {
-      day: "numeric",
-      month: "numeric",
-      year: "numeric",
-    }).format(date);
+    const formatted = formatDateTimeForClinic(value);
+    return formatted ? formatted.split(" · ")[0] : "";
   }
 
   const handleAddPatient = async (data) => {
@@ -133,24 +124,23 @@ export default function PatientsPage() {
       width: "28%",
     },
 
-    {
-      key: "balance",
-      label: t("table.columns.balance"),
-      width: "16%",
-      sortable: true,
-      align: "right",
-
-      render: (val) =>
-        val > 0 ? (
-          <span className={styles.balanceOwed}>
-            {val} D.A
-          </span>
-        ) : (
-          <span className={styles.balanceClear}>
-            --
-          </span>
-        ),
-    },
+    ...(canViewBilling
+      ? [
+          {
+            key: "balance",
+            label: t("table.columns.balance"),
+            width: "16%",
+            sortable: true,
+            align: "right",
+            render: (val) =>
+              val > 0 ? (
+                <span className={styles.balanceOwed}>{val} D.A</span>
+              ) : (
+                <span className={styles.balanceClear}>--</span>
+              ),
+          },
+        ]
+      : []),
 
     {
       key: "createdAt",
@@ -256,7 +246,7 @@ export default function PatientsPage() {
           navigate(`/patients/${row.id}`)
         }
         rowClassName={(row) =>
-          row.balance > 0
+          canViewBilling && row.balance > 0
             ? "patient-row--highlight"
             : ""
         }

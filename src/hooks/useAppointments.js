@@ -1,13 +1,18 @@
-import { useState, useEffect, useCallback } from "react";
-import { getPatientOptions } from "../services/patientService";
+import { useState, useEffect, useCallback, useRef } from "react";
 import * as appointmentService from "../services/appointmentService";
 import {
   REALTIME_EVENT_NAME,
   REALTIME_EVENTS,
 } from "../constants/realtimeEvents";
+import {
+  formatDateString,
+  formatTimeString,
+  getClinicDateOnly,
+} from "../utils/dateUtils";
 
 export default function useAppointments() {
-  const today = new Date().toISOString().split("T")[0];
+  const today = getClinicDateOnly();
+  const requestSequenceRef = useRef(0);
 
   const [selectedDate, setSelectedDate] = useState(today);
   const [formattedDate, setFormattedDate] = useState("");
@@ -17,32 +22,37 @@ export default function useAppointments() {
 
   // 1. Fetch Appointments (Simple fetch -> Hook calls Repo directly)
   const fetchAppointments = useCallback(async (date) => {
-  try {
-    setError(null);
+    const requestId = ++requestSequenceRef.current;
 
-    const rows = await appointmentService.fetchAppointmentsByDate(date);
+    try {
+      setError(null);
+      const rows = await appointmentService.fetchAppointmentsByDate(date);
 
-    setAppointments(
-      rows.map((row) => ({
-        ...row,
-        doctorId: row.doctor_id,
-        doctorName: row.doctor?.full_name ?? row.doctor_name ?? "",
-        formattedTime: formatTimeString(row.appointment_time),
-        patientName: getPatientDisplayName(row.patient),
-      })),
-    );
+      if (requestId !== requestSequenceRef.current) return;
 
-    setFormattedDate(
-      rows.length > 0
-        ? formatDateString(rows[0].appointment_date)
-        : "",
-    );
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-}, []);
+      setAppointments(
+        rows.map((row) => ({
+          ...row,
+          doctorId: row.doctor_id,
+          doctorName: row.doctor?.full_name ?? row.doctor_name ?? "",
+          formattedTime: formatTimeString(row.appointment_time),
+          patientName: getPatientDisplayName(row.patient),
+        })),
+      );
+
+      setFormattedDate(
+        rows.length > 0 ? formatDateString(rows[0].appointment_date) : "",
+      );
+    } catch (err) {
+      if (requestId === requestSequenceRef.current) {
+        setError(err.message);
+      }
+    } finally {
+      if (requestId === requestSequenceRef.current) {
+        setLoading(false);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -54,6 +64,7 @@ export default function useAppointments() {
       REALTIME_EVENTS.APPOINTMENTS_CREATED,
       REALTIME_EVENTS.APPOINTMENTS_UPDATED,
       REALTIME_EVENTS.APPOINTMENTS_DELETED,
+      REALTIME_EVENTS.DOCTORS_UPDATED,
     ]);
 
     const handleRealtimeEvent = (event) => {
@@ -76,22 +87,6 @@ export default function useAppointments() {
       );
     };
   }, [fetchAppointments, selectedDate]);
-
-  // 2. Fetch Patient Options for Dropdown (Simple fetch -> Hook calls Repo directly)
-  const [patientOptions, setPatientOptions] = useState([]);
-
-useEffect(() => {
-  async function loadPatients() {
-    try {
-      const options = await getPatientOptions();
-      setPatientOptions(options);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  loadPatients();
-}, []);
 
   // 3. Create Appointment (Complex logic -> Hook calls SERVICE)
   const addAppointment = async (payload) => {
@@ -120,7 +115,6 @@ useEffect(() => {
     selectedDate,
     formattedDate,
     appointments,
-    patientOptions,
     loading,
     error,
     changeDate,
@@ -128,23 +122,6 @@ useEffect(() => {
     addAppointment,
     refetch: () => fetchAppointments(selectedDate),
   };
-}
-
-// --- Pure UI Helper Functions (Kept local to the hook) ---
-function formatDateString(dateString) {
-  return new Date(dateString + "T00:00:00").toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-function formatTimeString(timeString) {
-  if (!timeString) return "";
-  const [hours, minutes] = timeString.split(":");
-  const h = parseInt(hours, 10);
-  return `${h % 12 || 12}:${minutes} ${h >= 12 ? "PM" : "AM"}`;
 }
 
 function getPatientDisplayName(patient) {

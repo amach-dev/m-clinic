@@ -16,32 +16,10 @@ import SearchableSelect from "../../../components/ui/SearchableSelect";
 
 import { createAppointmentSchema } from "../../../schemas/appointmentSchema";
 import useDoctorOptions from "../../../hooks/useDoctorOptions";
+import { getPatientOptions } from "../../../services/patientService";
+import { getClinicDateOnly, getClinicTimeOnly } from "../../../utils/dateUtils";
 import styles from "./AddAppointmentModal.module.css";
 
-// Pure UI helper for date formatting
-function getLocalDateKey(date) {
-  const year = date.getFullYear();
-  const month = String(
-    date.getMonth() + 1,
-  ).padStart(2, "0");
-  const day = String(
-    date.getDate(),
-  ).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
-function getLocalTimeKey(date) {
-  const hours = String(
-    date.getHours(),
-  ).padStart(2, "0");
-
-  const minutes = String(
-    date.getMinutes(),
-  ).padStart(2, "0");
-
-  return `${hours}:${minutes}`;
-}
 
 export default function AddAppointmentModal({
   open,
@@ -49,7 +27,6 @@ export default function AddAppointmentModal({
   onSubmit,
   isSubmitting,
   defaultDate,
-  patientOptions,
 }) {
   const { t } = useTranslation("appointments");
 
@@ -60,13 +37,8 @@ export default function AddAppointmentModal({
 
   const [apiError, setApiError] = useState(null);
 
-  const today = new Date();
-
-  const todayDateKey =
-    getLocalDateKey(today);
-
-  const todayTimeKey =
-    getLocalTimeKey(today);
+  const todayDateKey = getClinicDateOnly();
+  const todayTimeKey = getClinicTimeOnly();
 
   const methods = useForm({
     resolver: zodResolver(appointmentSchema),
@@ -84,6 +56,10 @@ export default function AddAppointmentModal({
     },
   });
 
+  const [patientOptions, setPatientOptions] = useState([]);
+  const [loadingPatients, setLoadingPatients] = useState(false);
+  const [patientOptionsError, setPatientOptionsError] = useState(null);
+
   useEffect(() => {
     if (!open) return;
 
@@ -99,6 +75,43 @@ export default function AddAppointmentModal({
     });
     setApiError(null);
   }, [open, defaultDate, todayDateKey, methods.reset]);
+
+  useEffect(() => {
+    if (!open) {
+      setPatientOptions([]);
+      setLoadingPatients(false);
+      setPatientOptionsError(null);
+      return undefined;
+    }
+
+    let active = true;
+    setLoadingPatients(true);
+    setPatientOptions([]);
+    setPatientOptionsError(null);
+
+    getPatientOptions()
+      .then((options) => {
+        if (active) setPatientOptions(options);
+      })
+      .catch((error) => {
+        if (!active) return;
+        const detail = error.response?.data?.detail;
+        setPatientOptionsError(
+          typeof detail === "string"
+            ? detail
+            : Array.isArray(detail)
+              ? detail.map((item) => item.msg).join(", ")
+              : error.message || "Failed to load patient options.",
+        );
+      })
+      .finally(() => {
+        if (active) setLoadingPatients(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [open]);
 
   const selectedDate = methods.watch(
     "appointmentDate",
@@ -157,6 +170,11 @@ export default function AddAppointmentModal({
     setApiError(null);
 
     try {
+      if (loadingPatients) return;
+      if (patientOptionsError) {
+        setApiError(patientOptionsError);
+        return;
+      }
       const selectedPatient =
         patientOptions.find(
           (option) =>
@@ -231,7 +249,12 @@ export default function AddAppointmentModal({
             onClick={methods.handleSubmit(
               handleFormSubmit,
             )}
-            disabled={!doctorOptionsReady || doctorOptions.length === 0}
+            disabled={
+              loadingPatients ||
+              !!patientOptionsError ||
+              !doctorOptionsReady ||
+              doctorOptions.length === 0
+            }
             loading={isSubmitting}
           >
             {t("modal.actions.schedule")}
@@ -239,13 +262,13 @@ export default function AddAppointmentModal({
         </>
       }
     >
-      {(apiError || doctorOptionsError) && (
+      {(apiError || doctorOptionsError || patientOptionsError) && (
         <div className={styles.alertWrap}>
           <Alert
             variant="danger"
             title={t("modal.errors.title")}
           >
-            {apiError || doctorOptionsError}
+            {apiError || doctorOptionsError || patientOptionsError}
           </Alert>
         </div>
       )}
@@ -262,6 +285,7 @@ export default function AddAppointmentModal({
                   options={patientOptions}
                   searchValue={patientSearch || ""}
                   selectedValue={patientId}
+                  disabled={loadingPatients || !!patientOptionsError}
                   onSearchChange={(value) => {
                     methods.setValue("patientSearch", value, {
                       shouldValidate: true,

@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import * as doctorService from "../services/doctorService";
+import {
+  REALTIME_EVENT_NAME,
+  REALTIME_EVENTS,
+} from "../constants/realtimeEvents";
 
 function getErrorMessage(error) {
   const detail = error.response?.data?.detail;
@@ -58,6 +62,23 @@ export default function useDoctors() {
 
   useEffect(() => {
     fetchData();
+  }, [fetchData]);
+
+  useEffect(() => {
+    const relevantEvents = new Set([
+      REALTIME_EVENTS.DOCTORS_UPDATED,
+      REALTIME_EVENTS.DOCTOR_TIME_OFFS_UPDATED,
+    ]);
+    const handleRealtimeEvent = (event) => {
+      if (relevantEvents.has(event.detail?.type)) {
+        fetchData({ silent: true });
+      }
+    };
+
+    window.addEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+    return () => {
+      window.removeEventListener(REALTIME_EVENT_NAME, handleRealtimeEvent);
+    };
   }, [fetchData]);
 
   const updateFilters = (updates) => {
