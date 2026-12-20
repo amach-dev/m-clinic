@@ -52,15 +52,6 @@
         "label": "Slogan",
         "placeholder": "Enter clinic slogan"
       },
-      "doctorName": {
-        "label": "Doctor Name",
-        "placeholder": "Enter doctor name"
-      },
-      "doctorSpecialty": {
-        "label": "Doctor Specialty",
-        "placeholder": "Enter doctor specialty"
-      },
-
       "address": {
         "label": "Address",
         "placeholder": "Enter clinic address"

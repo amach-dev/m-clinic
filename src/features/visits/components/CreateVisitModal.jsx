@@ -32,8 +32,8 @@ export default function CreateVisitModal({
   const resolvedClinicPhone = settings.clinicPhone || "";
   const resolvedClinicPhone2 = settings.clinicPhone2 || "";
   const resolvedClinicSlogan = settings.clinicSlogan || "";
-  const resolvedDoctorName = settings.doctorName || "";
-  const resolvedDoctorSpecialty = settings.doctorSpecialty || "";
+  const doctorName = appointment?.doctor?.fullName || "";
+  const doctorSpecialty = appointment?.doctor?.specialization || "";
   const resolvedClinicAddress = settings.clinicAddress || "";
 
   const [completed, setCompleted] = useState(false);
@@ -146,8 +146,8 @@ export default function CreateVisitModal({
         clinicPhone: resolvedClinicPhone,
         clinicPhone2: resolvedClinicPhone2,
         clinicAddress: resolvedClinicAddress,
-        doctorName: resolvedDoctorName,
-        doctorSpecialty: resolvedDoctorSpecialty,
+        doctorName,
+        doctorSpecialty,
         clinicLogo: resolvedClinicLogo,
         labPages,
       });
@@ -176,8 +176,8 @@ export default function CreateVisitModal({
         clinicPhone: resolvedClinicPhone,
         clinicPhone2: resolvedClinicPhone2,
         clinicSlogan: resolvedClinicSlogan,
-        doctorName: resolvedDoctorName,
-        doctorSpecialty: resolvedDoctorSpecialty,
+        doctorName,
+        doctorSpecialty,
         clinicAddress: resolvedClinicAddress,
       });
     } catch (err) {

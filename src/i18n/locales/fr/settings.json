@@ -52,15 +52,6 @@
         "label": "Slogan",
         "placeholder": "Saisissez le slogan de la clinique"
       },
-      "doctorName": {
-        "label": "Nom du médecin",
-        "placeholder": "Saisissez le nom du médecin"
-      },
-      "doctorSpecialty": {
-        "label": "Spécialité du médecin",
-        "placeholder": "Saisissez la spécialité du médecin"
-      },
-
       "address": {
         "label": "Adresse",
         "placeholder": "Saisissez l’adresse de la clinique"

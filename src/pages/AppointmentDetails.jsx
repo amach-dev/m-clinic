@@ -103,9 +103,9 @@ export default function AppointmentDetailsPage() {
   const resolvedClinicSlogan =
     settings.clinicSlogan || "";
   const doctorName =
-    settings.doctorName || "";
+    appointment?.doctor?.fullName || "";
   const doctorSpecialty =
-    settings.doctorSpecialty || "";
+    appointment?.doctor?.specialization || "";
   const resolvedClinicAddress =
     settings.clinicAddress || "";
 

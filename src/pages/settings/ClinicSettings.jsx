@@ -198,38 +198,6 @@ export default function ClinicSettings() {
               />
 
               <FormRow>
-                <FormInput
-                  name="doctorName"
-                  label={t(
-                    "clinic.information.doctorName.label",
-                  )}
-                  placeholder={t(
-                    "clinic.information.doctorName.placeholder",
-                  )}
-                  disabled={
-                    saving ||
-                    !canManageSettings
-                  }
-                  readOnly={!canManageSettings}
-                />
-
-                <FormInput
-                  name="doctorSpecialty"
-                  label={t(
-                    "clinic.information.doctorSpecialty.label",
-                  )}
-                  placeholder={t(
-                    "clinic.information.doctorSpecialty.placeholder",
-                  )}
-                  disabled={
-                    saving ||
-                    !canManageSettings
-                  }
-                  readOnly={!canManageSettings}
-                />
-              </FormRow>
-
-              <FormRow>
                 <FormTextarea
                   name="clinicAddress"
                   label={t(

@@ -13,8 +13,6 @@ const DEFAULT_SETTINGS = {
   clinicPhone: "",
   clinicPhone2: "",
   clinicSlogan: "",
-  doctorName: "",
-  doctorSpecialty: "",
   clinicAddress: "",
   workingStart: "",
   workingEnd: "",
@@ -87,11 +85,6 @@ export default function useSettings() {
         clinicPhone: data[SETTINGS_KEYS.CLINIC_PHONE] ?? "",
         clinicPhone2: data[SETTINGS_KEYS.CLINIC_PHONE2] ?? "",
         clinicSlogan: data[SETTINGS_KEYS.CLINIC_SLOGAN] ?? "",
-        doctorName: data[SETTINGS_KEYS.DOCTOR_NAME] ?? "",
-        doctorSpecialty:
-          data[SETTINGS_KEYS.DOCTOR_SPECIALTY]
-          ?? data.doctor_speciality
-          ?? "",
         clinicAddress: data[SETTINGS_KEYS.CLINIC_ADDRESS] ?? "",
         workingStart: data[SETTINGS_KEYS.WORKING_START] ?? "",
         workingEnd: data[SETTINGS_KEYS.WORKING_END] ?? "",
@@ -162,14 +155,6 @@ export default function useSettings() {
           {
             key: SETTINGS_KEYS.CLINIC_SLOGAN,
             value: values.clinicSlogan ?? "",
-          },
-          {
-            key: SETTINGS_KEYS.DOCTOR_NAME,
-            value: values.doctorName ?? "",
-          },
-          {
-            key: SETTINGS_KEYS.DOCTOR_SPECIALTY,
-            value: values.doctorSpecialty ?? "",
           },
           {
             key: SETTINGS_KEYS.CLINIC_ADDRESS,
