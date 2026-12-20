@@ -23,13 +23,35 @@ function getCurrentLocale() {
 }
 
 function escapePdfText(value = "") {
-  return String(value);
+  return String(value)
+    .replace(/[\u00a0\u202f]/g, " ")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[\u200b-\u200d\ufeff]/g, "");
+}
+
+function formatNumber(value, options = {}) {
+  const number = Number(value ?? 0);
+
+  return escapePdfText(
+    new Intl.NumberFormat(getCurrentLocale(), {
+      maximumFractionDigits: 0,
+      ...options,
+    }).format(Number.isFinite(number) ? number : 0),
+  );
 }
 
 function formatCurrency(value) {
-  const locale = getCurrentLocale();
+  return `${formatNumber(value, { maximumFractionDigits: 2 })} D.A`;
+}
 
-  return `${Number(value ?? 0).toLocaleString(locale)} D.A`;
+function formatPercentage(value) {
+  return `${formatNumber(value, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}%`;
 }
 
 function formatDate(date) {
@@ -43,9 +65,11 @@ function formatDate(date) {
     return date;
   }
 
-  return new Intl.DateTimeFormat(
-    getCurrentLocale(),
-  ).format(parsed);
+  return new Intl.DateTimeFormat(getCurrentLocale(), {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(parsed);
 }
 
 function formatExclusiveEndDate(exclusiveEndDate) {
@@ -61,27 +85,11 @@ function formatExclusiveEndDate(exclusiveEndDate) {
 
   parsed.setDate(parsed.getDate() - 1);
 
-  return new Intl.DateTimeFormat(
-    getCurrentLocale(),
-  ).format(parsed);
-}
-
-function formatChange(change, t) {
-  if (!change) {
-    return "";
-  }
-
-  if (change.state === "new") {
-    return t("changes.new");
-  }
-
-  const percentage = Number(change.percentage) || 0;
-
-  if (percentage === 0) {
-    return "0%";
-  }
-
-  return `${percentage > 0 ? "+" : ""}${percentage}%`;
+  return new Intl.DateTimeFormat(getCurrentLocale(), {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(parsed);
 }
 
 function addSectionTitle(doc, title, x, y) {
@@ -93,94 +101,82 @@ function addSectionTitle(doc, title, x, y) {
   return y + 8;
 }
 
-function addKpi(
+function addFinancialSummaryTable(
   doc,
-  { label, value, change },
+  financial,
   x,
   y,
   width,
 ) {
-  const height = 30;
+  const t = getTranslation();
+  const rowHeight = 13;
+  const rows = [
+    {
+      label: t("financialSummary.totalBilled"),
+      description: t("financialSummary.issuedBasis"),
+      amount: financial?.invoicesCreatedAmount,
+      count: financial?.invoicesCreatedCount,
+    },
+    {
+      label: t("financialSummary.paid"),
+      description: t("financialSummary.collectedBasis"),
+      amount: financial?.collectedAmount,
+      count: financial?.collectedCount,
+    },
+    {
+      label: t("financialSummary.outstanding"),
+      description: t("financialSummary.outstandingBasis"),
+      amount: financial?.outstandingAmount,
+      count: financial?.outstandingCount,
+    },
+  ];
+  const height = rows.length * rowHeight + 4;
 
   doc.setFillColor(248, 249, 251);
   doc.setDrawColor(229, 231, 236);
+  doc.roundedRect(x, y, width, height, 3, 3, "FD");
 
-  doc.roundedRect(
-    x,
-    y,
-    width,
-    height,
-    3,
-    3,
-    "FD",
-  );
+  rows.forEach((row, index) => {
+    const rowY = y + 2 + index * rowHeight;
 
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(107, 114, 128);
+    if (index > 0) {
+      doc.setDrawColor(229, 231, 236);
+      doc.line(x + 5, rowY, x + width - 5, rowY);
+    }
 
-  doc.text(
-    escapePdfText(label),
-    x + 5,
-    y + 8,
-  );
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.setTextColor(55, 65, 81);
+    doc.text(escapePdfText(row.label), x + 6, rowY + 5);
 
-  doc.setFontSize(13);
-  doc.setFont("helvetica", "bold");
-  doc.setTextColor(17, 24, 39);
-
-  doc.text(
-    escapePdfText(value),
-    x + 5,
-    y + 18,
-  );
-
-  if (change) {
-    doc.setFontSize(7);
-    doc.setFont("helvetica", "normal");
-    doc.setTextColor(107, 114, 128);
-
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(17, 24, 39);
     doc.text(
-      escapePdfText(change),
-      x + 5,
-      y + 25,
+      escapePdfText(formatCurrency(row.amount)),
+      x + width - 6,
+      rowY + 5,
+      { align: "right" },
     );
-  }
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(6.5);
+    doc.setTextColor(107, 114, 128);
+    doc.text(
+      escapePdfText(row.description),
+      x + 6,
+      rowY + 10,
+      { maxWidth: width * 0.62 },
+    );
+    doc.text(
+      `${formatNumber(row.count)} ${t("financialSummary.invoiceCount")}`,
+      x + width - 6,
+      rowY + 10,
+      { align: "right" },
+    );
+  });
 
   return y + height;
-}
-
-function addSummaryRow(
-  doc,
-  label,
-  value,
-  x,
-  y,
-  width,
-) {
-  doc.setFontSize(9);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(75, 85, 99);
-
-  doc.text(
-    escapePdfText(label),
-    x,
-    y,
-  );
-
-  doc.setFont("helvetica", "bold");
-  doc.setTextColor(17, 24, 39);
-
-  doc.text(
-    escapePdfText(value),
-    x + width,
-    y,
-    {
-      align: "right",
-    },
-  );
-
-  return y + 8;
 }
 
 /* ─────────────────────────────────────────────
@@ -516,12 +512,12 @@ function addPatientAnalysisTable(
       doc.rect(x + 1, rowY, width - 2, rowHeight, "F");
     }
 
-    const share = `${((row.count / total) * 100).toFixed(1)}%`;
+    const share = formatPercentage((row.count / total) * 100);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(55, 65, 81);
     doc.text(escapePdfText(row.label), x + 6, rowY + 5.3, { maxWidth: width * 0.58 });
-    doc.text(String(row.count), x + width - 34, rowY + 5.3, { align: "right" });
+    doc.text(formatNumber(row.count), x + width - 34, rowY + 5.3, { align: "right" });
     doc.text(share, x + width - 6, rowY + 5.3, { align: "right" });
     rowY += rowHeight;
   });
@@ -621,13 +617,13 @@ function addDoctorPerformanceTable(
 
     const values = {
       doctor: String(doctor.name ?? ""),
-      total: String(Number(doctor.totalAppointments) || 0),
-      completed: String(Number(doctor.completed) || 0),
-      cancelled: String(Number(doctor.cancelled) || 0),
-      noShow: String(Number(doctor.noShow) || 0),
+      total: formatNumber(doctor.totalAppointments),
+      completed: formatNumber(doctor.completed),
+      cancelled: formatNumber(doctor.cancelled),
+      noShow: formatNumber(doctor.noShow),
       rate: doctor.completionRate === null || doctor.completionRate === undefined
         ? t("doctorPerformance.notAvailable")
-        : `${Number(doctor.completionRate).toFixed(1)}%`,
+        : formatPercentage(doctor.completionRate),
     };
 
     let columnX = x;
@@ -764,7 +760,7 @@ export function generateReportPdf(
   );
 
   doc.text(
-    clinicName || "My Clinic",
+    escapePdfText(clinicName || "My Clinic"),
     margin,
     y,
   );
@@ -848,237 +844,35 @@ export function generateReportPdf(
   );
 
   doc.text(
-    `${formatDate(
+    escapePdfText(`${formatDate(
       report.period?.startDate,
     )} — ${formatExclusiveEndDate(
       report.period?.endDate,
-    )}`,
+    )}`),
     margin,
     y,
   );
 
   y += 12;
 
-  /* ── KPI ───────────────────────────────── */
+  /* ── Financial Summary ─────────────────── */
 
   y = addSectionTitle(
     doc,
-    t("pdf.keyPerformanceIndicators"),
+    t("sections.financialSummary"),
     margin,
     y,
   );
 
-  const kpiGap = 4;
-
-  const kpiWidth =
-    (contentWidth -
-      kpiGap * 3) /
-    4;
-
-  const kpis = [
-    {
-      label: t("kpis.revenue"),
-      value: formatCurrency(
-        report.revenue?.total,
-      ),
-      change: formatChange(
-        report.revenue?.change,
-        t,
-      ),
-    },
-    {
-      label: t("kpis.visits"),
-      value:
-        report.visits?.total ?? 0,
-      change: formatChange(
-        report.visits?.change,
-        t,
-      ),
-    },
-    {
-      label: t("kpis.appointments"),
-      value:
-        report.appointments?.total ??
-        0,
-      change: formatChange(
-        report.appointments?.change,
-        t,
-      ),
-    },
-    {
-      label: t("kpis.newPatients"),
-      value:
-        report.patients?.newPatients ??
-        0,
-      change: formatChange(
-        report.patients?.change,
-        t,
-      ),
-    },
-  ];
-
-  kpis.forEach((kpi, index) => {
-    addKpi(
-      doc,
-      kpi,
-      margin +
-        index *
-          (kpiWidth + kpiGap),
-      y,
-      kpiWidth,
-    );
-  });
-
-  y += 40;
-
-  /* ── Financial + Doctor Performance ────── */
-
-  y = addSectionTitle(
+  y = addFinancialSummaryTable(
     doc,
-    t("pdf.financialDoctorSummary"),
+    report.financial,
     margin,
     y,
+    contentWidth,
   );
 
-  const summaryWidth =
-    contentWidth / 2 - 3;
-
-  const summaryHeight = 40;
-
-  /* Financial */
-
-  doc.setFillColor(
-    248,
-    249,
-    251,
-  );
-
-  doc.setDrawColor(
-    229,
-    231,
-    236,
-  );
-
-  doc.roundedRect(
-    margin,
-    y,
-    summaryWidth,
-    summaryHeight,
-    3,
-    3,
-    "FD",
-  );
-
-  let financialY = y + 10;
-
-  financialY = addSummaryRow(
-    doc,
-    t("financialSummary.totalBilled"),
-    formatCurrency(
-      report.financial?.invoicesCreatedAmount,
-    ),
-    margin + 6,
-    financialY,
-    summaryWidth - 12,
-  );
-
-  financialY = addSummaryRow(
-    doc,
-    t("financialSummary.paid"),
-    formatCurrency(
-      report.financial?.collectedAmount,
-    ),
-    margin + 6,
-    financialY,
-    summaryWidth - 12,
-  );
-
-  addSummaryRow(
-    doc,
-    t("financialSummary.outstanding"),
-    formatCurrency(
-      report.financial?.outstandingAmount,
-    ),
-    margin + 6,
-    financialY,
-    summaryWidth - 12,
-  );
-
-  /* Doctor performance overview */
-
-  const doctorX =
-    margin + summaryWidth + 6;
-
-  doc.setFillColor(
-    248,
-    249,
-    251,
-  );
-
-  doc.setDrawColor(
-    229,
-    231,
-    236,
-  );
-
-  doc.roundedRect(
-    doctorX,
-    y,
-    summaryWidth,
-    summaryHeight,
-    3,
-    3,
-    "FD",
-  );
-
-  const doctorRows = report.doctorPerformance ?? [];
-  const doctorTotals = doctorRows.reduce(
-    (totals, doctor) => ({
-      assigned: totals.assigned + (Number(doctor.totalAppointments) || 0),
-      completed: totals.completed + (Number(doctor.completed) || 0),
-      cancelled: totals.cancelled + (Number(doctor.cancelled) || 0),
-      noShow: totals.noShow + (Number(doctor.noShow) || 0),
-    }),
-    { assigned: 0, completed: 0, cancelled: 0, noShow: 0 },
-  );
-  const finalizedDoctors =
-    doctorTotals.completed +
-    doctorTotals.cancelled +
-    doctorTotals.noShow;
-  const overallCompletionRate = finalizedDoctors
-    ? `${((doctorTotals.completed / finalizedDoctors) * 100).toFixed(1)}%`
-    : t("doctorPerformance.notAvailable");
-
-  let doctorY = y + 10;
-
-  doctorY = addSummaryRow(
-    doc,
-    t("doctorPerformance.totalDoctors"),
-    doctorRows.length,
-    doctorX + 6,
-    doctorY,
-    summaryWidth - 12,
-  );
-
-  doctorY = addSummaryRow(
-    doc,
-    t("doctorPerformance.totalAppointments"),
-    doctorTotals.assigned,
-    doctorX + 6,
-    doctorY,
-    summaryWidth - 12,
-  );
-
-  addSummaryRow(
-    doc,
-    t("doctorPerformance.completionRate"),
-    overallCompletionRate,
-    doctorX + 6,
-    doctorY,
-    summaryWidth - 12,
-  );
-
-  y += summaryHeight + 14;
+  y += 10;
 
   /* ── Revenue Overview ─────────────────── */
 
@@ -1110,7 +904,7 @@ export function generateReportPdf(
     pageHeight,
   );
 
-  y = addDoctorPerformanceTable(
+  addDoctorPerformanceTable(
     doc,
     report.doctorPerformance ?? [],
     margin,

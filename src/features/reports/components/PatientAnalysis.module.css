@@ -5,36 +5,9 @@
   min-width: 0;
 }
 
-.totalRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.totalRow > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.eyebrow,
-.scope,
 .sectionHeader span {
   color: var(--gray-500);
   font-size: var(--text-xs);
-}
-
-.total {
-  color: var(--gray-900);
-  font-size: var(--text-2xl);
-  line-height: var(--leading-tight);
-  font-variant-numeric: tabular-nums;
-}
-
-.scope {
-  max-width: 52%;
-  text-align: right;
 }
 
 .section {
@@ -169,15 +142,12 @@
   text-align: center;
 }
 
-[data-theme="dark"] .total,
 [data-theme="dark"] .sectionHeader h3,
 [data-theme="dark"] .legendItem strong,
 [data-theme="dark"] .ageLabel strong {
   color: var(--gray-100);
 }
 
-[data-theme="dark"] .eyebrow,
-[data-theme="dark"] .scope,
 [data-theme="dark"] .sectionHeader span,
 [data-theme="dark"] .legendItem,
 [data-theme="dark"] .legendItem small,
@@ -191,15 +161,6 @@
 }
 
 @media (max-width: 520px) {
-  .totalRow {
-    flex-direction: column;
-  }
-
-  .scope {
-    max-width: 100%;
-    text-align: left;
-  }
-
   .legend {
     grid-template-columns: minmax(0, 1fr);
   }

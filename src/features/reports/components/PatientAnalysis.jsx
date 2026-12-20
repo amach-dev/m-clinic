@@ -88,7 +88,6 @@ export default function PatientAnalysis({ data = {} }) {
       >
         <div className={styles.sectionHeader}>
           <h3>{t("patientAnalysis.ageDistribution")}</h3>
-          <span>{t("patientAnalysis.ageAtPeriodEnd")}</span>
         </div>
 
         <div className={styles.ageList}>

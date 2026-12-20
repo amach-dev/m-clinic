@@ -21,12 +21,6 @@
   "errors": {
     "title": "Impossible de charger les rapports"
   },
-  "kpis": {
-    "revenue": "Revenus",
-    "visits": "Visites",
-    "appointments": "Rendez-vous",
-    "newPatients": "Nouveaux patients"
-  },
   "sections": {
     "revenueOverview": "Aperçu des revenus",
     "patientAnalysis": "Analyse des patients",
@@ -46,17 +40,13 @@
     "invoiceCount": "factures",
     "issuedBasis": "Factures créées pendant la période",
     "collectedBasis": "Paiements reçus pendant la période",
-    "outstandingBasis": "Solde impayé à la date de référence",
-    "dateBasisNote": "Les factures émises sont basées sur leur date de création et les encaissements sur leur date de paiement. Le solde impayé est calculé à la date de référence : fin de période pour une période achevée, ou aujourd’hui pour une période en cours."
+    "outstandingBasis": "Solde impayé à la date de référence"
   },
   "patientAnalysis": {
-    "newPatients": "Nouveaux patients inscrits",
-    "scopeNote": "Inscriptions pendant la période sélectionnée",
     "genderDistribution": "Répartition par sexe",
     "male": "Hommes",
     "female": "Femmes",
     "ageDistribution": "Répartition par âge",
-    "ageAtPeriodEnd": "Âge à la date de référence",
     "category": "Catégorie",
     "count": "Patients",
     "share": "Part",
@@ -71,10 +61,7 @@
   },
   "doctorPerformance": {
     "doctor": "Médecin",
-    "doctors": "Médecins",
-    "totalDoctors": "Médecins avec rendez-vous",
     "totalAppointments": "Rendez-vous attribués",
-    "overallCompleted": "Rendez-vous terminés",
     "scheduled": "Programmés",
     "completed": "Terminés",
     "cancelled": "Annulés",
@@ -83,16 +70,10 @@
     "noData": "Aucun rendez-vous attribué aux médecins pour cette période.",
     "notAvailable": "N/D"
   },
-  "changes": {
-    "new": "Nouveau"
-  },
   "pdf": {
     "reportsAnalytics": "Rapports et analyses",
     "reportPeriod": "Période du rapport",
-    "keyPerformanceIndicators": "Indicateurs clés de performance",
-    "financialDoctorSummary": "Résumé financier et performance des médecins",
     "generatedOn": "Généré le {{date}}",
-    "unknown": "Inconnu",
     "errors": {
       "reportDataRequired": "Les données du rapport sont requises"
     }

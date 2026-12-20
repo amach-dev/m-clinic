@@ -1,60 +1,6 @@
 import api from "../api/api";
 
 /**
- * Normalize percentage change and status from API.
- */
-function normalizeChange(percentage, status) {
-  const normalizedStatus = String(status ?? "").toLowerCase();
-
-  const value =
-    percentage === null || percentage === undefined || percentage === ""
-      ? null
-      : Number(String(percentage).replace("%", ""));
-
-  let state;
-
-  switch (normalizedStatus) {
-    case "increased":
-    case "increase":
-    case "up":
-      state = "up";
-      break;
-
-    case "decreased":
-    case "decrease":
-    case "down":
-      state = "down";
-      break;
-
-    case "new":
-      state = "new";
-      break;
-
-    case "stable":
-    case "unchanged":
-    case "no_change":
-    case "same":
-      state = "stable";
-      break;
-
-    default:
-      state =
-        Number.isFinite(value)
-          ? value > 0
-            ? "up"
-            : value < 0
-              ? "down"
-              : "stable"
-          : "stable";
-  }
-
-  return {
-    percentage: Number.isFinite(value) ? Math.round(value) : null,
-    state,
-  };
-}
-
-/**
  * Returns the main report for a period.
  */
 export async function getReports(period) {
@@ -69,28 +15,12 @@ export async function getReports(period) {
     },
   });
 
-  const visits = data.visits ?? {};
-  const appointmentCurrent = data.appointments?.current ?? {};
   const financialSummary = data.financial_summary ?? {};
 
   return {
     period: {
       startDate: data.start_date,
       endDate: data.end_date,
-    },
-
-    previousPeriod: {
-      startDate: data.previous_start_date,
-      endDate: data.previous_end_date,
-    },
-
-    patients: {
-      newPatients: Number(data.patients?.current ?? 0),
-
-      change: normalizeChange(
-        data.patients?.change_percentage,
-        data.patients?.change_status,
-      ),
     },
 
     patientAnalysis: {
@@ -101,43 +31,6 @@ export async function getReports(period) {
         ageGroup: item.age_group,
         count: Number(item.count ?? 0),
       })),
-    },
-
-    appointments: {
-      total: Number(appointmentCurrent.total ?? 0),
-
-      change: normalizeChange(
-        data.appointments?.change_percentage,
-        data.appointments?.change_status,
-      ),
-
-      status: [
-        {
-          status: "Scheduled",
-          count: Number(appointmentCurrent.scheduled ?? 0),
-        },
-        {
-          status: "Completed",
-          count: Number(appointmentCurrent.completed ?? 0),
-        },
-        {
-          status: "Cancelled",
-          count: Number(appointmentCurrent.cancelled ?? 0),
-        },
-        {
-          status: "No Show",
-          count: Number(appointmentCurrent.no_show ?? 0),
-        },
-      ],
-    },
-
-    visits: {
-      total: Number(visits.current ?? 0),
-
-      change: normalizeChange(
-        visits.change_percentage,
-        visits.change_status,
-      ),
     },
 
     doctorPerformance: (
@@ -156,15 +49,6 @@ export async function getReports(period) {
           ? null
           : Number(doctor.completion_rate),
     })),
-
-    revenue: {
-      total: Number(data.revenue?.current_amount ?? 0),
-
-      change: normalizeChange(
-        data.revenue?.change_percentage,
-        data.revenue?.change_status,
-      ),
-    },
 
     financial: {
       invoicesCreatedCount: Number(

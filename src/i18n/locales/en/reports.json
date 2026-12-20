@@ -21,12 +21,6 @@
   "errors": {
     "title": "Unable to load reports"
   },
-  "kpis": {
-    "revenue": "Revenue",
-    "visits": "Visits",
-    "appointments": "Appointments",
-    "newPatients": "New Patients"
-  },
   "sections": {
     "revenueOverview": "Revenue Overview",
     "patientAnalysis": "Patient Analysis",
@@ -46,17 +40,13 @@
     "invoiceCount": "invoices",
     "issuedBasis": "Invoices created in this period",
     "collectedBasis": "Payments received in this period",
-    "outstandingBasis": "Unpaid balance as of report cutoff",
-    "dateBasisNote": "Issued totals use invoice creation dates; collected totals use payment dates. Outstanding is a balance snapshot as of the report cutoff: the selected period end for completed periods, or today for an ongoing period."
+    "outstandingBasis": "Unpaid balance as of report cutoff"
   },
   "patientAnalysis": {
-    "newPatients": "Newly registered patients",
-    "scopeNote": "Registrations within the selected period",
     "genderDistribution": "Gender distribution",
     "male": "Male",
     "female": "Female",
     "ageDistribution": "Age distribution",
-    "ageAtPeriodEnd": "Age as of report date",
     "category": "Category",
     "count": "Patients",
     "share": "Share",
@@ -71,10 +61,7 @@
   },
   "doctorPerformance": {
     "doctor": "Doctor",
-    "doctors": "Doctors",
-    "totalDoctors": "Doctors with appointments",
     "totalAppointments": "Assigned appointments",
-    "overallCompleted": "Completed appointments",
     "scheduled": "Scheduled",
     "completed": "Completed",
     "cancelled": "Cancelled",
@@ -83,16 +70,10 @@
     "noData": "No doctor appointments were recorded for this period.",
     "notAvailable": "N/A"
   },
-  "changes": {
-    "new": "New"
-  },
   "pdf": {
     "reportsAnalytics": "Reports & Analytics",
     "reportPeriod": "Report Period",
-    "keyPerformanceIndicators": "Key Performance Indicators",
-    "financialDoctorSummary": "Financial & Doctor Performance Summary",
     "generatedOn": "Generated on {{date}}",
-    "unknown": "Unknown",
     "errors": {
       "reportDataRequired": "Report data is required"
     }

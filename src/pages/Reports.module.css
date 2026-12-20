@@ -138,22 +138,12 @@
   margin-bottom: 0;
 }
 
-/* ── KPI Grid: 4 Cards ────────────────────── */
-
-.kpiGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
-  align-items: stretch;
-}
-
 /* ── Main Reports ────────────────────────── */
 
 .mainGrid {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.5fr)
+    minmax(0, 1.25fr)
     minmax(0, 1fr);
   gap: var(--space-6);
   margin-bottom: var(--space-6);
@@ -168,7 +158,9 @@
 
 .bottomGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
   gap: var(--space-6);
   align-items: stretch;
 }
@@ -177,31 +169,7 @@
   min-width: 0;
 }
 
-/* ── Empty ───────────────────────────────── */
-
-.empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 140px;
-  padding: var(--space-5);
-  color: var(--gray-400);
-  text-align: center;
-  font-size: var(--text-sm);
-}
-
 /* ── Dark Mode ───────────────────────────── */
-
-[data-theme="dark"] .title,
-[data-theme="dark"] .revenueRow strong,
-[data-theme="dark"] .statusRow strong,
-[data-theme="dark"] .summaryList strong {
-  color: var(--gray-100);
-}
-
-[data-theme="dark"] .revenueRow:hover {
-  background: var(--surface-raised);
-}
 
 [data-theme="dark"] .customRange label {
   color: var(--gray-400);
@@ -217,16 +185,20 @@
    ============================================ */
 
 @media (max-width: 1200px) {
-  .kpiGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .mainGrid {
+    gap: var(--space-4);
   }
 
-  .mainGrid {
-    grid-template-columns: minmax(0, 1fr);
+  .bottomGrid {
+    gap: var(--space-4);
   }
 }
 
 @media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .bottomGrid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -266,11 +238,6 @@
 }
 
 @media (max-width: 520px) {
-  .kpiGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-  }
-
   .periodButtons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
