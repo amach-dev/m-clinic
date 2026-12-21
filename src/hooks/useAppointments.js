@@ -106,7 +106,7 @@ export default function useAppointments() {
           apt.id === appointmentId ? { ...apt, status: newStatus } : apt,
         ),
       );
-    } catch (err) {
+    } catch {
       setError("Failed to update status.");
     }
   };

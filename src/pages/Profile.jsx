@@ -15,6 +15,7 @@ import { PERMISSION_GROUPS } from "../constants/permissions";
 
 import styles from "./Profile.module.css";
 
+const EMPTY_PERMISSIONS = [];
 const PERMISSION_GROUP_ORDER = PERMISSION_GROUPS.map((group) => group.key);
 
 function getInitials(name) {
@@ -251,7 +252,7 @@ export default function Profile() {
   // Effective permissions
   // ----------------------------------------
 
-  const permissions = user?.permissions ?? [];
+  const permissions = user?.permissions ?? EMPTY_PERMISSIONS;
 
   const groupedPermissions = useMemo(
     () => groupPermissions(permissions),

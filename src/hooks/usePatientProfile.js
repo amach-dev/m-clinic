@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+
 import * as patientService from "../services/patientService";
 import * as billingService from "../services/billingService";
 import {
@@ -9,7 +9,6 @@ import {
 
 export default function usePatientProfile(patientId) {
 
-  const navigate = useNavigate();
 
   const [patient, setPatient] = useState(null);
   const [stats, setStats] = useState(null);

@@ -1,4 +1,4 @@
-import Badge from "../../../components/ui/Badge";
+
 import Card from "../../../components/ui/Card";
 import { getRelativeTimeParts } from "../../../utils/dateUtils";
 import {
@@ -10,13 +10,6 @@ import {
 } from "../NotificationEventConfig";
 import styles from "./NotificationItem.module.css";
 
-const SEVERITY_VARIANTS = {
-  info: "info",
-  success: "success",
-  warning: "warning",
-  error: "danger",
-  neutral: "default",
-};
 
 export default function NotificationItem({
   notification,

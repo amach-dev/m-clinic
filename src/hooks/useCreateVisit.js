@@ -218,7 +218,7 @@ export default function useCreateVisit() {
    */
 
   const validateCurrentStep = () => {
-    let validationError = null;
+    let validationError;
 
     switch (currentStep) {
       case 1:
@@ -234,7 +234,7 @@ export default function useCreateVisit() {
         break;
 
       default:
-        validationError = null;
+        break;
     }
 
     if (validationError) {

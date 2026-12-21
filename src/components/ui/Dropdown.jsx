@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Dropdown.module.css";
 
@@ -24,7 +24,7 @@ function Dropdown({
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
 
-  function updateMenuPosition() {
+  const updateMenuPosition = useCallback(() => {
     if (!triggerRef.current) return;
 
     const triggerRect = triggerRef.current.getBoundingClientRect();
@@ -36,7 +36,7 @@ function Dropdown({
       left,
       top: triggerRect.bottom + offset,
     });
-  }
+  }, [align, offset]);
 
   // Close on outside click or Escape key
   useEffect(() => {
@@ -71,7 +71,7 @@ function Dropdown({
       window.removeEventListener("resize", updateMenuPosition);
       window.removeEventListener("scroll", updateMenuPosition, true);
     };
-  }, [open]);
+  }, [open, updateMenuPosition]);
 
   function handleItemClick(item) {
     item.onClick?.();

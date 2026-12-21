@@ -121,8 +121,6 @@ export default function AppointmentsPage() {
 
     try {
       await addAppointment(data);
-    } catch (err) {
-      throw err;
     } finally {
       setIsCreatingAppt(false);
     }

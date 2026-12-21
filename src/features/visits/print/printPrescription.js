@@ -126,12 +126,6 @@ function buildPrescriptionHtml({
   const patientAge = formatAge(getPatientAge(patient));
   const date = completedAt;
 
-  const usageDurationPrefix = t("printPrescription.for", {
-    duration: "{{duration}}",
-    interpolation: {
-      escapeValue: false,
-    },
-  });
 
   const medicationRows = prescriptions
     .filter((med) => med?.medicineName?.trim())

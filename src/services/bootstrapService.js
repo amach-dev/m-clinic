@@ -54,7 +54,8 @@ export async function createFirstAdmin({
     return data;
   } catch (error) {
     throw new Error(
-      getErrorMessage(error, "Failed to create initial admin account.")
+      getErrorMessage(error, "Failed to create initial admin account."),
+      { cause: error },
     );
   }
 }

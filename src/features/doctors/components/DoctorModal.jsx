@@ -40,11 +40,13 @@ export default function DoctorModal({
     defaultValues: EMPTY_VALUES,
   });
 
+  const { reset } = methods;
+
   useEffect(() => {
     if (!open) return;
 
     setError(null);
-    methods.reset(
+    reset(
       doctor
         ? {
             fullName: doctor.fullName ?? "",
@@ -54,7 +56,7 @@ export default function DoctorModal({
           }
         : EMPTY_VALUES,
     );
-  }, [open, doctor, methods.reset]);
+  }, [open, doctor, reset]);
 
   async function handleSubmit(values) {
     setError(null);

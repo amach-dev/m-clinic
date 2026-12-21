@@ -56,6 +56,8 @@ export default function AddAppointmentModal({
     },
   });
 
+  const { reset, setValue } = methods;
+
   const [patientOptions, setPatientOptions] = useState([]);
   const [loadingPatients, setLoadingPatients] = useState(false);
   const [patientOptionsError, setPatientOptionsError] = useState(null);
@@ -65,7 +67,7 @@ export default function AddAppointmentModal({
   useEffect(() => {
     if (!open) return;
 
-    methods.reset({
+    reset({
       patientId: "",
       doctorId: "",
       patientSearch: "",
@@ -76,7 +78,7 @@ export default function AddAppointmentModal({
       notes: "",
     });
     setApiError(null);
-  }, [open, defaultDate, todayDateKey, methods.reset]);
+  }, [open, defaultDate, todayDateKey, reset]);
 
   useEffect(() => {
     if (!open) {
@@ -165,17 +167,17 @@ export default function AddAppointmentModal({
     );
 
     if (!doctorIsAvailable) {
-      methods.setValue("doctorId", "", {
+      setValue("doctorId", "", {
         shouldValidate: true,
       });
-      methods.setValue("doctorSearch", "");
+      setValue("doctorSearch", "");
     }
   }, [
     open,
     doctorOptionsReady,
     doctorOptions,
     selectedDoctorId,
-    methods.setValue,
+    setValue,
   ]);
 
   const patientId = methods.watch("patientId");

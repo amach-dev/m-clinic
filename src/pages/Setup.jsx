@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -65,11 +65,7 @@ export default function Setup() {
     formState: { isSubmitting },
   } = methods;
 
-  useEffect(() => {
-    checkInitialization();
-  }, []);
-
-  async function checkInitialization() {
+  const checkInitialization = useCallback(async () => {
     let connectionUnavailable = false;
 
     try {
@@ -90,7 +86,11 @@ export default function Setup() {
         setChecking(false);
       }
     }
-  }
+  }, [t]);
+
+  useEffect(() => {
+    checkInitialization();
+  }, [checkInitialization]);
 
   async function handleSubmit(values) {
     setServerError("");

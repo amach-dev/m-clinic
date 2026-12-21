@@ -1,4 +1,4 @@
-import { forwardRef, useState, useId } from "react";
+import { forwardRef, useId } from "react";
 import styles from "./Input.module.css";
 
 const Input = forwardRef(function Input(

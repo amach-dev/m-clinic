@@ -12,12 +12,14 @@ const DEFAULT_PERIOD = {
 };
 
 export default function useReports(period = DEFAULT_PERIOD) {
+  const startDate = period?.startDate;
+  const endDate = period?.endDate;
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const loadReports = useCallback(async ({ silent = false } = {}) => {
-    if (!period?.startDate || !period?.endDate) {
+    if (!startDate || !endDate) {
       setReport(null);
       setLoading(false);
       return;
@@ -30,7 +32,7 @@ export default function useReports(period = DEFAULT_PERIOD) {
 
       setError(null);
 
-      const data = await getReports(period);
+      const data = await getReports({ startDate, endDate });
 
       setReport(data);
     } catch (err) {
@@ -41,7 +43,7 @@ export default function useReports(period = DEFAULT_PERIOD) {
         setLoading(false);
       }
     }
-  }, [period?.startDate, period?.endDate]);
+  }, [startDate, endDate]);
 
   useEffect(() => {
     loadReports();

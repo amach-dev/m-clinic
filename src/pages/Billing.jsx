@@ -56,7 +56,6 @@ export default function BillingPage() {
 
   const {
     bills,
-    total,
     totalPages,
     currentPage,
     loading,

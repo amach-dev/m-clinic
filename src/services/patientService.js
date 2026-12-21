@@ -257,7 +257,7 @@ export async function getPatientById(patientId) {
       };
     } catch (error) {
       if (error.response?.status === 404) {
-        throw new Error("Patient not found");
+        throw new Error("Patient not found", { cause: error });
       }
 
       throw error;

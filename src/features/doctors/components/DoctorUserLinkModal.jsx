@@ -50,6 +50,7 @@ export default function DoctorUserLinkModal({
   const [error, setError] = useState(null);
   const [searchError, setSearchError] = useState(null);
   const methods = useForm({ defaultValues: { userId: "" } });
+  const { reset } = methods;
 
   useEffect(() => {
     if (!open || !doctor) return undefined;
@@ -71,7 +72,7 @@ export default function DoctorUserLinkModal({
             }),
           },
     );
-    methods.reset({
+    reset({
       userId: doctor.userId == null ? "" : String(doctor.userId),
     });
 
@@ -109,7 +110,7 @@ export default function DoctorUserLinkModal({
     return () => {
       active = false;
     };
-  }, [open, doctor, methods.reset, t]);
+  }, [open, doctor, reset, t]);
 
   useEffect(() => {
     const search = accountSearch.trim();

@@ -67,7 +67,7 @@ export async function createAppointment(data) {
           ? detail.map((item) => item.msg).join(", ")
           : "Failed to create appointment.";
 
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -132,7 +132,7 @@ export async function updateAppointment(appointmentId, data) {
           ? detail.map((item) => item.msg).join(", ")
           : "Failed to update appointment.";
 
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -174,7 +174,8 @@ export async function changeStatus(appointmentId, newStatus) {
     throw new Error(
       typeof detail === "string"
         ? detail
-        : "Failed to update appointment status."
+        : "Failed to update appointment status.",
+      { cause: error },
     );
   }
 }
@@ -193,7 +194,8 @@ export async function removeAppointment(id) {
     throw new Error(
       typeof detail === "string"
         ? detail
-        : "Failed to delete appointment."
+        : "Failed to delete appointment.",
+      { cause: error },
     );
   }
 }
@@ -323,11 +325,11 @@ export async function getAppointmentDetails(appointmentId) {
     };
   } catch (error) {
     if (error.response?.status === 404) {
-      throw new Error("Appointment not found.");
+      throw new Error("Appointment not found.", { cause: error });
     }
 
     if (error.response?.data?.detail) {
-      throw new Error(error.response.data.detail);
+      throw new Error(error.response.data.detail, { cause: error });
     }
 
     throw error;

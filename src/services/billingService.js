@@ -146,7 +146,7 @@ export async function processPayment(billId) {
           ? detail.map((item) => item.msg).join(", ")
           : "Failed to process payment.";
 
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -182,7 +182,8 @@ export async function updateBillAmount(billId, amount) {
     throw new Error(
       typeof detail === "string"
         ? detail
-        : "Failed to update billing amount."
+        : "Failed to update billing amount.",
+      { cause: error },
     );
   }
 }

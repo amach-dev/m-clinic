@@ -3,7 +3,6 @@ import i18n from "../i18n/i18n";
 
 import useLanguage from "../hooks/useLanguage";
 import {
-  DEFAULT_LANGUAGE,
   LANGUAGES,
 } from "../i18n/languages";
 

@@ -80,8 +80,6 @@ export default function PatientsPage() {
 
     try {
       await addPatient(data);
-    } catch (err) {
-      throw err;
     } finally {
       setIsCreating(false);
     }

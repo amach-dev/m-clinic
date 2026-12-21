@@ -218,6 +218,7 @@ export default function useNotifications({
       unsubscribe();
       requestRef.current?.controller.abort();
       requestRef.current = null;
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- This is a request sequence token, not a rendered DOM ref.
       requestIdRef.current++;
     };
   }, [enabled, instanceId, refresh]);

@@ -68,7 +68,6 @@ export default function DoctorTimeOffsPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const searchInputRef = useRef(null);
   const [page, setPage] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [editorOpen, setEditorOpen] = useState(false);
   const [selectedTimeOff, setSelectedTimeOff] = useState(null);
@@ -109,7 +108,6 @@ export default function DoctorTimeOffsPage() {
         }
         if (requestId === timeOffRequestId.current) {
           setTimeOffs(result.timeOffs);
-          setTotalCount(result.totalCount);
           setTotalPages(result.totalPages);
         }
       } catch (loadError) {

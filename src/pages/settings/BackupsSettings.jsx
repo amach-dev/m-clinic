@@ -103,6 +103,7 @@ export default function BackupsSettings() {
       deleting,
       downloading,
       handleDownload,
+      setPendingDelete,
       i18n.resolvedLanguage,
       t,
     ],

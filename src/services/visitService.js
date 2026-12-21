@@ -116,6 +116,6 @@ export async function processNewVisit(payload) {
       message = detail.map((item) => item.msg).join(", ");
     }
 
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
