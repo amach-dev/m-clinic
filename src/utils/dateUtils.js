@@ -64,7 +64,7 @@ function getCurrentLocale() {
  * @param {string|Date} value
  * @returns {Date|null}
  */
-function parseUtcTimestamp(value) {
+function parseClinicTimestamp(value) {
   if (!value) return null;
 
   if (value instanceof Date) {
@@ -266,7 +266,7 @@ export function formatDateTimeForClinic(
   value,
   timeZone = DEFAULT_CLINIC_TIME_ZONE,
 ) {
-  const date = parseUtcTimestamp(value);
+  const date = parseClinicTimestamp(value);
 
   if (!date) return INVALID_DATE;
 
@@ -303,7 +303,7 @@ export function formatDateTimeForClinic(
  * @returns {string}
  */
 export function formatDateTime(value) {
-  const date = parseUtcTimestamp(value);
+  const date = parseClinicTimestamp(value);
 
   if (!date) return INVALID_DATE;
 
@@ -342,7 +342,7 @@ export function formatDateTime(value) {
  * @returns {string}
  */
 export function formatTimeAgo(value) {
-  const date = parseUtcTimestamp(value);
+  const date = parseClinicTimestamp(value);
 
   if (!date) return EMPTY_DATE;
 
@@ -399,7 +399,7 @@ export function formatTimeAgo(value) {
  * @returns {{ value: number, unit: string, justNow: boolean }|null}
  */
 export function getRelativeTimeParts(value) {
-  const date = parseUtcTimestamp(value);
+  const date = parseClinicTimestamp(value);
 
   if (!date) return null;
 

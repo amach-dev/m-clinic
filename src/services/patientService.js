@@ -1,59 +1,6 @@
   import api from "../api/api";
   import { formatDateTime, formatTimeString } from "../utils/dateUtils";
-
-  // --- Business Logic Helpers ---
-
-  function calculateAge(birthDate) {
-    if (!birthDate) return null;
-
-    const birth = new Date(`${birthDate}T00:00:00`);
-    const today = new Date();
-
-    if (Number.isNaN(birth.getTime()) || birth > today) {
-      return null;
-    }
-
-    const days = Math.floor(
-      (today.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24)
-    );
-
-    if (days < 30) {
-      return {
-        value: days,
-        unit: "day",
-      };
-    }
-
-    let months =
-      (today.getFullYear() - birth.getFullYear()) * 12 +
-      (today.getMonth() - birth.getMonth());
-
-    if (today.getDate() < birth.getDate()) {
-      months--;
-    }
-
-    if (months < 12) {
-      return {
-        value: months,
-        unit: "month",
-      };
-    }
-
-    let years = today.getFullYear() - birth.getFullYear();
-
-    if (
-      today.getMonth() < birth.getMonth() ||
-      (today.getMonth() === birth.getMonth() &&
-        today.getDate() < birth.getDate())
-    ) {
-      years--;
-    }
-
-    return {
-      value: years,
-      unit: "year",
-    };
-  }
+  import { calculateAge } from "../utils/ageUtils";
 
   function formatBirthDateForDb(birthDate) {
     if (!birthDate) return null;

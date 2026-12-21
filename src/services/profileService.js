@@ -16,8 +16,8 @@ function mapProfile(data) {
 
     active: data.is_active,
     createdAt: formatDateTimeForClinic(data.created_at),
-    updatedAt: formatDateTimeForClinic(updated_at),
-    passwordUpdatedAt: formatDateTimeForClinic(password_updated_at),
+    updatedAt: formatDateTimeForClinic(data.updated_at),
+passwordUpdatedAt: formatDateTimeForClinic(data.password_updated_at),
   };
 }
 

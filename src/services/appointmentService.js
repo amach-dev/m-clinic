@@ -13,61 +13,7 @@ import {
   formatDateTimeForClinic,
 } from "../utils/dateUtils";
 
-
-function calculatePatientAge(birthDate) {
-  if (!birthDate) return null;
-
-  const match = String(birthDate).match(
-    /^(\d{4})-(\d{2})-(\d{2})$/
-  );
-
-  if (!match) return null;
-
-  const [, y, m, d] = match;
-  const birth = new Date(Number(y), Number(m) - 1, Number(d));
-  const today = new Date();
-
-  if (birth > today) return null;
-
-  const days = Math.floor(
-    (
-      new Date(today.getFullYear(), today.getMonth(), today.getDate()) -
-      birth
-    ) / 86400000
-  );
-
-  if (days < 30) {
-    return { value: days, unit: "day" };
-  }
-
-  let months =
-    (today.getFullYear() - birth.getFullYear()) * 12 +
-    today.getMonth() - birth.getMonth();
-
-  if (today.getDate() < birth.getDate()) {
-    months--;
-  }
-
-  if (months < 12) {
-    return { value: months, unit: "month" };
-  }
-
-  let years = today.getFullYear() - birth.getFullYear();
-
-  if (
-    today.getMonth() < birth.getMonth() ||
-    (
-      today.getMonth() === birth.getMonth() &&
-      today.getDate() < birth.getDate()
-    )
-  ) {
-    years--;
-  }
-
-  return { value: years, unit: "year" };
-}
-
-
+import { calculateAge } from "../utils/ageUtils";
 
 export async function createAppointment(data) {
   const payload = {
@@ -310,7 +256,7 @@ export async function getAppointmentDetails(appointmentId) {
         fullName: `${p.first_name} ${p.last_name}`,
         phone: p.phone,
         birthDate: p.birth_date,
-        age: calculatePatientAge(p.birth_date),
+        age: calculateAge(p.birth_date),
         gender:
           p.gender === "M"
             ? "Male"
