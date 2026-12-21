@@ -8,8 +8,7 @@
  * Rules:
  * - Date-only values (YYYY-MM-DD) are treated as calendar dates.
  * - Appointment times (HH:MM) are treated as local clinic times.
- * - Timestamps from the database are treated as UTC when no
- *   timezone suffix is provided.
+ * - Naive database timestamps are treated as Africa/Algiers clinic time.
  * - Clinic timezone is explicit and never depends on the
  *   user's device timezone.
  * - Human-readable dates/times follow the current app language.
@@ -53,14 +52,14 @@ function getCurrentLocale() {
 }
 
 /**
- * Converts a database timestamp into a JavaScript Date.
+ * Converts a database timestamp into a JavaScript Date using clinic time for naive values.
  *
  * Database values may look like:
  * - "2026-08-15 08:30:00"
  * - "2026-08-15T08:30:00"
  * - "2026-08-15T08:30:00Z"
  *
- * Values without an explicit timezone are assumed to be UTC.
+ * Values without an explicit timezone are assumed to be Africa/Algiers (UTC+01:00).
  *
  * @param {string|Date} value
  * @returns {Date|null}
@@ -248,7 +247,7 @@ export function formatTimeString(timeString) {
  */
 
 /**
- * Formats a UTC timestamp as a locale-aware date/time
+ * Formats a database timestamp as a locale-aware date/time
  * using the clinic timezone.
  *
  * English:
@@ -298,7 +297,7 @@ export function formatDateTimeForClinic(
  * Formats a timestamp as DD/MM/YYYY.
  *
  * This function preserves the user's existing behavior but
- * uses the centralized UTC parser.
+ * uses the centralized clinic-time parser.
  *
  * @param {string|Date} value
  * @returns {string}
@@ -308,11 +307,18 @@ export function formatDateTime(value) {
 
   if (!date) return INVALID_DATE;
 
-  const day = date.getDate();
-  const month = date.getMonth() + 1;
-  const year = date.getFullYear();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: DEFAULT_CLINIC_TIME_ZONE,
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+  }).formatToParts(date);
 
-  return `${day}/${month}/${year}`;
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.day}/${values.month}/${values.year}`;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -59,6 +59,8 @@ export default function AddAppointmentModal({
   const [patientOptions, setPatientOptions] = useState([]);
   const [loadingPatients, setLoadingPatients] = useState(false);
   const [patientOptionsError, setPatientOptionsError] = useState(null);
+  const patientOptionsLoadedRef = useRef(false);
+  const patientSearch = methods.watch("patientSearch");
 
   useEffect(() => {
     if (!open) return;
@@ -78,6 +80,7 @@ export default function AddAppointmentModal({
 
   useEffect(() => {
     if (!open) {
+      patientOptionsLoadedRef.current = false;
       setPatientOptions([]);
       setLoadingPatients(false);
       setPatientOptionsError(null);
@@ -85,16 +88,28 @@ export default function AddAppointmentModal({
     }
 
     let active = true;
-    setLoadingPatients(true);
-    setPatientOptions([]);
-    setPatientOptionsError(null);
+    const search = String(patientSearch ?? "").trim();
 
-    getPatientOptions()
-      .then((options) => {
-        if (active) setPatientOptions(options);
-      })
-      .catch((error) => {
+    // Block the initial load, while keeping the search field usable for later queries.
+    if (!patientOptionsLoadedRef.current) {
+      setLoadingPatients(true);
+    }
+
+    const timeoutId = window.setTimeout(async () => {
+      setLoadingPatients(true);
+      setPatientOptionsError(null);
+      setPatientOptions([]);
+
+      try {
+        const options = await getPatientOptions(search);
+
         if (!active) return;
+
+        setPatientOptions(options);
+        patientOptionsLoadedRef.current = true;
+      } catch (error) {
+        if (!active) return;
+
         const detail = error.response?.data?.detail;
         setPatientOptionsError(
           typeof detail === "string"
@@ -103,23 +118,22 @@ export default function AddAppointmentModal({
               ? detail.map((item) => item.msg).join(", ")
               : error.message || "Failed to load patient options.",
         );
-      })
-      .finally(() => {
+      } finally {
         if (active) setLoadingPatients(false);
-      });
+      }
+    }, search ? 250 : 0);
 
     return () => {
       active = false;
+      window.clearTimeout(timeoutId);
     };
-  }, [open]);
+  }, [open, patientSearch]);
 
   const selectedDate = methods.watch(
     "appointmentDate",
   );
 
-  const patientSearch = methods.watch(
-    "patientSearch",
-  );
+
   const doctorSearch = methods.watch("doctorSearch");
   const selectedDoctorId = methods.watch("doctorId");
 
@@ -285,7 +299,7 @@ export default function AddAppointmentModal({
                   options={patientOptions}
                   searchValue={patientSearch || ""}
                   selectedValue={patientId}
-                  disabled={loadingPatients || !!patientOptionsError}
+                  disabled={!patientOptionsLoadedRef.current && loadingPatients}
                   onSearchChange={(value) => {
                     methods.setValue("patientSearch", value, {
                       shouldValidate: true,

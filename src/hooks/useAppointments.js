@@ -56,6 +56,8 @@ export default function useAppointments() {
 
   useEffect(() => {
     setLoading(true);
+    setAppointments([]);
+    setFormattedDate("");
     fetchAppointments(selectedDate);
   }, [selectedDate, fetchAppointments]);
 
@@ -109,7 +111,15 @@ export default function useAppointments() {
     }
   };
 
-  const changeDate = (newDate) => setSelectedDate(newDate);
+  const changeDate = (newDate) => {
+    if (newDate === selectedDate) return;
+
+    // Invalidate any request for the previously selected date immediately.
+    requestSequenceRef.current += 1;
+    setAppointments([]);
+    setFormattedDate("");
+    setSelectedDate(newDate);
+  };
 
   return {
     selectedDate,
