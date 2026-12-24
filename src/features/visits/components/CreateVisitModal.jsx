@@ -114,6 +114,12 @@ export default function CreateVisitModal({
         appointmentId,
       });
 
+      // The hook returns null when another submission is already in progress.
+      // Do not show the success state unless the API actually completed the visit.
+      if (result === null) {
+        return;
+      }
+
       setCompleted(true);
 
       onSuccess?.(result);

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import * as billingService from "../services/billingService";
 import {
   REALTIME_EVENT_NAME,
@@ -44,8 +44,11 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState(null);
   const [refreshError, setRefreshError] = useState(null);
+  const requestSequenceRef = useRef(0);
 
   const fetchData = useCallback(async ({ silent = false } = {}) => {
+    const requestId = ++requestSequenceRef.current;
+
     if (!silent) {
       setLoading(true);
       setError(null);
@@ -66,12 +69,16 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
         filters,
       );
 
+      if (requestId !== requestSequenceRef.current) return;
+
       setBills(dashboard.bills ?? []);
       setTotal(Number(dashboard.total ?? 0));
       setTotalPages(Number(dashboard.totalPages ?? 0));
       setError(null);
       setRefreshError(null);
     } catch (err) {
+      if (requestId !== requestSequenceRef.current) return;
+
       const message = err?.message || "Failed to load billing data.";
       if (silent) {
         setRefreshError(message);
@@ -79,7 +86,7 @@ export default function useBilling(initialStatus = INITIAL_STATUS) {
         setError(message);
       }
     } finally {
-      if (!silent) {
+      if (requestId === requestSequenceRef.current) {
         setLoading(false);
       }
     }

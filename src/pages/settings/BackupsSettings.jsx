@@ -9,6 +9,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import Table from "../../components/ui/Table";
 import { formatDateTime } from "../../utils/dateUtils";
 import useBackups from "../../hooks/useBackups";
+import BackupRestoreControl from "./BackupRestoreControl";
 import styles from "./BackupsSettings.module.css";
 
 function formatFileSize(bytes, locale) {
@@ -116,14 +117,21 @@ export default function BackupsSettings() {
           <h2 className={styles.title}>{t("backups.title")}</h2>
           <p className={styles.description}>{t("backups.description")}</p>
         </div>
-        <Button
-          variant="primary"
-          loading={creating}
-          disabled={loading || Boolean(downloading) || deleting}
-          onClick={handleCreateBackup}
-        >
-          {creating ? t("backups.actions.creating") : t("backups.actions.create")}
-        </Button>
+        <div className={styles.headerActions}>
+          <BackupRestoreControl
+            className={styles.backupRestoreControl}
+            disabled={loading || creating || Boolean(downloading) || deleting}
+            onRestored={loadBackups}
+          />
+          <Button
+            variant="primary"
+            loading={creating}
+            disabled={loading || Boolean(downloading) || deleting}
+            onClick={handleCreateBackup}
+          >
+            {creating ? t("backups.actions.creating") : t("backups.actions.create")}
+          </Button>
+        </div>
       </header>
 
       {error && (
