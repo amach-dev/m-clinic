@@ -95,12 +95,12 @@
   },
   "backups": {
     "title": "Sauvegardes",
-    "description": "Créez des sauvegardes de la base de données et téléchargez les fichiers existants.",
+    "description": "Créez des archives structurées de la clinique et téléchargez ou restaurez vos sauvegardes.",
     "listTitle": "Sauvegardes disponibles",
     "emptyTitle": "Aucune sauvegarde",
     "empty": "Créez une sauvegarde pour protéger les données de la clinique.",
     "downloadDialogTitle": "Enregistrer la sauvegarde de la base de données",
-    "fileType": "Sauvegarde SQL",
+    "fileType": "Sauvegarde de base de données",
     "table": {
       "fileName": "Nom du fichier",
       "fileSize": "Taille",
@@ -125,6 +125,18 @@
       "created": "La sauvegarde {{fileName}} a été créée.",
       "deleted": "La sauvegarde {{fileName}} a été supprimée.",
       "downloaded": "La sauvegarde {{fileName}} a été enregistrée."
+    },
+    "restore": {
+      "button": "Restaurer depuis un fichier",
+      "invalidFile": "Sélectionnez une archive de sauvegarde de la clinique (.clinicbackup).",
+      "failedTitle": "Échec de la restauration",
+      "completedTitle": "Restauration terminée",
+      "confirmTitle": "Remplacer les données de la clinique ?",
+      "confirmDescription": "{{fileName}} remplacera les données actuelles de la clinique. Une copie de sécurité sera d’abord créée sur le serveur.",
+      "confirm": "Restaurer",
+      "cancel": "Annuler",
+      "success": "Restauration de {{fileName}} terminée. Copie de sécurité : {{safetyBackupFileName}}.",
+      "error": "Impossible de restaurer cette sauvegarde."
     },
     "errors": {
       "title": "Échec de l’opération de sauvegarde",

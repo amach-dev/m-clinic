@@ -25,7 +25,7 @@ export async function saveBackupFile(blob, fileName, t) {
     filters: [
       {
         name: t("backups.fileType"),
-        extensions: ["sql"],
+        extensions: [fileName.toLowerCase().endsWith(".sql") ? "sql" : "clinicbackup"],
       },
     ],
   });

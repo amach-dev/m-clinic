@@ -4,16 +4,19 @@ import { useTranslation } from "react-i18next";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
-import api from "../../api/api";
+import { restoreBackup } from "../../services/backupService";
 
-export default function BackupRestoreControl({ disabled = false, onRestored, className }) {
-  const { i18n } = useTranslation("settings");
+export default function BackupRestoreControl({
+  disabled = false,
+  onRestored,
+  className,
+}) {
+  const { t } = useTranslation("settings");
   const inputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
   const [restoring, setRestoring] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const isFrench = (i18n.resolvedLanguage || i18n.language || "en").startsWith("fr");
 
   const handleFileChange = (event) => {
     const file = event.target.files?.[0] ?? null;
@@ -22,12 +25,10 @@ export default function BackupRestoreControl({ disabled = false, onRestored, cla
     setSuccess("");
 
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".sql")) {
-      setError(
-        isFrench
-          ? "Sélectionnez un fichier de sauvegarde SQL (.sql)."
-          : "Select a SQL backup file (.sql).",
-      );
+
+    if (!file.name.toLowerCase().endsWith(".clinicbackup")) {
+      setSelectedFile(null);
+      setError(t("backups.restore.invalidFile"));
       return;
     }
 
@@ -35,42 +36,32 @@ export default function BackupRestoreControl({ disabled = false, onRestored, cla
   };
 
   const handleRestore = async () => {
-    if (!selectedFile) return;
+    if (!selectedFile || restoring) return;
 
     setRestoring(true);
     setError("");
     setSuccess("");
 
     try {
-      const formData = new FormData();
-      formData.append("file", selectedFile, selectedFile.name);
-      formData.append("confirm_restore", "true");
-
-      const { data } = await api.post("/backups/restore", formData);
-      if (
-        !data ||
-        typeof data.safety_backup_file_name !== "string" ||
-        typeof data.file_name !== "string"
-      ) {
-        throw new Error("Invalid backup restore response.");
-      }
-
+      const restoredBackup = await restoreBackup(selectedFile);
       setSuccess(
-        isFrench
-          ? `Sauvegarde restaurée : ${data.file_name}. Copie de sécurité : ${data.safety_backup_file_name}.`
-          : `Restored ${data.file_name}. Safety copy: ${data.safety_backup_file_name}.`,
+        t("backups.restore.success", {
+          fileName: restoredBackup.file_name,
+          safetyBackupFileName: restoredBackup.safety_backup_file_name,
+        }),
       );
       setSelectedFile(null);
       onRestored?.({ silent: true });
     } catch (restoreError) {
       const detail = restoreError.response?.data?.detail;
+      const detailMessage = Array.isArray(detail)
+        ? detail.map((item) => item?.msg).filter(Boolean).join(", ")
+        : detail;
+
       setError(
-        typeof detail === "string"
-          ? detail
-          : restoreError.message ||
-            (isFrench
-              ? "Impossible de restaurer cette sauvegarde."
-              : "Unable to restore this backup."),
+        typeof detailMessage === "string" && detailMessage
+          ? detailMessage
+          : restoreError.message || t("backups.restore.error"),
       );
       setSelectedFile(null);
     } finally {
@@ -83,25 +74,26 @@ export default function BackupRestoreControl({ disabled = false, onRestored, cla
       <input
         ref={inputRef}
         type="file"
-        accept=".sql,application/sql"
+        accept=".clinicbackup,application/zip"
         hidden
         onChange={handleFileChange}
       />
       <Button
         variant="secondary"
+        loading={restoring}
         disabled={disabled || restoring}
         onClick={() => inputRef.current?.click()}
       >
-        {isFrench ? "Restaurer depuis un fichier" : "Restore from file"}
+        {t("backups.restore.button")}
       </Button>
 
       {error && (
-        <Alert variant="danger" title={isFrench ? "Échec de la restauration" : "Restore failed"}>
+        <Alert variant="danger" title={t("backups.restore.failedTitle")}>
           {error}
         </Alert>
       )}
       {success && (
-        <Alert variant="success" title={isFrench ? "Restauration terminée" : "Restore completed"}>
+        <Alert variant="success" title={t("backups.restore.completedTitle")}>
           {success}
         </Alert>
       )}
@@ -112,14 +104,12 @@ export default function BackupRestoreControl({ disabled = false, onRestored, cla
           if (!restoring) setSelectedFile(null);
         }}
         onConfirm={handleRestore}
-        title={isFrench ? "Remplacer la base de données ?" : "Replace the current database?"}
-        description={
-          isFrench
-            ? `Le fichier ${selectedFile?.name} remplacera les données actuelles. Une copie de sécurité sera créée sur le serveur avant la restauration.`
-            : `${selectedFile?.name} will replace the current database. A safety backup will be created on the server before restoring.`
-        }
-        confirmText={isFrench ? "Restaurer" : "Restore"}
-        cancelText={isFrench ? "Annuler" : "Cancel"}
+        title={t("backups.restore.confirmTitle")}
+        description={t("backups.restore.confirmDescription", {
+          fileName: selectedFile?.name,
+        })}
+        confirmText={t("backups.restore.confirm")}
+        cancelText={t("backups.restore.cancel")}
         confirmVariant="danger"
         loading={restoring}
       />

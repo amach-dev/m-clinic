@@ -96,12 +96,12 @@
 
   "backups": {
     "title": "Backups",
-    "description": "Create database backups and download existing backup files.",
+    "description": "Create structured clinic backups and download or restore backup files.",
     "listTitle": "Available backups",
     "emptyTitle": "No backups yet",
     "empty": "Create a backup to protect your clinic data.",
     "downloadDialogTitle": "Save database backup",
-    "fileType": "SQL backup",
+    "fileType": "Database backup",
     "table": {
       "fileName": "File name",
       "fileSize": "File size",
@@ -126,6 +126,18 @@
       "created": "Backup {{fileName}} was created successfully.",
       "deleted": "Backup {{fileName}} was deleted.",
       "downloaded": "Backup {{fileName}} was saved."
+    },
+    "restore": {
+      "button": "Restore from file",
+      "invalidFile": "Select a clinic backup file (.clinicbackup).",
+      "failedTitle": "Restore failed",
+      "completedTitle": "Restore completed",
+      "confirmTitle": "Replace current clinic data?",
+      "confirmDescription": "{{fileName}} will replace the current clinic data. A safety backup will be created on the server first.",
+      "confirm": "Restore",
+      "cancel": "Cancel",
+      "success": "Restored {{fileName}}. Safety copy: {{safetyBackupFileName}}.",
+      "error": "Unable to restore this backup."
     },
     "errors": {
       "title": "Backup operation failed",
